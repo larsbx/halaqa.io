@@ -1,38 +1,44 @@
-import { CHECKS, proposalBreaking, resolve } from './gate.js';
+import { ACTS, EVENTS, after, resolve } from './message.js';
 import { paintSky, paintSpheres } from './dither.js';
 
 const $ = id => document.getElementById(id);
 const repeat = (n, html) => Array.from({ length: n }, (_, i) => html(i)).join('');
 
-// Gate -----------------------------------------------------------------------
-$('checks').innerHTML = CHECKS.map(({ reason, label }) =>
-  `<li><label><input type="checkbox" id="${reason}" checked><span>${label}</span><span></span></label></li>`).join('');
-const inputs = [...$('checks').querySelectorAll('input')];
-const STATE_LABEL = { held: 'ok', refused: 'refused', skipped: 'skipped' };
+// Message --------------------------------------------------------------------
+const options = (type, items) => items.map(({ id, label }, i) =>
+  `<li><label><input type="${type}" name="${type}" id="${id}"${type === 'radio' && !i ? ' checked' : ''}><span>${label}</span></label></li>`).join('');
+const rows = entries => entries.map(([term, text]) => `<div><dt>${term}</dt><dd>${text}</dd></div>`).join('');
+$('acts').innerHTML = options('radio', ACTS);
+$('events').innerHTML = options('checkbox', EVENTS);
+const picked = id => [...$(id).querySelectorAll('input:checked')].map(i => i.id);
 
-const renderGate = () => {
-  const broken = new Set(inputs.filter(i => !i.checked).map(i => i.id));
-  const card = resolve(proposalBreaking(broken));
-  const failedAt = CHECKS.findIndex(c => c.reason === card.reason);
+const renderMessage = () => {
+  const [act] = picked('acts');
+  const events = new Set(picked('events'));
+  const message = after(events);
+  const { kind, stamp, why } = resolve(message, act);
+  const claims = message.qualifiers.filter(q => q.act === act);
 
-  inputs.forEach(({ parentElement: row }, i) => {
-    row.dataset.state = failedAt < 0 || i < failedAt ? 'held' : i === failedAt ? 'refused' : 'skipped';
-    row.lastElementChild.textContent = STATE_LABEL[row.dataset.state];
-  });
-  $('stamp').dataset.kind = card.kind;
-  $('stamp').textContent = card.kind === 'admitted' ? 'Admitted' : 'Refused';
-  $('explain').textContent = failedAt < 0
-    ? `All ${CHECKS.length} facts hold. A certificate can be issued.`
-    : `Fact ${failedAt + 1} of ${CHECKS.length} does not hold, so no certificate is issued.`;
-  $('card').textContent = JSON.stringify(card, null, 2);
-  $('reset').disabled = broken.size === 0;
+  $('content').textContent = message.content;
+  $('trail').innerHTML = rows([
+    ['Author', message.author],
+    ['Signature', message.authentic ? 'matches' : 'does not match'],
+    ['Chain', [...message.hops.map(h => h.from + (h.signed ? '' : ' (unsigned)')), 'you'].join(' → ')],
+  ]);
+  $('stamp').dataset.kind = kind;
+  $('stamp').textContent = stamp;
+  $('explain').textContent = why;
+  $('basis').innerHTML = rows(claims.length
+    ? claims.map(q => [q.value, `says the ${q.issuer.toLowerCase()}${q.recognised ? '' : ' (not recognised)'}`])
+    : [['Qualifiers', 'none for this act']]);
+  $('reset').disabled = act === ACTS[0].id && events.size === 0;
 };
-$('checks').addEventListener('change', renderGate);
+for (const id of ['acts', 'events']) $(id).addEventListener('change', renderMessage);
 $('reset').addEventListener('click', () => {
-  inputs.forEach(i => { i.checked = true; });
-  renderGate();
+  for (const id of ['acts', 'events']) $(id).querySelectorAll('input').forEach(i => { i.checked = i.id === ACTS[0].id; });
+  renderMessage();
 });
-renderGate();
+renderMessage();
 
 // Test cases -----------------------------------------------------------------
 $('cases').innerHTML = repeat(74, i => `<i${i < 8 ? ' class="ok"' : ''}></i>`);
@@ -79,17 +85,18 @@ $('signup').addEventListener('submit', async event => {
   }
 });
 
-// Circle ---------------------------------------------------------------------
+// Circle: each round, every peer that has the message passes it to the next ----
 $('members').innerHTML = repeat(8, i => {
   const angle = i * Math.PI / 4;
-  return `<circle cx="${60 + 44 * Math.sin(angle)}" cy="${60 - 44 * Math.cos(angle)}" r="9"${i ? '' : ' class="speaking"'}/>`;
+  return `<circle cx="${60 + 44 * Math.sin(angle)}" cy="${60 - 44 * Math.cos(angle)}" r="9"/>`;
 });
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-let speaker = 0;
+const HOLDERS = [1, 2, 4, 8];
+const renderRound = round => [...$('members').children].forEach((c, i) => c.classList.toggle('holding', i < HOLDERS[round % HOLDERS.length]));
+let round = 1;
+renderRound(round);
 setInterval(() => {
-  if (reducedMotion.matches || document.hidden) return;
-  speaker = (speaker + 1) % 8;
-  [...$('members').children].forEach((c, i) => c.classList.toggle('speaking', i === speaker));
+  if (!reducedMotion.matches && !document.hidden) renderRound(++round);
 }, 900);
 
 // Backdrops ------------------------------------------------------------------
