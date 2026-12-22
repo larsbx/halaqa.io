@@ -28,7 +28,7 @@ If the checks change there, update the list in `tests/gate.test.js` first.
 Status claims on the page come from biz-kit's
 [roadmap](https://github.com/larsbx/biz-kit/blob/main/docs/roadmap.md) and
 [federation design](https://github.com/larsbx/biz-kit/blob/main/docs/architecture/2026-10-31-halaqa-iroh-federation-boundary.md).
-The foundations section follows the context theory and algebra specification in
+The theory section follows the context theory and algebra specification in
 [usul-al-fiqh-deontic-circuits](https://github.com/larsbx/usul-al-fiqh-deontic-circuits), pinned by commit.
 Keep them in step, and don't publish details from private repositories here.
 

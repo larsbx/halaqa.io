@@ -22,8 +22,8 @@ const renderGate = () => {
   $('stamp').dataset.kind = card.kind;
   $('stamp').textContent = card.kind === 'admitted' ? 'Admitted' : 'Refused';
   $('explain').textContent = failedAt < 0
-    ? `All ${CHECKS.length} checks hold.`
-    : `Stopped at check ${failedAt + 1} of ${CHECKS.length}. Nothing runs.`;
+    ? `All ${CHECKS.length} facts hold. A certificate can be issued.`
+    : `Fact ${failedAt + 1} of ${CHECKS.length} does not hold, so no certificate is issued.`;
   $('card').textContent = JSON.stringify(card, null, 2);
   $('reset').disabled = broken.size === 0;
 };

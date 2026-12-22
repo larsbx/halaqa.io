@@ -160,7 +160,8 @@ footer{padding:var(--gutter);background:var(--ink);color:var(--paper)}
   thead{position:absolute;clip-path:inset(50%)}
   tr{display:grid;padding:12px;border-top:1px solid var(--ink)}
   tbody th,td{padding:2px 0;border:0}
-  tbody th{font-size:20px}
-  td:last-child::before{content:"Never implies: "}
+  tbody th,.table dt{font-size:20px}
+  .table dl div{grid-template-columns:minmax(0,1fr);gap:2px}
+  td:last-child::before{content:"Does not decide: "}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Halaqa</title>
-<meta name="description" content="Halaqa checks who authorised an action before it runs. An open experiment in shared work between independent groups.">
+<meta name="description" content="Halaqa is a protocol for agreements and actions between people, organisations and AI agents that run separate systems. In development.">
 <meta name="theme-color" content="#3dbfae">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/host-grotesk.woff2" as="font" type="font/woff2" crossorigin>
@@ -17,10 +17,10 @@
 <header>
   <a class="chip" href="#top">Halaqa</a>
   <nav aria-label="Main">
-    <a class="chip" href="#gate">Gate</a>
-    <a class="chip" href="#evidence">Evidence</a>
-    <a class="chip" href="#roles">Roles</a>
-    <a class="chip" href="#status">Status</a>
+    <a class="chip" href="#protocol">Protocol</a>
+    <a class="chip" href="#objects">Objects</a>
+    <a class="chip" href="#stack">Stack</a>
+    <a class="chip" href="#theory">Theory</a>
     <a class="chip" href="#faq">FAQ</a>
     <a class="chip" href="#join">Join</a>
   </nav>
@@ -30,29 +30,29 @@
 <main id="main">
 <section class="hero" id="top">
   <canvas id="sky" aria-hidden="true"></canvas>
-  <p class="intro">Introducing Halaqa <span aria-hidden="true">......................</span> Authority, checked first</p>
-  <h1>A Signature Is Not Permission</h1>
-  <p class="lede">A signature shows which key signed. Halaqa asks the next question: was this action authorised, by this circle, under the rules in force today?</p>
-  <p class="actions"><a href="#gate">Try The Gate</a> <a href="#join">Join The Wait List</a></p>
+  <p class="intro">Halaqa <span aria-hidden="true">......................</span> A protocol in development</p>
+  <h1>A Protocol For Acting Together</h1>
+  <p class="lede">Halaqa gives people, organisations and AI agents a common way to propose, authorise and record shared actions, while each keeps its own system.</p>
+  <p class="actions"><a href="#protocol">See It Work</a> <a href="#join">Join The Wait List</a></p>
 </section>
 
 <section class="field">
-  <div class="desk" id="gate">
+  <div class="desk" id="protocol">
     <canvas id="spheres" aria-hidden="true"></canvas>
-    <h2 class="tab">halaqa.gate</h2>
+    <h2 class="tab">halaqa.resolve</h2>
 
     <div class="window checks">
       <h3>Proposal evt-0042</h3>
-      <p>Assign a load to a dispatch agent. Untick any condition to break it.</p>
+      <p>An agent proposes to assign a load to a carrier. Halaqa resolves it against the circle’s current context. Untick a fact to see the answer change.</p>
       <ol id="checks"></ol>
-      <noscript><p>The interactive gate needs JavaScript. It runs 14 ordered checks and refuses at the first failure.</p></noscript>
+      <noscript><p>This example needs JavaScript. It resolves a proposal against 14 facts, in order.</p></noscript>
     </div>
 
     <div class="window verdict">
       <h3>Result card</h3>
       <div aria-live="polite">
         <p class="stamp" id="stamp">Admitted</p>
-        <p id="explain">All 14 checks hold.</p>
+        <p id="explain">All 14 facts hold. A certificate can be issued.</p>
       </div>
       <pre id="card"></pre>
       <button id="reset" type="button">Restore all</button>
@@ -64,22 +64,39 @@
       <p lang="ar" dir="rtl">حلقة</p>
     </div>
 
-    <p class="note">Sample proposal. The checks and their order follow the public bridge code; nothing here is sent anywhere.</p>
+    <p class="note">Sample data, resolved in your browser with the same rules as the public reference code.</p>
   </div>
 
-  <div class="crop"><h2>We Check The Authority, Not Just The Key</h2></div>
+  <div class="crop"><h2>APIs Share Data.<br>Halaqa Shares Decisions.</h2></div>
 
   <div class="columns">
-    <div class="wide"><h3>Not a group chat</h3><p>In a chat, being in the room is often enough to make things happen. In Halaqa, a message can carry a proposal, a discussion or an attestation. None of those can cause an effect by arriving.</p></div>
-    <div class="wide"><h3>A circle with rules</h3><p>“Halaqa” is Arabic for a circle, often a circle of people learning together. Here a circle is a group with its own members, charter and delegations. A proposal is judged against that circle’s current rules.</p></div>
-    <div><h3>Refuse by default</h3><p>One failed check stops the action and names the reason.</p></div>
-    <div><h3>Record before acting</h3><p>The authorisation must be stored before any effect may run.</p></div>
-    <div><h3>No double effects</h3><p>The same proposal twice is a duplicate. The same ID with different content is a conflict.</p></div>
+    <div class="wide"><h3>The gap</h3><p>An API lets two systems exchange data. An access token says which calls a client may make. Neither says who agreed to what, on whose behalf, or whether that agreement still holds.</p></div>
+    <div class="wide"><h3>What Halaqa adds</h3><p>One shared form for proposals, delegations, evidence and receipts. A supplier, a buyer and an AI agent can act on the same agreement without moving onto the same platform.</p></div>
+    <div><h3>For organisations</h3><p>Take part in joint work and keep control of your own records and rules.</p></div>
+    <div><h3>For AI agents</h3><p>Act under a delegation that names the capability, the tools and the purpose.</p></div>
+    <div><h3>For auditors</h3><p>Trace an action back to the proposal, the rules and the authority behind it.</p></div>
+  </div>
+
+  <div class="crop" id="objects"><h2>Six Objects To Build With</h2></div>
+
+  <div class="dots table">
+    <h3 class="tab">halaqa.objects</h3>
+    <div class="window">
+      <h4>From agreement to record</h4>
+      <dl>
+        <div><dt>Circle</dt><dd>A group with members, a charter and a current version of its rules</dd></div>
+        <div><dt>Delegation</dt><dd>Lets a person or agent act for the circle, within a set capability, purpose and set of tools</dd></div>
+        <div><dt>Proposal</dt><dd>A signed request to do one specific thing</dd></div>
+        <div><dt>Attestation</dt><dd>A typed statement offered as evidence</dd></div>
+        <div><dt>Certificate</dt><dd>The answer: it binds the exact action to the circle, rules and delegation that allowed it</dd></div>
+        <div><dt>Receipt</dt><dd>A lasting record of what was received or done</dd></div>
+      </dl>
+    </div>
   </div>
 
   <div class="crop left" id="evidence">
-    <h2>8 Valid.<br>66 Refused.</h2>
-    <p>Results of the signed test set: 74 synthetic cases, checked separately in Python, Elixir and Rust. <a href="https://github.com/larsbx/biz-kit/blob/main/docs/roadmap.md">Read the record</a></p>
+    <h2>3 Languages.<br>Same Answers.</h2>
+    <p>Separate verifiers in Python, Elixir and Rust agree on all 74 cases in the signed test set. <a href="https://github.com/larsbx/biz-kit/blob/main/docs/roadmap.md">Read the record</a></p>
   </div>
 
   <div class="columns panels">
@@ -88,8 +105,8 @@
         <h3 class="tab">test.cases</h3>
         <div class="window"><h4>Signed draft 2</h4><div id="cases" role="img" aria-label="74 squares: 8 valid, 66 refused"></div><p><b class="ok"></b> 8 signature valid <b></b> 66 refused</p></div>
       </div>
-      <h3>Most of the work is saying no</h3>
-      <p>The refused cases include forged signatures, altered payloads, revoked keys, expired messages and the wrong recipient. Even the 8 valid ones are labelled “authority unverified”, because a good signature settles only who signed.</p>
+      <h3>Test your own implementation</h3>
+      <p>The draft ships with example messages and the answer each one should get: 8 with valid signatures and 66 that must be refused. Run them against your code to see where it differs.</p>
     </div>
     <div class="wide">
       <div class="dots">
@@ -101,34 +118,33 @@
           <output id="digest" for="message"></output>
         </div>
       </div>
-      <h3>One extra space is a different message</h3>
-      <p>Signatures bind the exact bytes. Add a space above and the SHA-256 fingerprint changes completely, so a signature over the original no longer matches.</p>
+      <h3>Sign the bytes you send</h3>
+      <p>A signature covers the exact message, so there is no JSON canonicalisation step to get wrong. Add a space above and the SHA-256 fingerprint changes.</p>
     </div>
   </div>
 
-  <div class="crop" id="roles"><h2>Each Part Knows What It Cannot Decide</h2></div>
+  <div class="crop" id="stack"><h2>Fits Around Your Application</h2></div>
 
   <div class="dots table">
-    <h3 class="tab">halaqa.roles</h3>
+    <h3 class="tab">halaqa.stack</h3>
     <div class="window">
-      <h4>Who does what</h4>
+      <h4>Each layer has one job</h4>
       <table>
-        <thead><tr><th scope="col">Part</th><th scope="col">Does</th><th scope="col">Never implies</th></tr></thead>
+        <thead><tr><th scope="col">Layer</th><th scope="col">Does</th><th scope="col">Does not decide</th></tr></thead>
         <tbody>
-          <tr><th scope="row">Iroh</th><td>Connects peers and moves data</td><td>That the sender may act</td></tr>
-          <tr><th scope="row">Halaqa gateway</th><td>Checks proposals and routes evidence</td><td>Power to invent governance</td></tr>
-          <tr><th scope="row">SANAD+</th><td>Carries provenance and attestations</td><td>That signed means true</td></tr>
-          <tr><th scope="row">UṢŪL-K</th><td>Resolves which norms apply, with recognised authorities</td><td>Authority from a software role label</td></tr>
-          <tr><th scope="row">Business apps</th><td>Admit actions and issue receipts</td><td>Permission to write another group’s facts</td></tr>
-          <tr><th scope="row">Hawala</th><td>Runs its own governed payment protocol</td><td>That a business receipt settles a debt</td></tr>
+          <tr><th scope="row">Your application</th><td>Carries out actions and issues receipts</td><td>What goes in another party’s records</td></tr>
+          <tr><th scope="row">Halaqa gateway</th><td>Checks proposals and routes evidence</td><td>How a circle governs itself</td></tr>
+          <tr><th scope="row">UṢŪL-K</th><td>Works out which rules apply</td><td>Who has the authority to set them</td></tr>
+          <tr><th scope="row">SANAD+</th><td>Carries provenance and attestations</td><td>Whether a signed claim is true</td></tr>
+          <tr><th scope="row">Iroh</th><td>Connects peers and moves data</td><td>Who may act</td></tr>
         </tbody>
       </table>
     </div>
   </div>
 
-  <div class="crop" id="foundations">
+  <div class="crop" id="theory">
     <h2>Two Theories At Its Base</h2>
-    <p>Algebraic Context Theory (ACT) says when a conclusion still applies. Islamic Deontic Logic says what kind of conclusion it is. They are the chosen basis for the Halaqa protocol. Today’s gate came first and has not yet been derived from them.</p>
+    <p>Algebraic Context Theory (ACT) covers when a conclusion still applies. Islamic Deontic Logic covers what kind of conclusion it is. The protocol is being designed on both; the current code came first and has not yet been derived from them.</p>
   </div>
 
   <div class="columns panels">
@@ -160,35 +176,34 @@
           </dl></div>
       </div>
       <h3>Islamic Deontic Logic</h3>
-      <p>Permission is more than yes or no. Missing or conflicting evidence stays unresolved: it never turns into permission by default. The logic checks reasoning. It does not issue rulings. <a href="https://github.com/larsbx/usul-al-fiqh-deontic-circuits/blob/6df5be0b5d12bd36a0696a9052fc90b9b08e28e9/docs/research/islamic-deontic-algebra-spec.md">Read the specification</a></p>
+      <p>Permission is more than yes or no. Missing or conflicting evidence stays unresolved: it never turns into permission by default. The logic checks reasoning. It does not issue religious rulings, which belong to recognised authorities. <a href="https://github.com/larsbx/usul-al-fiqh-deontic-circuits/blob/6df5be0b5d12bd36a0696a9052fc90b9b08e28e9/docs/research/islamic-deontic-algebra-spec.md">Read the specification</a></p>
     </div>
   </div>
 
-  <div class="crop" id="status"><h2>Working In Tests. Switched Off In Production.</h2></div>
+  <div class="crop" id="status"><h2>Where It Stands</h2></div>
 
   <div class="columns">
     <div class="wide"><h3>Working in tests</h3>
       <ul>
-        <li>The 14-check gate, refusing by default</li>
-        <li>Signature checks in three languages</li>
+        <li>Resolving a proposal to a certificate or a named reason</li>
+        <li>Signature verifiers in three languages</li>
         <li>Peer-to-peer exchange over Iroh, direct and relayed</li>
-        <li>Receipts recovered after a lost reply and a restart, with no second delivery</li>
+        <li>Receipts that survive a lost reply and a restart</li>
       </ul></div>
-    <div class="wide"><h3>Still open</h3>
+    <div class="wide"><h3>Next</h3>
       <ul>
         <li>A run between two independently administered hosts</li>
-        <li>Deriving the gate’s checks from the two theories</li>
-        <li>Adopted formats for events, authority and replication</li>
-        <li>A recognised governance signing key</li>
-        <li>Any live effect: the production switch stays off until these are settled</li>
+        <li>Deriving the resolution rules from the two theories</li>
+        <li>Settled formats for events, authority and replication</li>
+        <li>A first live action. Until then, nothing runs in production</li>
       </ul></div>
   </div>
 </section>
 
 <section class="join" id="join">
   <div>
-    <h2>Join The Circle Early</h2>
-    <p>Halaqa isn’t ready for real work yet. Leave your email and we’ll tell you when it is.</p>
+    <h2>Build On It Early</h2>
+    <p>Leave your email and we’ll tell you when there is a version you can build on.</p>
   </div>
   <form class="window" id="signup" method="post" action="/api/signup">
     <h3>Sign up</h3>
@@ -196,8 +211,8 @@
     <input id="email" name="email" type="email" autocomplete="email" maxlength="254" required>
     <fieldset>
       <legend>What would you like?</legend>
-      <label><input id="list-waitlist" type="checkbox" name="list" value="waitlist" checked><span><strong>Wait list</strong> One email when you can try Halaqa.</span></label>
-      <label><input id="list-newsletter" type="checkbox" name="list" value="newsletter"><span><strong>Newsletter</strong> Occasional progress notes.</span></label>
+      <label><input id="list-waitlist" type="checkbox" name="list" value="waitlist" checked><span><strong>Wait list</strong> One email when you can build on it.</span></label>
+      <label><input id="list-newsletter" type="checkbox" name="list" value="newsletter"><span><strong>Newsletter</strong> Occasional notes on the protocol.</span></label>
     </fieldset>
     <p class="trap" aria-hidden="true"><label for="website">Leave this empty</label><input id="website" name="website" tabindex="-1" autocomplete="off"></p>
     <button>Sign up</button>
@@ -209,12 +224,12 @@
 <section class="faq" id="faq">
   <h2>Fair Questions</h2>
   <div>
-    <details open><summary>What is Halaqa?</summary><p>A way for independent groups to propose, check and record shared actions. It separates who sent something from whether they were allowed to do it.</p></details>
-    <details><summary>Can I use it today?</summary><p>Not for real work. The code runs in tests and rehearsals only, and there is no live service. <a href="#join">Join the wait list</a> to hear when there is, or read the public code and design notes.</p></details>
-    <details><summary>Does it need a central server?</summary><p>The proposed design connects peers directly over Iroh, with relays where a direct connection is not possible. Peers would not need to run public web servers.</p></details>
-    <details><summary>Does Halaqa issue religious rulings?</summary><p>No. Normative questions belong to recognised authorities. Software can carry their decisions and the evidence for them. It cannot create that authority.</p></details>
-    <details><summary>What happens when a delegation is revoked?</summary><p>New proposals that rely on it are refused. Actions already committed stay in the record, because revoking permission does not rewrite history.</p></details>
-    <details><summary>Where can I read more?</summary><p>Start with the <a href="https://github.com/larsbx/biz-kit/blob/main/docs/architecture/2026-10-31-halaqa-iroh-federation-boundary.md">federation design</a>, then the <a href="https://github.com/larsbx/biz-kit/blob/main/apps/coop_substrate/docs/halaqa_buzz_integration_v1.md">bridge contract</a> and the <a href="https://github.com/larsbx/biz-kit/blob/main/apps/coop_substrate/lib/coop_substrate/halaqa/buzz_bridge.ex">gate code</a>.</p></details>
+    <details open><summary>What can I build today?</summary><p>Experiments. You can read the public code, run the test cases and write your own verifier. There is no SDK or stable format yet, so don’t build a product on it.</p></details>
+    <details><summary>How is this different from OAuth?</summary><p>OAuth lets an application access a resource. Halaqa is about joint actions: who proposed one, which group’s rules apply, who delegated the authority and what happened. The two can work side by side.</p></details>
+    <details><summary>How do AI agents fit in?</summary><p>An agent acts under a delegation, like any other delegate. It names the capability, tools and purpose, and it can be revoked. Actions already committed stay on the record.</p></details>
+    <details><summary>Do I need a central server or a blockchain?</summary><p>No. In the proposed design, peers connect directly over Iroh, with relays where a direct connection isn’t possible. Each party keeps its own records.</p></details>
+    <details><summary>What does the name mean?</summary><p>“Halaqa” is Arabic for a circle, often a circle of people learning together. In the protocol, a circle is a group acting under rules it shares.</p></details>
+    <details><summary>Where is the code?</summary><p>Start with the <a href="https://github.com/larsbx/biz-kit/blob/main/docs/architecture/2026-10-31-halaqa-iroh-federation-boundary.md">federation design</a>, then the <a href="https://github.com/larsbx/biz-kit/blob/main/apps/coop_substrate/docs/halaqa_buzz_integration_v1.md">integration contract</a> and the <a href="https://github.com/larsbx/biz-kit/blob/main/apps/coop_substrate/lib/coop_substrate/halaqa/buzz_bridge.ex">resolution code</a>.</p></details>
   </div>
 </section>
 </main>
