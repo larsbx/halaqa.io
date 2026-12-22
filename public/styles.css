@@ -140,7 +140,7 @@ footer{padding:var(--gutter);background:var(--ink);color:var(--paper)}
 @media(max-width:820px){
   header{height:0;flex-wrap:wrap}
   nav{order:3;width:100%;justify-content:space-between;gap:0;background:var(--paper)}
-  nav .chip{flex:1;padding:0 4px;font-size:16px}
+  nav .chip{flex:auto;padding:0 2px;font-size:clamp(14px,4vw,16px)}
   .hero{padding-top:128px}
   html{scroll-padding-top:100px}
   .desk,.faq,.join{grid-template-columns:minmax(0,1fr)}
