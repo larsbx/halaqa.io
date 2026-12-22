@@ -14,6 +14,8 @@ test('each event has its own outcome', () => {
   assert.equal(outcome('relay_in', 'altered').stamp, 'Rejected');
   assert.equal(outcome('relay_in', 'hop_unsigned').stamp, 'Unresolved');
   assert.equal(outcome('relay_in', 'issuer_unknown').stamp, 'Unresolved');
+  assert.equal(outcome('relay_in', 'expired').stamp, 'Unresolved');
+  assert.equal(outcome('relay_in', 'expired', 'opposed').stamp, 'Ḥarām', 'an expired qualifier cannot contest a current one');
   assert.equal(outcome('relay_in', 'opposed').stamp, 'Conflict');
   assert.equal(outcome('relay_out', 'opposed').stamp, 'Ḥarām', 'a dispute about one act leaves the others alone');
 });
@@ -22,7 +24,7 @@ test('∀ events, acts: a ruling needs an intact message, a full chain and exact
   for (const events of subsets(EVENTS.map(e => e.id))) for (const act of acts) {
     const message = after(events);
     const { kind } = resolve(message, act);
-    const values = new Set(message.qualifiers.filter(q => q.act === act && q.recognised).map(q => q.value));
+    const values = new Set(message.qualifiers.filter(q => q.act === act && q.recognised && q.current).map(q => q.value));
     const intact = message.authentic && message.hops.every(h => h.signed);
     assert.equal(kind === 'derived', intact && values.size === 1, `${[...events]} / ${act}`);
   }

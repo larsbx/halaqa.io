@@ -21,14 +21,16 @@ const renderMessage = () => {
 
   $('content').textContent = message.content;
   $('trail').innerHTML = rows([
-    ['Signature', message.authentic ? 'matches' : 'does not match'],
-    ['Chain', [...message.hops.map(h => h.from + (h.signed ? '' : ' (unsigned)')), 'you'].join(' → ')],
+    ['Who', `The author (signature ${message.authentic ? 'matches' : 'does not match'})`],
+    ['When', message.when],
+    ['Where', message.where],
+    ['How', [...message.hops.map(h => h.from + (h.signed ? '' : ' (unsigned)')), 'you'].join(' → ')],
   ]);
   $('stamp').dataset.kind = kind;
   $('stamp').textContent = stamp;
   $('explain').textContent = why;
   $('basis').innerHTML = rows(claims.length
-    ? claims.map(q => [q.value, `says ${q.issuer}${q.recognised ? '' : ' (not recognised)'}`])
+    ? claims.map(q => [q.value, `says ${q.issuer}${q.recognised ? '' : ' (not recognised)'}${q.current ? '' : ' (expired)'}`])
     : [['Qualifiers', 'none for this act']]);
   $('reset').disabled = act === ACTS[0].id && events.size === 0;
 };

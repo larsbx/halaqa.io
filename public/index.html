@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Halaqa</title>
-<meta name="description" content="Halaqa is a peer-to-peer protocol for messages that carry their author’s signature, their chain of transmission and deontic qualifiers. In development.">
+<meta name="description" content="Halaqa is a peer-to-peer protocol for messages that carry who said what, when, where and how it reached you, and what you may do with it. In development.">
 <meta name="theme-color" content="#3dbfae">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/host-grotesk.woff2" as="font" type="font/woff2" crossorigin>
@@ -31,8 +31,8 @@
 <section class="hero" id="top">
   <canvas id="sky" aria-hidden="true"></canvas>
   <p class="intro">Halaqa <span aria-hidden="true">......................</span> A protocol in development</p>
-  <h1>Who Said It.<br>What You May Do.</h1>
-  <p class="lede">Halaqa is a protocol for passing messages from peer to peer. Each one carries its author’s signature, the chain of people who passed it on, and signed statements about how it may be handled.</p>
+  <h1>Who. What. When.<br>Where. How.</h1>
+  <p class="lede">Halaqa is a protocol for passing messages from peer to peer. Each one carries who said what, when, where, and how it reached you. It also carries signed statements about what you may do with it.</p>
   <p class="actions"><a href="#protocol">See It Work</a> <a href="#join">Join The Wait List</a></p>
 </section>
 
@@ -72,11 +72,11 @@
   <div class="crop"><h2>Gossip Spreads Messages.<br>Halaqa Keeps Their Terms.</h2></div>
 
   <div class="columns">
-    <div class="wide"><h3>The gap</h3><p>Gossip protocols spread a message from peer to peer with no central server. A signature can show who wrote it. It doesn’t show how it reached you, or what you may do with it.</p></div>
-    <div class="wide"><h3>What Halaqa adds</h3><p>The chain of transmission and the terms of handling travel with the message. Each peer checks them for itself before it passes on, keeps or acts on anything.</p></div>
-    <div><h3>Authenticity</h3><p>These are the author’s exact words. If a relayer changes one, the signature fails.</p></div>
-    <div><h3>Provenance</h3><p>Everyone who passes it on signs their link, so you can trace it back to its source.</p></div>
-    <div><h3>Deontic qualifiers</h3><p>Signed statements say whether an act is required, recommended, open, discouraged or forbidden, and who says so.</p></div>
+    <div class="wide"><h3>The gap</h3><p>Gossip protocols spread a message from peer to peer with no central server. A signature can show who said what. It doesn’t show when, where or how it reached you, or what you may do with it.</p></div>
+    <div class="wide"><h3>What Halaqa adds</h3><p>The whole context travels with the message, along with its terms. Each peer checks them for itself before it passes on, keeps or acts on anything.</p></div>
+    <div><h3>Authenticity</h3><p>Who said what. If a relayer changes one word, the signature fails.</p></div>
+    <div><h3>Provenance</h3><p>When, where and how. Everyone who passes it on signs their link, so you can trace it back to its source.</p></div>
+    <div><h3>Deontic qualifiers</h3><p>What you may do. Signed statements say whether an act is required, recommended, open, discouraged or forbidden, and who says so.</p></div>
   </div>
 
   <div class="crop" id="message-parts"><h2>What Travels With A Message</h2></div>
@@ -86,12 +86,12 @@
     <div class="window">
       <h4>Proposed design</h4>
       <dl>
-        <div><dt>Content</dt><dd>What the author wrote, byte for byte</dd></div>
-        <div><dt>Author</dt><dd>Who wrote it, with a signature over everything they sent</dd></div>
-        <div><dt>Context</dt><dd>The circle, rules and time it was written under</dd></div>
-        <div><dt>Qualifiers</dt><dd>For each act, such as passing it on or keeping it: its status, for whom, on what basis and who says so</dd></div>
-        <div><dt>Chain</dt><dd>One signed link for each peer that passed it on</dd></div>
-        <div><dt>Annotations</dt><dd>Qualifiers added later by others. They sit beside the message and never change it</dd></div>
+        <div><dt>Who</dt><dd>The author, and every peer that passed it on. Each one signs</dd></div>
+        <div><dt>What</dt><dd>The author’s words, byte for byte</dd></div>
+        <div><dt>When</dt><dd>When the author says it was written, and when each peer says it passed it on</dd></div>
+        <div><dt>Where</dt><dd>The circle it was said in, and the rules in force there</dd></div>
+        <div><dt>How</dt><dd>The route it took to reach you, one signed link at a time</dd></div>
+        <div><dt>What next</dt><dd>The qualifiers: what you may do with it, on what basis and who says so. Others can add more later without changing the message</dd></div>
       </dl>
     </div>
   </div>

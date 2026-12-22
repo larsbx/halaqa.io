@@ -17,10 +17,13 @@ export const ACTS = [
   { id: 'translate', label: 'Publish a translation' },
 ];
 
-const qualifier = (act, value, issuer, recognised = true) => ({ act, value, issuer, recognised });
+const qualifier = (act, value, issuer, { recognised = true, current = true } = {}) =>
+  ({ act, value, issuer, recognised, current });
 
 export const MESSAGE = {
   content: 'We meet on Friday.',
+  when: 'Tuesday',
+  where: 'Your circle',
   authentic: true,
   hops: [{ from: 'The author', signed: true }, { from: 'A peer', signed: true }],
   qualifiers: [
@@ -37,6 +40,8 @@ export const EVENTS = [
     apply: m => ({ ...m, hops: m.hops.map((h, i) => (i ? { ...h, signed: false } : h)) }) },
   { id: 'issuer_unknown', label: 'Your circle does not recognise the author as an issuer',
     apply: m => ({ ...m, qualifiers: m.qualifiers.map(q => ({ ...q, recognised: false })) }) },
+  { id: 'expired', label: 'The author’s qualifiers have expired',
+    apply: m => ({ ...m, qualifiers: m.qualifiers.map(q => ({ ...q, current: false })) }) },
   { id: 'opposed', label: 'Another issuer adds an opposing qualifier',
     apply: m => ({ ...m, qualifiers: [...m.qualifiers, qualifier('relay_in', 'Ḥarām', 'another issuer')] }) },
 ];
@@ -47,11 +52,13 @@ const unresolved = why => ({ kind: 'unresolved', stamp: 'Unresolved', why });
 
 export const resolve = ({ authentic, hops, qualifiers }, act) => {
   const relevant = qualifiers.filter(q => q.act === act);
-  const values = [...new Set(relevant.filter(q => q.recognised).map(q => q.value))];
+  const recognised = relevant.filter(q => q.recognised);
+  const values = [...new Set(recognised.filter(q => q.current).map(q => q.value))];
   if (!authentic) return { kind: 'rejected', stamp: 'Rejected', why: 'These are not the author’s words. The signature does not match.' };
   if (!hops.every(h => h.signed)) return unresolved('The chain has a gap, so you can’t tell how this reached you.');
   if (!relevant.length) return unresolved('No qualifier covers this act. Silence is not permission.');
-  if (!values.length) return unresolved('There is a qualifier, but not from an issuer your circle recognises.');
+  if (!recognised.length) return unresolved('There is a qualifier, but not from an issuer your circle recognises.');
+  if (!values.length) return unresolved('The qualifier has expired. It applied then, not now.');
   if (values.length > 1) return { kind: 'conflict', stamp: 'Conflict', why: 'Recognised issuers disagree. Someone with authority has to settle it.' };
   return { kind: 'derived', stamp: values[0], why: RULINGS[values[0]] };
 };
