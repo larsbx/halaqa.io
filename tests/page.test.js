@@ -22,3 +22,10 @@ test('every local asset exists and nothing loads from another origin', () => {
     assert.ok(existsSync(new URL(`../public/${path}`, import.meta.url)), path);
   }
 });
+
+test('page.js finds every module and element it uses', () => {
+  const script = read('src/page.js');
+  for (const path of matches(script, /from '\.\/([^']+)'/g)) assert.ok(existsSync(new URL(`../public/src/${path}`, import.meta.url)), path);
+  const ids = new Set(matches(html, /\bid="([^"]+)"/g));
+  for (const id of matches(script, /\$\('([^']+)'\)/g)) assert.ok(ids.has(id), `#${id}`);
+});

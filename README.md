@@ -13,7 +13,7 @@ npm start                                             # http://localhost:8787
 | --- | --- |
 | `public/index.html` | All page copy |
 | `public/styles.css` | Design tokens at the top, then layout |
-| `public/src/gate.js` | The 14 ordered gate checks, as pure functions |
+| `public/src/message.js` | The example message and how its status is resolved, as pure functions |
 | `public/src/dither.js` | The dithered sky and spheres |
 | `public/src/page.js` | Connects the page to the modules above |
 | `public/fonts/` | Host Grotesk, Departure Mono and Reem Kufi, under the SIL Open Font License |
@@ -21,9 +21,8 @@ npm start                                             # http://localhost:8787
 | `worker/index.js` | HTTP routes, confirmation email and the confirm/leave page |
 | `migrations/` | Database schema |
 
-`public/src/gate.js` restates `BuzzBridge.validate/1` from
-[biz-kit](https://github.com/larsbx/biz-kit/blob/main/apps/coop_substrate/lib/coop_substrate/halaqa/buzz_bridge.ex).
-If the checks change there, update the list in `tests/gate.test.js` first.
+`public/src/message.js` illustrates the proposed message design. It isn't the protocol: signed
+chains and qualifiers are not implemented yet, and the page says so. Its qualifiers are samples, not rulings.
 
 Status claims on the page come from biz-kit's
 [roadmap](https://github.com/larsbx/biz-kit/blob/main/docs/roadmap.md) and

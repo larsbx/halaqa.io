@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Halaqa</title>
-<meta name="description" content="Halaqa is a protocol for agreements and actions between people, organisations and AI agents that run separate systems. In development.">
+<meta name="description" content="Halaqa is a peer-to-peer protocol for messages that carry who said what, when, where and how it reached you, and what you may do with it. In development.">
 <meta name="theme-color" content="#3dbfae">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/host-grotesk.woff2" as="font" type="font/woff2" crossorigin>
@@ -18,7 +18,7 @@
   <a class="chip" href="#top">Halaqa</a>
   <nav aria-label="Main">
     <a class="chip" href="#protocol">Protocol</a>
-    <a class="chip" href="#objects">Objects</a>
+    <a class="chip" href="#message-parts">Message</a>
     <a class="chip" href="#stack">Stack</a>
     <a class="chip" href="#theory">Theory</a>
     <a class="chip" href="#faq">FAQ</a>
@@ -31,72 +31,74 @@
 <section class="hero" id="top">
   <canvas id="sky" aria-hidden="true"></canvas>
   <p class="intro">Halaqa <span aria-hidden="true">......................</span> A protocol in development</p>
-  <h1>A Protocol For Acting Together</h1>
-  <p class="lede">Halaqa gives people, organisations and AI agents a common way to propose, authorise and record shared actions, while each keeps its own system.</p>
+  <h1>Who. What. When.<br>Where. How.</h1>
+  <p class="lede">Halaqa is a protocol for passing messages from peer to peer. Each one carries who said what, when, where, and how it reached you. It also carries signed statements about what you may do with it.</p>
   <p class="actions"><a href="#protocol">See It Work</a> <a href="#join">Join The Wait List</a></p>
 </section>
 
 <section class="field">
   <div class="desk" id="protocol">
     <canvas id="spheres" aria-hidden="true"></canvas>
-    <h2 class="tab">halaqa.resolve</h2>
+    <h2 class="tab">halaqa.message</h2>
 
     <div class="window checks">
-      <h3>Proposal evt-0042</h3>
-      <p>An agent proposes to assign a load to a carrier. Halaqa resolves it against the circle’s current context. Untick a fact to see the answer change.</p>
-      <ol id="checks"></ol>
-      <noscript><p>This example needs JavaScript. It resolves a proposal against 14 facts, in order.</p></noscript>
+      <h3>Message msg-0042</h3>
+      <blockquote id="content">We meet on Friday.</blockquote>
+      <dl id="trail"></dl>
+      <fieldset><legend>What do you want to do with it?</legend><ol id="acts"></ol></fieldset>
+      <fieldset><legend>What happened on the way?</legend><ol id="events"></ol></fieldset>
+      <noscript><p>This example needs JavaScript. It shows how a message’s signature, chain and qualifiers decide what you may do with it.</p></noscript>
     </div>
 
     <div class="window verdict">
-      <h3>Result card</h3>
+      <h3>Your answer</h3>
       <div aria-live="polite">
-        <p class="stamp" id="stamp">Admitted</p>
-        <p id="explain">All 14 facts hold. A certificate can be issued.</p>
+        <p class="stamp" id="stamp">Mandūb</p>
+        <p id="explain">Recommended, not binding.</p>
       </div>
-      <pre id="card"></pre>
-      <button id="reset" type="button">Restore all</button>
+      <dl id="basis"></dl>
+      <button id="reset" type="button">Start again</button>
     </div>
 
     <div class="window ring">
-      <h3>Circle</h3>
-      <svg viewBox="0 0 120 120" role="img" aria-label="Eight members in a ring around one shared proposal"><g id="members"></g><rect x="50" y="50" width="20" height="20"/></svg>
+      <h3>Passing it on</h3>
+      <svg viewBox="0 0 120 120" role="img" aria-label="A message spreading around a ring of eight peers"><g id="members"></g></svg>
       <p lang="ar" dir="rtl">حلقة</p>
     </div>
 
-    <p class="note">Sample data, resolved in your browser with the same rules as the public reference code.</p>
+    <p class="note">A model of the proposed design, running in your browser. The qualifiers are samples, not religious rulings.</p>
   </div>
 
-  <div class="crop"><h2>APIs Share Data.<br>Halaqa Shares Decisions.</h2></div>
+  <div class="crop"><h2>Gossip Spreads Messages.<br>Halaqa Keeps Their Terms.</h2></div>
 
   <div class="columns">
-    <div class="wide"><h3>The gap</h3><p>An API lets two systems exchange data. An access token says which calls a client may make. Neither says who agreed to what, on whose behalf, or whether that agreement still holds.</p></div>
-    <div class="wide"><h3>What Halaqa adds</h3><p>One shared form for proposals, delegations, evidence and receipts. A supplier, a buyer and an AI agent can act on the same agreement without moving onto the same platform.</p></div>
-    <div><h3>For organisations</h3><p>Take part in joint work and keep control of your own records and rules.</p></div>
-    <div><h3>For AI agents</h3><p>Act under a delegation that names the capability, the tools and the purpose.</p></div>
-    <div><h3>For auditors</h3><p>Trace an action back to the proposal, the rules and the authority behind it.</p></div>
+    <div class="wide"><h3>The gap</h3><p>Gossip protocols spread a message from peer to peer with no central server. A signature can show who said what. It doesn’t show when, where or how it reached you, or what you may do with it.</p></div>
+    <div class="wide"><h3>What Halaqa adds</h3><p>The whole context travels with the message, along with its terms. Each peer checks them for itself before it passes on, keeps or acts on anything.</p></div>
+    <div><h3>Authenticity</h3><p>Who said what. If a relayer changes one word, the signature fails.</p></div>
+    <div><h3>Provenance</h3><p>When, where and how. Everyone who passes it on signs their link, so you can trace it back to its source.</p></div>
+    <div><h3>Deontic qualifiers</h3><p>What you may do. Signed statements say whether an act is required, recommended, open, discouraged or forbidden, and who says so.</p></div>
   </div>
 
-  <div class="crop" id="objects"><h2>Six Objects To Build With</h2></div>
+  <div class="crop" id="message-parts"><h2>What Travels With A Message</h2></div>
 
   <div class="dots table">
-    <h3 class="tab">halaqa.objects</h3>
+    <h3 class="tab">message.parts</h3>
     <div class="window">
-      <h4>From agreement to record</h4>
+      <h4>Proposed design</h4>
       <dl>
-        <div><dt>Circle</dt><dd>A group with members, a charter and a current version of its rules</dd></div>
-        <div><dt>Delegation</dt><dd>Lets a person or agent act for the circle, within a set capability, purpose and set of tools</dd></div>
-        <div><dt>Proposal</dt><dd>A signed request to do one specific thing</dd></div>
-        <div><dt>Attestation</dt><dd>A typed statement offered as evidence</dd></div>
-        <div><dt>Certificate</dt><dd>The answer: it binds the exact action to the circle, rules and delegation that allowed it</dd></div>
-        <div><dt>Receipt</dt><dd>A lasting record of what was received or done</dd></div>
+        <div><dt>Who</dt><dd>The author, and every peer that passed it on. Each one signs</dd></div>
+        <div><dt>What</dt><dd>The author’s words, byte for byte</dd></div>
+        <div><dt>When</dt><dd>When the author says it was written, and when each peer says it passed it on</dd></div>
+        <div><dt>Where</dt><dd>The circle it was said in, and the rules in force there</dd></div>
+        <div><dt>How</dt><dd>The route it took to reach you, one signed link at a time</dd></div>
+        <div><dt>What next</dt><dd>The qualifiers: what you may do with it, on what basis and who says so. Others can add more later without changing the message</dd></div>
       </dl>
     </div>
   </div>
 
   <div class="crop left" id="evidence">
     <h2>3 Languages.<br>Same Answers.</h2>
-    <p>Separate verifiers in Python, Elixir and Rust agree on all 74 cases in the signed test set. <a href="https://github.com/larsbx/biz-kit/blob/main/docs/roadmap.md">Read the record</a></p>
+    <p>Signatures are the part that works today. Separate verifiers in Python, Elixir and Rust agree on all 74 cases in the signed test set. <a href="https://github.com/larsbx/biz-kit/blob/main/docs/roadmap.md">Read the record</a></p>
   </div>
 
   <div class="columns panels">
@@ -113,13 +115,13 @@
         <h3 class="tab">exact.bytes</h3>
         <div class="window"><h4>Edit this message</h4>
           <label class="sr" for="message">Message text</label>
-          <textarea id="message" rows="4" spellcheck="false" autocomplete="off">{"circle":"demo-circle","action":"assign_load","epoch":7}</textarea>
+          <textarea id="message" rows="6" spellcheck="false" autocomplete="off">{"from":"the author","text":"We meet on Friday.","relay":"circle only"}</textarea>
           <p id="digest-state" aria-live="polite">Unchanged</p>
           <output id="digest" for="message"></output>
         </div>
       </div>
-      <h3>Sign the bytes you send</h3>
-      <p>A signature covers the exact message, so there is no JSON canonicalisation step to get wrong. Add a space above and the SHA-256 fingerprint changes.</p>
+      <h3>Change one word and it shows</h3>
+      <p>The signature covers the exact bytes, terms included. Edit the message above and its SHA-256 fingerprint changes, so nobody can quietly drop “circle only”.</p>
     </div>
   </div>
 
@@ -132,11 +134,11 @@
       <table>
         <thead><tr><th scope="col">Layer</th><th scope="col">Does</th><th scope="col">Does not decide</th></tr></thead>
         <tbody>
-          <tr><th scope="row">Your application</th><td>Carries out actions and issues receipts</td><td>What goes in another party’s records</td></tr>
-          <tr><th scope="row">Halaqa gateway</th><td>Checks proposals and routes evidence</td><td>How a circle governs itself</td></tr>
-          <tr><th scope="row">UṢŪL-K</th><td>Works out which rules apply</td><td>Who has the authority to set them</td></tr>
+          <tr><th scope="row">Your application</th><td>Shows messages and carries out actions</td><td>What a message’s terms are</td></tr>
+          <tr><th scope="row">Halaqa</th><td>Keeps content, chain and qualifiers together</td><td>Who has the right to set the terms</td></tr>
+          <tr><th scope="row">UṢŪL-K</th><td>Works out which qualifiers apply to you here</td><td>What the religious rulings are</td></tr>
           <tr><th scope="row">SANAD+</th><td>Carries provenance and attestations</td><td>Whether a signed claim is true</td></tr>
-          <tr><th scope="row">Iroh</th><td>Connects peers and moves data</td><td>Who may act</td></tr>
+          <tr><th scope="row">Iroh</th><td>Connects peers and moves data</td><td>Who may pass a message on</td></tr>
         </tbody>
       </table>
     </div>
@@ -144,7 +146,7 @@
 
   <div class="crop" id="theory">
     <h2>Two Theories At Its Base</h2>
-    <p>Algebraic Context Theory (ACT) covers when a conclusion still applies. Islamic Deontic Logic covers what kind of conclusion it is. The protocol is being designed on both; the current code came first and has not yet been derived from them.</p>
+    <p>Islamic Deontic Logic gives the qualifiers their meaning. Algebraic Context Theory (ACT) works out whether one still applies when a message reaches a new person, place or time. The protocol is being designed on both and is not yet proved against them.</p>
   </div>
 
   <div class="columns panels">
@@ -161,7 +163,7 @@
           </dl></div>
       </div>
       <h3>Algebraic Context Theory (ACT)</h3>
-      <p>A conclusion holds in a stated context. If the facts, evidence, time or authority change, it must be checked again before anyone relies on it. <a href="https://github.com/larsbx/usul-al-fiqh-deontic-circuits/blob/6df5be0b5d12bd36a0696a9052fc90b9b08e28e9/docs/research/ida-context-theory.md">Read the context theory</a></p>
+      <p>A qualifier holds in a stated context. If the facts, evidence, time or authority change, it must be checked again before anyone relies on it. <a href="https://github.com/larsbx/usul-al-fiqh-deontic-circuits/blob/6df5be0b5d12bd36a0696a9052fc90b9b08e28e9/docs/research/ida-context-theory.md">Read the context theory</a></p>
     </div>
     <div class="wide">
       <div class="dots">
@@ -176,7 +178,7 @@
           </dl></div>
       </div>
       <h3>Islamic Deontic Logic</h3>
-      <p>Permission is more than yes or no. Missing or conflicting evidence stays unresolved: it never turns into permission by default. The logic checks reasoning. It does not issue religious rulings, which belong to recognised authorities. <a href="https://github.com/larsbx/usul-al-fiqh-deontic-circuits/blob/6df5be0b5d12bd36a0696a9052fc90b9b08e28e9/docs/research/islamic-deontic-algebra-spec.md">Read the specification</a></p>
+      <p>A message’s terms are more than allowed or blocked. Missing or conflicting qualifiers stay unresolved: silence never turns into permission. The logic checks reasoning. It does not issue religious rulings, which belong to recognised authorities. <a href="https://github.com/larsbx/usul-al-fiqh-deontic-circuits/blob/6df5be0b5d12bd36a0696a9052fc90b9b08e28e9/docs/research/islamic-deontic-algebra-spec.md">Read the specification</a></p>
     </div>
   </div>
 
@@ -185,17 +187,17 @@
   <div class="columns">
     <div class="wide"><h3>Working in tests</h3>
       <ul>
-        <li>Resolving a proposal to a certificate or a named reason</li>
         <li>Signature verifiers in three languages</li>
         <li>Peer-to-peer exchange over Iroh, direct and relayed</li>
         <li>Receipts that survive a lost reply and a restart</li>
+        <li>A small gossip pilot for public announcements</li>
       </ul></div>
     <div class="wide"><h3>Next</h3>
       <ul>
-        <li>A run between two independently administered hosts</li>
-        <li>Deriving the resolution rules from the two theories</li>
-        <li>Settled formats for events, authority and replication</li>
-        <li>A first live action. Until then, nothing runs in production</li>
+        <li>A message format with signed chains and qualifiers</li>
+        <li>Who may issue a qualifier, and what applies when there is none</li>
+        <li>Proofs that the format keeps its promises</li>
+        <li>A run between two independent hosts. Nothing is in production yet</li>
       </ul></div>
   </div>
 </section>
@@ -224,12 +226,14 @@
 <section class="faq" id="faq">
   <h2>Fair Questions</h2>
   <div>
-    <details open><summary>What can I build today?</summary><p>Experiments. You can read the public code, run the test cases and write your own verifier. There is no SDK or stable format yet, so don’t build a product on it.</p></details>
-    <details><summary>How is this different from OAuth?</summary><p>OAuth lets an application access a resource. Halaqa is about joint actions: who proposed one, which group’s rules apply, who delegated the authority and what happened. The two can work side by side.</p></details>
-    <details><summary>How do AI agents fit in?</summary><p>An agent acts under a delegation, like any other delegate. It names the capability, tools and purpose, and it can be revoked. Actions already committed stay on the record.</p></details>
-    <details><summary>Do I need a central server or a blockchain?</summary><p>No. In the proposed design, peers connect directly over Iroh, with relays where a direct connection isn’t possible. Each party keeps its own records.</p></details>
-    <details><summary>What does the name mean?</summary><p>“Halaqa” is Arabic for a circle, often a circle of people learning together. In the protocol, a circle is a group acting under rules it shares.</p></details>
-    <details><summary>Where is the code?</summary><p>Start with the <a href="https://github.com/larsbx/biz-kit/blob/main/docs/architecture/2026-10-31-halaqa-iroh-federation-boundary.md">federation design</a>, then the <a href="https://github.com/larsbx/biz-kit/blob/main/apps/coop_substrate/docs/halaqa_buzz_integration_v1.md">integration contract</a> and the <a href="https://github.com/larsbx/biz-kit/blob/main/apps/coop_substrate/lib/coop_substrate/halaqa/buzz_bridge.ex">resolution code</a>.</p></details>
+    <details open><summary>What can I build today?</summary><p>Experiments. You can read the public code, run the signature test cases and write your own verifier. Chains and qualifiers are still a design, and there is no SDK or stable format yet, so don’t build a product on it.</p></details>
+    <details><summary>How is this different from other gossip protocols?</summary><p>They focus on getting a message to every peer quickly, and many can verify its author. Halaqa also carries how the message reached you and what its terms are, and a peer checks those before passing it on.</p></details>
+    <details><summary>Does every message go to everyone?</summary><p>No. In the current draft, gossip is only for public announcements. Anything else goes to the peers it is addressed to.</p></details>
+    <details><summary>Can a qualifier stop someone leaking a message?</summary><p>No. If someone removes or changes a qualifier, the signature shows it. Nothing can stop a person from copying what they can read. A qualifier says what they should do, and leaves a record of what they were told.</p></details>
+    <details><summary>Are the qualifiers religious rulings?</summary><p>No. A qualifier is a signed claim by whoever issued it. It uses the five categories of Islamic law, but the software issues no rulings, and your circle decides whose qualifiers it recognises.</p></details>
+    <details><summary>How do AI agents fit in?</summary><p>An agent can read the terms before it passes on or acts on a message. The terms don’t give it authority: it still needs a delegation from the people it acts for.</p></details>
+    <details><summary>What does the name mean?</summary><p>“Halaqa” is Arabic for a circle, often a circle of people learning together. In the protocol, a circle is a group with rules it shares.</p></details>
+    <details><summary>Where is the code?</summary><p>Start with the <a href="https://github.com/larsbx/biz-kit/blob/main/docs/architecture/2026-10-31-halaqa-iroh-federation-boundary.md">federation design</a>, which covers the transport and the signature test cases.</p></details>
   </div>
 </section>
 </main>
