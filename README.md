@@ -49,5 +49,5 @@ npx wrangler d1 execute halaqa-io --remote --command \
 In a Claude Code cloud session with the token saved as a network secret, `wrangler deploy` fails with a 401 at the asset upload: the session's proxy replaces Wrangler's short-lived upload token. Deploy through Workers Builds or from your own machine.
 
 1. Connect this repository to the `halaqa-io` Worker (Cloudflare dashboard, Settings, Builds) with deploy command `npm run deploy`, so each push to `main` goes live.
-2. Move halaqa.io's DNS from Namecheap to Cloudflare, copying the email-forwarding records first. Then add the `routes` line in `wrangler.jsonc`.
+2. Move halaqa.io's DNS from Namecheap to Cloudflare, and recreate any @halaqa.io forwarding in Cloudflare Email Routing, since Namecheap's forwarding depends on its own DNS. Then add the `routes` line in `wrangler.jsonc`.
 3. For confirmation emails, onboard halaqa.io to Cloudflare Email Sending on the Workers Paid plan. Then add the `send_email` line.
