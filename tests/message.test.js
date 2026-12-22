@@ -7,7 +7,7 @@ const subsets = ids => Array.from({ length: 2 ** ids.length }, (_, mask) => new 
 const outcome = (act, ...events) => resolve(after(new Set(events)), act);
 
 test('an untouched message answers each act from its own qualifier', () => {
-  assert.deepEqual(acts.map(act => outcome(act).stamp), ['Mandūb', 'Ḥarām', 'Mubāḥ', 'Unresolved']);
+  assert.deepEqual(acts.map(act => outcome(act).stamp), ['Recommended', 'Forbidden', 'Open', 'Unresolved']);
 });
 
 test('each event has its own outcome', () => {
@@ -15,12 +15,12 @@ test('each event has its own outcome', () => {
   assert.equal(outcome('relay_in', 'hop_unsigned').stamp, 'Unresolved');
   assert.equal(outcome('relay_in', 'issuer_unknown').stamp, 'Unresolved');
   assert.equal(outcome('relay_in', 'expired').stamp, 'Unresolved');
-  assert.equal(outcome('relay_in', 'expired', 'opposed').stamp, 'Ḥarām', 'an expired qualifier cannot contest a current one');
+  assert.equal(outcome('relay_in', 'expired', 'opposed').stamp, 'Forbidden', 'an expired qualifier cannot contest a current one');
   assert.equal(outcome('relay_in', 'opposed').stamp, 'Conflict');
-  assert.equal(outcome('relay_out', 'opposed').stamp, 'Ḥarām', 'a dispute about one act leaves the others alone');
+  assert.equal(outcome('relay_out', 'opposed').stamp, 'Forbidden', 'a dispute about one act leaves the others alone');
 });
 
-test('∀ events, acts: a ruling needs an intact message, a full chain and exactly one admitted value', () => {
+test('∀ events, acts: a status needs an intact message, a full chain and exactly one admitted value', () => {
   for (const events of subsets(EVENTS.map(e => e.id))) for (const act of acts) {
     const message = after(events);
     const { kind } = resolve(message, act);

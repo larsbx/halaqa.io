@@ -21,10 +21,10 @@ const renderMessage = () => {
 
   $('content').textContent = message.content;
   $('trail').innerHTML = rows([
-    ['Who', `The author (signature ${message.authentic ? 'matches' : 'does not match'})`],
+    ['Who', `Agent A (signature ${message.authentic ? 'matches' : 'does not match'})`],
     ['When', message.when],
     ['Where', message.where],
-    ['How', [...message.hops.map(h => h.from + (h.signed ? '' : ' (unsigned)')), 'you'].join(' → ')],
+    ['How', [...message.hops.map(h => h.from + (h.signed ? '' : ' (unsigned)')), 'your agent'].join(' → ')],
   ]);
   $('stamp').dataset.kind = kind;
   $('stamp').textContent = stamp;

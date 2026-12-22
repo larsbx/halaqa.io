@@ -27,8 +27,8 @@ chains and qualifiers are not implemented yet, and the page says so. Its qualifi
 Status claims on the page come from biz-kit's
 [roadmap](https://github.com/larsbx/biz-kit/blob/main/docs/roadmap.md) and
 [federation design](https://github.com/larsbx/biz-kit/blob/main/docs/architecture/2026-10-31-halaqa-iroh-federation-boundary.md).
-The theory section follows the context theory and algebra specification in
-[usul-al-fiqh-deontic-circuits](https://github.com/larsbx/usul-al-fiqh-deontic-circuits), pinned by commit.
+The research section cites published work only. Check a reference before adding it, and keep the
+pairings with Islamic terms labelled as candidates until specialists have reviewed them.
 Keep them in step, and don't publish details from private repositories here.
 
 ## Signups
