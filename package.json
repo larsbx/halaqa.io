@@ -1,0 +1,13 @@
+{
+  "name": "halaqa.io",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test",
+    "start": "wrangler dev",
+    "deploy": "wrangler d1 migrations apply halaqa-io --remote && wrangler deploy"
+  },
+  "devDependencies": {
+    "wrangler": "^4.176.2"
+  }
+}
