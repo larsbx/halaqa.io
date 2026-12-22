@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Halaqa</title>
+<meta name="description" content="Halaqa checks who authorised an action before it runs. An open experiment in shared work between independent groups.">
+<meta name="theme-color" content="#3dbfae">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/host-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+<script type="module" src="src/page.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+
+<header>
+  <a class="chip" href="#top">Halaqa</a>
+  <nav aria-label="Main">
+    <a class="chip" href="#gate">Gate</a>
+    <a class="chip" href="#evidence">Evidence</a>
+    <a class="chip" href="#roles">Roles</a>
+    <a class="chip" href="#status">Status</a>
+    <a class="chip" href="#faq">FAQ</a>
+  </nav>
+  <a class="chip dark" href="https://github.com/larsbx/biz-kit">Source</a>
+</header>
+
+<main id="main">
+<section class="hero" id="top">
+  <canvas id="sky" aria-hidden="true"></canvas>
+  <p class="intro">Introducing Halaqa <span aria-hidden="true">......................</span> Authority, checked first</p>
+  <h1>A Signature Is Not Permission</h1>
+  <p class="lede">A signature shows which key signed. Halaqa asks the next question: was this action authorised, by this circle, under the rules in force today?</p>
+  <p class="actions"><a href="#gate">Try The Gate</a> <a href="#status">See What Works</a></p>
+</section>
+
+<section class="field">
+  <div class="desk" id="gate">
+    <canvas id="spheres" aria-hidden="true"></canvas>
+    <h2 class="tab">halaqa.gate</h2>
+
+    <div class="window checks">
+      <h3>Proposal evt-0042</h3>
+      <p>Assign a load to a dispatch agent. Untick any condition to break it.</p>
+      <ol id="checks"></ol>
+      <noscript><p>The interactive gate needs JavaScript. It runs 14 ordered checks and refuses at the first failure.</p></noscript>
+    </div>
+
+    <div class="window verdict">
+      <h3>Result card</h3>
+      <div aria-live="polite">
+        <p class="stamp" id="stamp">Admitted</p>
+        <p id="explain">All 14 checks hold.</p>
+      </div>
+      <pre id="card"></pre>
+      <button id="reset" type="button">Restore all</button>
+    </div>
+
+    <div class="window ring">
+      <h3>Circle</h3>
+      <svg viewBox="0 0 120 120" role="img" aria-label="Eight members in a ring around one shared proposal"><g id="members"></g><rect x="50" y="50" width="20" height="20"/></svg>
+      <p lang="ar" dir="rtl">حلقة</p>
+    </div>
+
+    <p class="note">Sample proposal. The checks and their order follow the public bridge code; nothing here is sent anywhere.</p>
+  </div>
+
+  <div class="crop"><h2>We Check The Authority, Not Just The Key</h2></div>
+
+  <div class="columns">
+    <div class="wide"><h3>Not a group chat</h3><p>In a chat, being in the room is often enough to make things happen. In Halaqa, a message can carry a proposal, a discussion or an attestation. None of those can cause an effect by arriving.</p></div>
+    <div class="wide"><h3>A circle with rules</h3><p>“Halaqa” is Arabic for a circle, often a circle of people learning together. Here a circle is a group with its own members, charter and delegations. A proposal is judged against that circle’s current rules.</p></div>
+    <div><h3>Refuse by default</h3><p>One failed check stops the action and names the reason.</p></div>
+    <div><h3>Record before acting</h3><p>The authorisation must be stored before any effect may run.</p></div>
+    <div><h3>No double effects</h3><p>The same proposal twice is a duplicate. The same ID with different content is a conflict.</p></div>
+  </div>
+
+  <div class="crop left" id="evidence">
+    <h2>8 Valid.<br>66 Refused.</h2>
+    <p>Results of the signed test set: 74 synthetic cases, checked separately in Python, Elixir and Rust. <a href="https://github.com/larsbx/biz-kit/blob/main/docs/roadmap.md">Read the record</a></p>
+  </div>
+
+  <div class="columns panels">
+    <div class="wide">
+      <div class="dots">
+        <h3 class="tab">test.cases</h3>
+        <div class="window"><h4>Signed draft 2</h4><div id="cases" role="img" aria-label="74 squares: 8 valid, 66 refused"></div><p><b class="ok"></b> 8 signature valid <b></b> 66 refused</p></div>
+      </div>
+      <h3>Most of the work is saying no</h3>
+      <p>The refused cases include forged signatures, altered payloads, revoked keys, expired messages and the wrong recipient. Even the 8 valid ones are labelled “authority unverified”, because a good signature settles only who signed.</p>
+    </div>
+    <div class="wide">
+      <div class="dots">
+        <h3 class="tab">exact.bytes</h3>
+        <div class="window"><h4>Edit this message</h4>
+          <label class="sr" for="message">Message text</label>
+          <textarea id="message" rows="4" spellcheck="false" autocomplete="off">{"circle":"demo-circle","action":"assign_load","epoch":7}</textarea>
+          <p id="digest-state" aria-live="polite">Unchanged</p>
+          <output id="digest" for="message"></output>
+        </div>
+      </div>
+      <h3>One extra space is a different message</h3>
+      <p>Signatures bind the exact bytes. Add a space above and the SHA-256 fingerprint changes completely, so a signature over the original no longer matches.</p>
+    </div>
+  </div>
+
+  <div class="crop" id="roles"><h2>Each Part Knows What It Cannot Decide</h2></div>
+
+  <div class="dots table">
+    <h3 class="tab">halaqa.roles</h3>
+    <div class="window">
+      <h4>Who does what</h4>
+      <table>
+        <thead><tr><th scope="col">Part</th><th scope="col">Does</th><th scope="col">Never implies</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Iroh</th><td>Connects peers and moves data</td><td>That the sender may act</td></tr>
+          <tr><th scope="row">Halaqa gateway</th><td>Checks proposals and routes evidence</td><td>Power to invent governance</td></tr>
+          <tr><th scope="row">SANAD+</th><td>Carries provenance and attestations</td><td>That signed means true</td></tr>
+          <tr><th scope="row">UṢŪL-K</th><td>Resolves which norms apply, with recognised authorities</td><td>Authority from a software role label</td></tr>
+          <tr><th scope="row">Business apps</th><td>Admit actions and issue receipts</td><td>Permission to write another group’s facts</td></tr>
+          <tr><th scope="row">Hawala</th><td>Runs its own governed payment protocol</td><td>That a business receipt settles a debt</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="crop" id="status"><h2>Working In Tests. Switched Off In Production.</h2></div>
+
+  <div class="columns">
+    <div class="wide"><h3>Working in tests</h3>
+      <ul>
+        <li>The 14-check gate, refusing by default</li>
+        <li>Signature checks in three languages</li>
+        <li>Peer-to-peer exchange over Iroh, direct and relayed</li>
+        <li>Receipts recovered after a lost reply and a restart, with no second delivery</li>
+      </ul></div>
+    <div class="wide"><h3>Still open</h3>
+      <ul>
+        <li>A run between two independently administered hosts</li>
+        <li>Adopted formats for events, authority and replication</li>
+        <li>A recognised governance signing key</li>
+        <li>Any live effect: the production switch stays off until these are settled</li>
+      </ul></div>
+  </div>
+</section>
+
+<section class="faq" id="faq">
+  <h2>Fair Questions</h2>
+  <div>
+    <details open><summary>What is Halaqa?</summary><p>A way for independent groups to propose, check and record shared actions. It separates who sent something from whether they were allowed to do it.</p></details>
+    <details><summary>Can I use it today?</summary><p>Not for real work. The code runs in tests and rehearsals only, and there is no service to sign up for. You can read the public code and the design notes.</p></details>
+    <details><summary>Does it need a central server?</summary><p>The proposed design connects peers directly over Iroh, with relays where a direct connection is not possible. Peers would not need to run public web servers.</p></details>
+    <details><summary>Does Halaqa issue religious rulings?</summary><p>No. Normative questions belong to recognised authorities. Software can carry their decisions and the evidence for them. It cannot create that authority.</p></details>
+    <details><summary>What happens when a delegation is revoked?</summary><p>New proposals that rely on it are refused. Actions already committed stay in the record, because revoking permission does not rewrite history.</p></details>
+    <details><summary>Where can I read more?</summary><p>Start with the <a href="https://github.com/larsbx/biz-kit/blob/main/docs/architecture/2026-10-31-halaqa-iroh-federation-boundary.md">federation design</a>, then the <a href="https://github.com/larsbx/biz-kit/blob/main/apps/coop_substrate/docs/halaqa_buzz_integration_v1.md">bridge contract</a> and the <a href="https://github.com/larsbx/biz-kit/blob/main/apps/coop_substrate/lib/coop_substrate/halaqa/buzz_bridge.ex">gate code</a>.</p></details>
+  </div>
+</section>
+</main>
+
+<footer>
+  <p class="wordmark"><span>Halaqa</span> <span lang="ar" dir="rtl">حلقة</span></p>
+  <p>In development. No accounts, cookies or tracking on this site. <a href="https://github.com/larsbx/halaqa.io">Site source</a></p>
+</footer>
+</body>
+</html>
