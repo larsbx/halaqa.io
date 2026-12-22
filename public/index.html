@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Halaqa</title>
-<meta name="description" content="Halaqa is a peer-to-peer protocol for messages that carry who said what, when, where and how it reached you, and what you may do with it. In development.">
+<meta name="description" content="Halaqa is an interoperability protocol for AI agents: shared abstractions for messages, provenance, delegation, context and permission. In development.">
 <meta name="theme-color" content="#3dbfae">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/host-grotesk.woff2" as="font" type="font/woff2" crossorigin>
@@ -17,10 +17,10 @@
 <header>
   <a class="chip" href="#top">Halaqa</a>
   <nav aria-label="Main">
-    <a class="chip" href="#protocol">Protocol</a>
-    <a class="chip" href="#message-parts">Message</a>
-    <a class="chip" href="#stack">Stack</a>
-    <a class="chip" href="#theory">Theory</a>
+    <a class="chip" href="#abstractions">Concepts</a>
+    <a class="chip" href="#example">Example</a>
+    <a class="chip" href="#fit">Fit</a>
+    <a class="chip" href="#research">Research</a>
     <a class="chip" href="#faq">FAQ</a>
     <a class="chip" href="#join">Join</a>
   </nav>
@@ -30,14 +30,91 @@
 <main id="main">
 <section class="hero" id="top">
   <canvas id="sky" aria-hidden="true"></canvas>
-  <p class="intro">Halaqa <span aria-hidden="true">......................</span> A protocol in development</p>
-  <h1>Who. What. When.<br>Where. How.</h1>
-  <p class="lede">Halaqa is a protocol for passing messages from peer to peer. Each one carries who said what, when, where, and how it reached you. It also carries signed statements about what you may do with it.</p>
-  <p class="actions"><a href="#protocol">See It Work</a> <a href="#join">Join The Wait List</a></p>
+  <p class="intro">Halaqa <span aria-hidden="true">............</span> Agent interoperability</p>
+  <h1>Agents Are New.<br>Trust Is Ancient.</h1>
+  <p class="lede">Halaqa is an interoperability protocol for AI agents. It gives agents built by different people shared abstractions for messages, provenance, delegation, context and permission.</p>
+  <p class="actions"><a href="#abstractions">See The Concepts</a> <a href="#join">Join The Wait List</a></p>
 </section>
 
 <section class="field">
-  <div class="desk" id="protocol">
+  <div class="crop"><h2>The Problem Is Older Than Software</h2></div>
+
+  <div class="columns">
+    <div class="wide"><h3>The gap</h3><p>Agents can already call tools and hand each other tasks. They still lack a shared way to say whom they act for, how they know something, where it holds and what may be done with it.</p></div>
+    <div class="wide"><h3>The older answer</h3><p>People have long had to rely on messages, witnesses and representatives they never met. Islamic scholarship made careful disciplines out of that. Halaqa is turning their ideas into abstractions for software.</p></div>
+    <div><h3>If you build agents</h3><p>Start with the concepts and the worked example. No background in Islamic law is needed.</p></div>
+    <div><h3>If you design protocols</h3><p>See how it fits beside MCP and A2A, and test the signature layer against your own code.</p></div>
+    <div><h3>If you study law or logic</h3><p>Go to the research section for the formal theories of context we are comparing.</p></div>
+  </div>
+
+  <div class="crop" id="abstractions"><h2>Eight Concepts Agents Can Share</h2></div>
+
+  <div class="dots table">
+    <h3 class="tab">halaqa.concepts</h3>
+    <div class="window">
+      <h4>Each one answers a question between agents</h4>
+      <table>
+        <thead><tr><th scope="col">Concept</th><th scope="col">The question</th><th scope="col">Classical counterpart</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Message</th><td>What exactly was said?</td><td data-label="Classical counterpart: ">Matn, the text of a report</td></tr>
+          <tr><th scope="row">Chain</th><td>How did it reach me, and through whom?</td><td data-label="Classical counterpart: ">Isnād, the chain of transmitters</td></tr>
+          <tr><th scope="row">Attestation</th><td>Who vouches for this, and for what?</td><td data-label="Classical counterpart: ">Shahāda, testimony</td></tr>
+          <tr><th scope="row">Delegation</th><td>Whom does this agent act for, and how far?</td><td data-label="Classical counterpart: ">Wakāla, agency</td></tr>
+          <tr><th scope="row">Context</th><td>Where and when does this hold?</td><td data-label="Classical counterpart: ">Qarīna, an indicator that fixes meaning</td></tr>
+          <tr><th scope="row">Qualifier</th><td>What may I do with it?</td><td data-label="Classical counterpart: ">Ḥukm, a ruling on an act</td></tr>
+          <tr><th scope="row">Conflict</th><td>What if two sources disagree?</td><td data-label="Classical counterpart: ">Taʿāruḍ, conflict between proofs</td></tr>
+          <tr><th scope="row">Circle</th><td>Whose rules apply here?</td><td data-label="Classical counterpart: ">Ḥalaqa, a circle of learning</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="columns panels">
+    <div class="wide">
+      <div class="dots">
+        <h3 class="tab">message.ts</h3>
+        <div class="window"><h4>Sketch, not a released API</h4><pre tabindex="0"><code>type Message = {
+  content: Bytes           // what
+  author: Principal        // who
+  writtenAt: Time          // when, as claimed
+  context: Context         // where: whose rules
+  qualifiers: Qualifier[]  // what you may do
+  signature: Signature
+}
+
+type Hop = {
+  previous: Hash           // how it got here
+  from: Principal
+  to: Principal
+  signature: Signature
+}</code></pre></div>
+      </div>
+      <h3>One message carries its own context</h3>
+      <p>Who, what, when, where and how travel together, so an agent doesn’t have to trust whichever system delivered it.</p>
+    </div>
+    <div class="wide">
+      <div class="dots">
+        <h3 class="tab">resolve.ts</h3>
+        <div class="window"><h4>Sketch, not a released API</h4><pre tabindex="0"><code>resolve(message, act, reader): Answer
+
+type Answer =
+  | { kind: "derived",      status: Status }
+  | { kind: "unresolved",   missing: Fact[] }
+  | { kind: "conflict",     between: Claim[] }
+  | { kind: "out_of_scope", reason: string }
+
+type Status =
+  | "required" | "recommended" | "open"
+  | "discouraged" | "forbidden"</code></pre></div>
+      </div>
+      <h3>Four kinds of answer, never a bare yes</h3>
+      <p>“I don’t know” and “these sources disagree” are different results, and neither one is permission. Your agent can ask for evidence or hand over to a person.</p>
+    </div>
+  </div>
+
+  <div class="crop"><h2>Ask Before You Act</h2></div>
+
+  <div class="desk" id="example">
     <canvas id="spheres" aria-hidden="true"></canvas>
     <h2 class="tab">halaqa.message</h2>
 
@@ -45,16 +122,16 @@
       <h3>Message msg-0042</h3>
       <blockquote id="content">We meet on Friday.</blockquote>
       <dl id="trail"></dl>
-      <fieldset><legend>What do you want to do with it?</legend><ol id="acts"></ol></fieldset>
+      <fieldset><legend>What does your agent want to do?</legend><ol id="acts"></ol></fieldset>
       <fieldset><legend>What happened on the way?</legend><ol id="events"></ol></fieldset>
-      <noscript><p>This example needs JavaScript. It shows how a message’s signature, chain and qualifiers decide what you may do with it.</p></noscript>
+      <noscript><p>This example needs JavaScript. It shows how a message’s signature, chain and qualifiers decide what your agent may do with it.</p></noscript>
     </div>
 
     <div class="window verdict">
       <h3>Your answer</h3>
       <div aria-live="polite">
-        <p class="stamp" id="stamp">Mandūb</p>
-        <p id="explain">Recommended, not binding.</p>
+        <p class="stamp" id="stamp">Recommended</p>
+        <p id="explain">A good idea, not binding.</p>
       </div>
       <dl id="basis"></dl>
       <button id="reset" type="button">Start again</button>
@@ -62,43 +139,16 @@
 
     <div class="window ring">
       <h3>Passing it on</h3>
-      <svg viewBox="0 0 120 120" role="img" aria-label="A message spreading around a ring of eight peers"><g id="members"></g></svg>
+      <svg viewBox="0 0 120 120" role="img" aria-label="A message spreading around a ring of eight agents"><g id="members"></g></svg>
       <p lang="ar" dir="rtl">حلقة</p>
     </div>
 
-    <p class="note">A model of the proposed design, running in your browser. The qualifiers are samples, not religious rulings.</p>
-  </div>
-
-  <div class="crop"><h2>Gossip Spreads Messages.<br>Halaqa Keeps Their Terms.</h2></div>
-
-  <div class="columns">
-    <div class="wide"><h3>The gap</h3><p>Gossip protocols spread a message from peer to peer with no central server. A signature can show who said what. It doesn’t show when, where or how it reached you, or what you may do with it.</p></div>
-    <div class="wide"><h3>What Halaqa adds</h3><p>The whole context travels with the message, along with its terms. Each peer checks them for itself before it passes on, keeps or acts on anything.</p></div>
-    <div><h3>Authenticity</h3><p>Who said what. If a relayer changes one word, the signature fails.</p></div>
-    <div><h3>Provenance</h3><p>When, where and how. Everyone who passes it on signs their link, so you can trace it back to its source.</p></div>
-    <div><h3>Deontic qualifiers</h3><p>What you may do. Signed statements say whether an act is required, recommended, open, discouraged or forbidden, and who says so.</p></div>
-  </div>
-
-  <div class="crop" id="message-parts"><h2>What Travels With A Message</h2></div>
-
-  <div class="dots table">
-    <h3 class="tab">message.parts</h3>
-    <div class="window">
-      <h4>Proposed design</h4>
-      <dl>
-        <div><dt>Who</dt><dd>The author, and every peer that passed it on. Each one signs</dd></div>
-        <div><dt>What</dt><dd>The author’s words, byte for byte</dd></div>
-        <div><dt>When</dt><dd>When the author says it was written, and when each peer says it passed it on</dd></div>
-        <div><dt>Where</dt><dd>The circle it was said in, and the rules in force there</dd></div>
-        <div><dt>How</dt><dd>The route it took to reach you, one signed link at a time</dd></div>
-        <div><dt>What next</dt><dd>The qualifiers: what you may do with it, on what basis and who says so. Others can add more later without changing the message</dd></div>
-      </dl>
-    </div>
+    <p class="note">A model of the proposed design, running in your browser. The qualifiers are samples.</p>
   </div>
 
   <div class="crop left" id="evidence">
     <h2>3 Languages.<br>Same Answers.</h2>
-    <p>Signatures are the part that works today. Separate verifiers in Python, Elixir and Rust agree on all 74 cases in the signed test set. <a href="https://github.com/larsbx/biz-kit/blob/main/docs/roadmap.md">Read the record</a></p>
+    <p>The signature layer works today. Separate verifiers in Python, Elixir and Rust agree on all 74 cases in the signed test set. <a href="https://github.com/larsbx/biz-kit/blob/main/docs/roadmap.md">Read the record</a></p>
   </div>
 
   <div class="columns panels">
@@ -115,7 +165,7 @@
         <h3 class="tab">exact.bytes</h3>
         <div class="window"><h4>Edit this message</h4>
           <label class="sr" for="message">Message text</label>
-          <textarea id="message" rows="6" spellcheck="false" autocomplete="off">{"from":"the author","text":"We meet on Friday.","relay":"circle only"}</textarea>
+          <textarea id="message" rows="6" spellcheck="false" autocomplete="off">{"from":"agent-a","text":"We meet on Friday.","relay":"circle only"}</textarea>
           <p id="digest-state" aria-live="polite">Unchanged</p>
           <output id="digest" for="message"></output>
         </div>
@@ -125,60 +175,71 @@
     </div>
   </div>
 
-  <div class="crop" id="stack"><h2>Fits Around Your Application</h2></div>
+  <div class="crop" id="fit"><h2>Beside The Protocols You Use</h2><p>This is how we see the fit. There are no MCP or A2A adapters yet.</p></div>
 
   <div class="dots table">
-    <h3 class="tab">halaqa.stack</h3>
+    <h3 class="tab">halaqa.fit</h3>
     <div class="window">
       <h4>Each layer has one job</h4>
       <table>
-        <thead><tr><th scope="col">Layer</th><th scope="col">Does</th><th scope="col">Does not decide</th></tr></thead>
+        <thead><tr><th scope="col">Layer</th><th scope="col">Handles</th><th scope="col">Leaves open</th></tr></thead>
         <tbody>
-          <tr><th scope="row">Your application</th><td>Shows messages and carries out actions</td><td>What a message’s terms are</td></tr>
-          <tr><th scope="row">Halaqa</th><td>Keeps content, chain and qualifiers together</td><td>Who has the right to set the terms</td></tr>
-          <tr><th scope="row">UṢŪL-K</th><td>Works out which qualifiers apply to you here</td><td>What the religious rulings are</td></tr>
-          <tr><th scope="row">SANAD+</th><td>Carries provenance and attestations</td><td>Whether a signed claim is true</td></tr>
-          <tr><th scope="row">Iroh</th><td>Connects peers and moves data</td><td>Who may pass a message on</td></tr>
+          <tr><th scope="row">MCP</th><td>Connecting an agent to tools and data</td><td data-label="Leaves open: ">What other agents may do with the results</td></tr>
+          <tr><th scope="row">A2A</th><td>Agents finding each other and exchanging tasks</td><td data-label="Leaves open: ">How a claim reached you, and on what terms</td></tr>
+          <tr><th scope="row">Halaqa</th><td>Provenance, delegation, context and permission</td><td data-label="Leaves open: ">How your agent reasons and which tools it uses</td></tr>
+          <tr><th scope="row">Iroh</th><td>Connecting peers directly and moving data</td><td data-label="Leaves open: ">What the data means</td></tr>
         </tbody>
       </table>
     </div>
   </div>
 
-  <div class="crop" id="theory">
-    <h2>Two Theories At Its Base</h2>
-    <p>Islamic Deontic Logic gives the qualifiers their meaning. Algebraic Context Theory (ACT) works out whether one still applies when a message reaches a new person, place or time. The protocol is being designed on both and is not yet proved against them.</p>
+  <div class="crop" id="research"><h2>What Is A Context?</h2><p>Logicians, computer scientists and jurists have each answered this. Halaqa needs an answer that software can check. We are starting to compare the main formal theories with the terms of Islamic legal scholarship.</p></div>
+
+  <div class="dots table">
+    <h3 class="tab">context.compared</h3>
+    <div class="window">
+      <h4>Candidate comparisons, not equivalences</h4>
+      <table>
+        <thead><tr><th scope="col">Formal theory</th><th scope="col">Central idea</th><th scope="col">Compare with</th></tr></thead>
+        <tbody>
+          <tr><th scope="row"><a href="https://www.ijcai.org/proceedings/1993/78">Logic of context</a><small>McCarthy, 1993</small></th><td>A proposition is true in a context, and that statement is itself made in a context</td><td data-label="Compare with: ">Qarīna: indicators that fix what is meant</td></tr>
+          <tr><th scope="row">Information flow<small>Barwise and Seligman, 1997</small></th><td>Information moves through channels that connect the parts of a system</td><td data-label="Compare with: ">Isnād: the chain of transmitters</td></tr>
+          <tr><th scope="row"><a href="https://doi.org/10.1016/S0004-3702(01)00064-9">Local models</a><small>Ghidini and Giunchiglia, 2001</small></th><td>Reasoning is local to a context, and contexts are related by compatibility</td><td data-label="Compare with: ">Ikhtilāf: reasoned disagreement between jurists</td></tr>
+          <tr><th scope="row"><a href="https://www.andrew.cmu.edu/user/danupam/bdmn-oakland06.pdf">Contextual integrity</a><small>Barth and others, 2006</small></th><td>Each context has norms for passing information on</td><td data-label="Compare with: ">Amāna: what is held in trust</td></tr>
+          <tr><th scope="row"><a href="https://arxiv.org/abs/1102.0264">Sheaf-theoretic contextuality</a><small>Abramsky and Brandenburger, 2011</small></th><td>Views that agree locally may not fit into one global picture</td><td data-label="Compare with: ">Taʿāruḍ and jamʿ: conflict and reconciliation</td></tr>
+        </tbody>
+      </table>
+    </div>
   </div>
 
   <div class="columns panels">
     <div class="wide">
       <div class="dots">
-        <h3 class="tab">context.theory</h3>
-        <div class="window"><h4>What a context pins down</h4>
+        <h3 class="tab">status.names</h3>
+        <div class="window"><h4>Five statuses</h4>
           <dl>
-            <div><dt>Inquiry</dt><dd>Who, what, when, which question</dd></div>
-            <div><dt>Premises</dt><dd>What the conclusion assumes</dd></div>
-            <div><dt>Evidence</dt><dd>Who reported what, and its scope</dd></div>
-            <div><dt>Interpretation</dt><dd>Which rules and meanings apply</dd></div>
-            <div><dt>Admission</dt><dd>Who may accept the evidence</dd></div>
+            <div><dt>Required</dt><dd>Wājib</dd></div>
+            <div><dt>Recommended</dt><dd>Mandūb</dd></div>
+            <div><dt>Open</dt><dd>Mubāḥ</dd></div>
+            <div><dt>Discouraged</dt><dd>Makrūh</dd></div>
+            <div><dt>Forbidden</dt><dd>Ḥarām</dd></div>
           </dl></div>
       </div>
-      <h3>Algebraic Context Theory (ACT)</h3>
-      <p>A qualifier holds in a stated context. If the facts, evidence, time or authority change, it must be checked again before anyone relies on it. <a href="https://github.com/larsbx/usul-al-fiqh-deontic-circuits/blob/6df5be0b5d12bd36a0696a9052fc90b9b08e28e9/docs/research/ida-context-theory.md">Read the context theory</a></p>
+      <h3>Permission has more than two values</h3>
+      <p>Islamic law has long used five. Modern <a href="https://plato.stanford.edu/entries/logic-deontic/">deontic logic</a> took off with von Wright in 1951. Rahman, Zidani and Young <a href="https://doi.org/10.1007/978-3-030-90749-5_8">connect the two</a> through the jurist Ibn Ḥazm.</p>
     </div>
     <div class="wide">
       <div class="dots">
-        <h3 class="tab">deontic.logic</h3>
-        <div class="window"><h4>Five kinds of ruling</h4>
-          <dl>
-            <div><dt>Wājib</dt><dd>Do. Binding</dd></div>
-            <div><dt>Mandūb</dt><dd>Do. Not binding</dd></div>
-            <div><dt>Mubāḥ</dt><dd>Free choice</dd></div>
-            <div><dt>Makrūh</dt><dd>Refrain. Not binding</dd></div>
-            <div><dt>Ḥarām</dt><dd>Refrain. Binding</dd></div>
-          </dl></div>
+        <h3 class="tab">open.questions</h3>
+        <div class="window"><h4>Where we need scholars</h4>
+          <ul>
+            <li>An isnād depends on the character of its transmitters. What can a chain of software signatures stand for?</li>
+            <li>When does a qualifier survive a move to a new context?</li>
+            <li>Which disagreements should software keep, not settle?</li>
+          </ul></div>
       </div>
-      <h3>Islamic Deontic Logic</h3>
-      <p>A message’s terms are more than allowed or blocked. Missing or conflicting qualifiers stay unresolved: silence never turns into permission. The logic checks reasoning. It does not issue religious rulings, which belong to recognised authorities. <a href="https://github.com/larsbx/usul-al-fiqh-deontic-circuits/blob/6df5be0b5d12bd36a0696a9052fc90b9b08e28e9/docs/research/islamic-deontic-algebra-spec.md">Read the specification</a></p>
+      <h3>Open questions</h3>
+      <p>Serafini and Bouquet’s <a href="https://doi.org/10.1016/j.artint.2003.11.001">comparison of formal theories of context</a> is a good way in. The pairings above are ours and need review by specialists in both fields. Halaqa’s software issues no religious rulings.</p>
     </div>
   </div>
 
@@ -190,13 +251,13 @@
         <li>Signature verifiers in three languages</li>
         <li>Peer-to-peer exchange over Iroh, direct and relayed</li>
         <li>Receipts that survive a lost reply and a restart</li>
-        <li>A small gossip pilot for public announcements</li>
+        <li>A check that an action was properly delegated</li>
       </ul></div>
     <div class="wide"><h3>Next</h3>
       <ul>
         <li>A message format with signed chains and qualifiers</li>
-        <li>Who may issue a qualifier, and what applies when there is none</li>
-        <li>Proofs that the format keeps its promises</li>
+        <li>A formal account of context, with proofs</li>
+        <li>Adapters for the protocols agents already use</li>
         <li>A run between two independent hosts. Nothing is in production yet</li>
       </ul></div>
   </div>
@@ -226,12 +287,12 @@
 <section class="faq" id="faq">
   <h2>Fair Questions</h2>
   <div>
-    <details open><summary>What can I build today?</summary><p>Experiments. You can read the public code, run the signature test cases and write your own verifier. Chains and qualifiers are still a design, and there is no SDK or stable format yet, so don’t build a product on it.</p></details>
-    <details><summary>How is this different from other gossip protocols?</summary><p>They focus on getting a message to every peer quickly, and many can verify its author. Halaqa also carries how the message reached you and what its terms are, and a peer checks those before passing it on.</p></details>
-    <details><summary>Does every message go to everyone?</summary><p>No. In the current draft, gossip is only for public announcements. Anything else goes to the peers it is addressed to.</p></details>
-    <details><summary>Can a qualifier stop someone leaking a message?</summary><p>No. If someone removes or changes a qualifier, the signature shows it. Nothing can stop a person from copying what they can read. A qualifier says what they should do, and leaves a record of what they were told.</p></details>
-    <details><summary>Are the qualifiers religious rulings?</summary><p>No. A qualifier is a signed claim by whoever issued it. It uses the five categories of Islamic law, but the software issues no rulings, and your circle decides whose qualifiers it recognises.</p></details>
-    <details><summary>How do AI agents fit in?</summary><p>An agent can read the terms before it passes on or acts on a message. The terms don’t give it authority: it still needs a delegation from the people it acts for.</p></details>
+    <details open><summary>What can I build today?</summary><p>Experiments. You can read the public code, run the signature test cases and write your own verifier. The concepts above are a design. There is no SDK or stable format yet, so don’t build a product on it.</p></details>
+    <details><summary>How is this different from MCP and A2A?</summary><p>MCP connects an agent to tools and data. A2A lets agents find each other and exchange tasks. Halaqa is about what an agent can rely on and what it may do: where a claim came from, whom an agent acts for, which context applies and on what terms.</p></details>
+    <details><summary>Is it a gossip protocol?</summary><p>Only in part. Gossip is one way to spread a public message between peers. Halaqa defines what the message carries and how an agent reasons about it, whichever way it travels.</p></details>
+    <details><summary>Do I need to know Islamic law to use it?</summary><p>No. The concepts have plain names and each one answers an engineering question. The classical terms show where an idea comes from and let scholars check it.</p></details>
+    <details><summary>Does it issue religious rulings?</summary><p>No. A qualifier is a signed claim by whoever issued it, and each circle decides whose claims it recognises. Religious rulings belong to qualified scholars.</p></details>
+    <details><summary>Can it stop an agent misusing a message?</summary><p>No. It can show that a message or its terms were changed, and leave a record of what an agent was told. It can’t stop an agent copying what it can read.</p></details>
     <details><summary>What does the name mean?</summary><p>“Halaqa” is Arabic for a circle, often a circle of people learning together. In the protocol, a circle is a group with rules it shares.</p></details>
     <details><summary>Where is the code?</summary><p>Start with the <a href="https://github.com/larsbx/biz-kit/blob/main/docs/architecture/2026-10-31-halaqa-iroh-federation-boundary.md">federation design</a>, which covers the transport and the signature test cases.</p></details>
   </div>
