@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 
-const read = path => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8');
+const read = path => readFileSync(new URL(`../public/${path}`, import.meta.url), 'utf8');
 const html = read('index.html');
 const matches = (text, re) => [...text.matchAll(re)].map(m => m[1]);
 
@@ -19,6 +19,6 @@ test('every local asset exists and nothing loads from another origin', () => {
   assert.ok(loaded.length > 4);
   for (const path of loaded) {
     assert.doesNotMatch(path, /^(https?:)?\/\//);
-    assert.ok(existsSync(new URL(`../${path}`, import.meta.url)), path);
+    assert.ok(existsSync(new URL(`../public/${path}`, import.meta.url)), path);
   }
 });

@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { CHECKS, proposalBreaking, resolve } from '../src/gate.js';
+import { CHECKS, proposalBreaking, resolve } from '../public/src/gate.js';
 
 // Refusal reasons, in order, from BuzzBridge.validate/1 in larsbx/biz-kit.
 const REASONS = [

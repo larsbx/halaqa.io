@@ -58,6 +58,27 @@ if (globalThis.crypto?.subtle) {
   $('digest-state').textContent = 'Fingerprints need a secure (HTTPS) connection.';
 }
 
+// Signup ---------------------------------------------------------------------
+$('signup').addEventListener('submit', async event => {
+  event.preventDefault();
+  const form = event.currentTarget;
+  const button = form.querySelector('button');
+  const show = (message, failed) => {
+    $('signup-status').textContent = message;
+    $('signup-status').toggleAttribute('data-failed', failed);
+  };
+  button.disabled = true;
+  try {
+    const response = await fetch(form.action, { method: 'POST', body: new FormData(form), headers: { accept: 'application/json' } });
+    show((await response.json()).message, !response.ok);
+    if (response.ok) form.reset();
+  } catch {
+    show('Something went wrong and you haven’t been signed up. Please try again.', true);
+  } finally {
+    button.disabled = false;
+  }
+});
+
 // Circle ---------------------------------------------------------------------
 $('members').innerHTML = repeat(8, i => {
   const angle = i * Math.PI / 4;

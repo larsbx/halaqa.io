@@ -22,6 +22,7 @@
     <a class="chip" href="#roles">Roles</a>
     <a class="chip" href="#status">Status</a>
     <a class="chip" href="#faq">FAQ</a>
+    <a class="chip" href="#join">Join</a>
   </nav>
   <a class="chip dark" href="https://github.com/larsbx/biz-kit">Source</a>
 </header>
@@ -32,7 +33,7 @@
   <p class="intro">Introducing Halaqa <span aria-hidden="true">......................</span> Authority, checked first</p>
   <h1>A Signature Is Not Permission</h1>
   <p class="lede">A signature shows which key signed. Halaqa asks the next question: was this action authorised, by this circle, under the rules in force today?</p>
-  <p class="actions"><a href="#gate">Try The Gate</a> <a href="#status">See What Works</a></p>
+  <p class="actions"><a href="#gate">Try The Gate</a> <a href="#join">Join The Wait List</a></p>
 </section>
 
 <section class="field">
@@ -145,11 +146,32 @@
   </div>
 </section>
 
+<section class="join" id="join">
+  <div>
+    <h2>Join The Circle Early</h2>
+    <p>Halaqa isn’t ready for real work yet. Leave your email and we’ll tell you when it is.</p>
+  </div>
+  <form class="window" id="signup" method="post" action="/api/signup">
+    <h3>Sign up</h3>
+    <label for="email">Email address</label>
+    <input id="email" name="email" type="email" autocomplete="email" maxlength="254" required>
+    <fieldset>
+      <legend>What would you like?</legend>
+      <label><input id="list-waitlist" type="checkbox" name="list" value="waitlist" checked><span><strong>Wait list</strong> One email when you can try Halaqa.</span></label>
+      <label><input id="list-newsletter" type="checkbox" name="list" value="newsletter"><span><strong>Newsletter</strong> Occasional progress notes.</span></label>
+    </fieldset>
+    <p class="trap" aria-hidden="true"><label for="website">Leave this empty</label><input id="website" name="website" tabindex="-1" autocomplete="off"></p>
+    <button>Sign up</button>
+    <p id="signup-status" role="status"></p>
+    <p>We store your email address and your choices, and use them only for this. You confirm by email and can leave at any time.</p>
+  </form>
+</section>
+
 <section class="faq" id="faq">
   <h2>Fair Questions</h2>
   <div>
     <details open><summary>What is Halaqa?</summary><p>A way for independent groups to propose, check and record shared actions. It separates who sent something from whether they were allowed to do it.</p></details>
-    <details><summary>Can I use it today?</summary><p>Not for real work. The code runs in tests and rehearsals only, and there is no service to sign up for. You can read the public code and the design notes.</p></details>
+    <details><summary>Can I use it today?</summary><p>Not for real work. The code runs in tests and rehearsals only, and there is no live service. <a href="#join">Join the wait list</a> to hear when there is, or read the public code and design notes.</p></details>
     <details><summary>Does it need a central server?</summary><p>The proposed design connects peers directly over Iroh, with relays where a direct connection is not possible. Peers would not need to run public web servers.</p></details>
     <details><summary>Does Halaqa issue religious rulings?</summary><p>No. Normative questions belong to recognised authorities. Software can carry their decisions and the evidence for them. It cannot create that authority.</p></details>
     <details><summary>What happens when a delegation is revoked?</summary><p>New proposals that rely on it are refused. Actions already committed stay in the record, because revoking permission does not rewrite history.</p></details>
@@ -160,7 +182,7 @@
 
 <footer>
   <p class="wordmark"><span>Halaqa</span> <span lang="ar" dir="rtl">حلقة</span></p>
-  <p>In development. No accounts, cookies or tracking on this site. <a href="https://github.com/larsbx/halaqa.io">Site source</a></p>
+  <p>In development. No cookies or tracking on this site. <a href="https://github.com/larsbx/halaqa.io">Site source</a></p>
 </footer>
 </body>
 </html>

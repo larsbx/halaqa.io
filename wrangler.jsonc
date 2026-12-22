@@ -1,0 +1,19 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "halaqa-io",
+  "main": "worker/index.js",
+  "compatibility_date": "2026-12-17",
+  "assets": { "directory": "public" },
+  "d1_databases": [
+    { "binding": "DB", "database_name": "halaqa-io", "database_id": "f2498cb9-ff99-4bfa-8273-20f626279b5f" }
+  ],
+  "ratelimits": [
+    { "name": "LIMIT", "namespace_id": "1001", "simple": { "limit": 5, "period": 60 } }
+  ],
+  "vars": { "FROM": "hello@halaqa.io" }
+
+  // Once halaqa.io is on Cloudflare DNS, add:
+  //   "routes": [{ "pattern": "halaqa.io", "custom_domain": true }]
+  // Once it is also onboarded to Email Sending on the Workers Paid plan, add:
+  //   "send_email": [{ "name": "EMAIL", "allowed_sender_addresses": ["hello@halaqa.io"] }]
+}
