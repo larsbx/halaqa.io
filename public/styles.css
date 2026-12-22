@@ -73,7 +73,8 @@ button:disabled{opacity:.55;cursor:default}
   background:linear-gradient(90deg,var(--c)) top/100% 1px,linear-gradient(90deg,var(--c)) bottom/100% 1px,linear-gradient(var(--c)) left/1px 100%,linear-gradient(var(--c)) right/1px 100%;background-repeat:no-repeat}
 .crop.left{text-align:left}
 .crop.left h2{font-size:clamp(56px,12vw,184px)}
-.crop p{max-width:44em;margin-top:28px}
+.crop p{max-width:44em;margin:28px auto 0}
+.crop.left p{margin-inline:0}
 .columns{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:56px 0}
 .columns>div{grid-column:span 2;padding:0 clamp(12px,2vw,32px) 0 8px;border-left:1px solid var(--ink)}
 .columns>.wide{grid-column:span 3;font-size:clamp(19px,1.75vw,25px)}
@@ -85,6 +86,10 @@ button:disabled{opacity:.55;cursor:default}
 .panels .dots{display:grid;align-items:center;margin-bottom:24px}
 .panels>.wide>h3{margin-bottom:10px;font:500 clamp(20px,1.9vw,27px)/1.2 Host,sans-serif}
 .panels>.wide>p{font-size:18px}
+dl{margin:0}
+dl div{display:grid;grid-template-columns:minmax(9em,.55fr) minmax(0,1fr);gap:12px;padding:10px 14px}
+dl div+div{border-top:1px solid var(--grey)}
+dd{margin:0}
 #cases{display:grid;grid-template-columns:repeat(13,minmax(0,1fr));gap:4px;padding:14px 14px 4px}
 #cases i{aspect-ratio:1;background:var(--ink)}
 #cases i.ok,b.ok{background:var(--alert)}
