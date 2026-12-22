@@ -20,26 +20,25 @@ export const ACTS = [
 const qualifier = (act, value, issuer, recognised = true) => ({ act, value, issuer, recognised });
 
 export const MESSAGE = {
-  content: 'Load 318 needs a driver by Friday.',
-  author: 'Dispatch office',
+  content: 'We meet on Friday.',
   authentic: true,
-  hops: [{ from: 'Dispatch office', signed: true }, { from: 'North depot', signed: true }],
+  hops: [{ from: 'The author', signed: true }, { from: 'A peer', signed: true }],
   qualifiers: [
-    qualifier('relay_in', 'Mandūb', 'Dispatch office'),
-    qualifier('relay_out', 'Ḥarām', 'Dispatch office'),
-    qualifier('keep', 'Mubāḥ', 'Dispatch office'),
+    qualifier('relay_in', 'Mandūb', 'the author'),
+    qualifier('relay_out', 'Ḥarām', 'the author'),
+    qualifier('keep', 'Mubāḥ', 'the author'),
   ],
 };
 
 export const EVENTS = [
   { id: 'altered', label: 'A relayer changed the words',
-    apply: m => ({ ...m, content: 'Load 318 needs a driver by Monday.', authentic: false }) },
+    apply: m => ({ ...m, content: 'We meet on Monday.', authentic: false }) },
   { id: 'hop_unsigned', label: 'A relayer did not sign',
     apply: m => ({ ...m, hops: m.hops.map((h, i) => (i ? { ...h, signed: false } : h)) }) },
-  { id: 'issuer_unknown', label: 'Your circle does not recognise the dispatch office',
+  { id: 'issuer_unknown', label: 'Your circle does not recognise the author as an issuer',
     apply: m => ({ ...m, qualifiers: m.qualifiers.map(q => ({ ...q, recognised: false })) }) },
-  { id: 'opposed', label: 'The safety office adds an opposing qualifier',
-    apply: m => ({ ...m, qualifiers: [...m.qualifiers, qualifier('relay_in', 'Ḥarām', 'Safety office')] }) },
+  { id: 'opposed', label: 'Another issuer adds an opposing qualifier',
+    apply: m => ({ ...m, qualifiers: [...m.qualifiers, qualifier('relay_in', 'Ḥarām', 'another issuer')] }) },
 ];
 
 export const after = events => EVENTS.reduce((m, e) => (events.has(e.id) ? e.apply(m) : m), MESSAGE);
