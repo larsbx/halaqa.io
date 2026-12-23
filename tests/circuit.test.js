@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { DECODER, EVIDENCE, RULES, WIRES, decode, drawGate, drawPremise, openGate, resolve, statusOf } from '../public/src/circuit.js';
+import { DECODER, EVIDENCE, RULES, WIRES, decode, drawGate, drawPremise, openGate, presumed, resolve, statusOf } from '../public/src/circuit.js';
 
 const product = lists => lists.reduce((rows, list) => rows.flatMap(row => list.map(x => [...row, x])), [[]]);
 const allWires = product([[false, true], [false, true], [false, true]]).map(([scope, pro, con]) => ({ scope, pro, con }));
@@ -18,12 +18,20 @@ test('the rule: no premise is out of scope, and the worst status decides', () =>
   assert.equal(resolve(['deny', 'out_of_scope']), 'out_of_scope');
 });
 
-test('a gate opens exactly when conditions are shown and impediments are ruled out', () => {
+test('a gate opens exactly when conditions are shown and impediments are ruled out or unreported', () => {
   const kinds = EVIDENCE.map(e => e.id);
   for (const { inputs } of RULES) for (const evidence of product(inputs.map(() => kinds))) {
-    const open = inputs.every(({ impediment }, i) => evidence[i] === (impediment ? 'against' : 'for'));
+    const open = inputs.every(({ impediment }, i) => (impediment ? ['against', 'none'] : ['for']).includes(evidence[i]));
     assert.equal(openGate(inputs, evidence) === 'permit', open, evidence.join());
   }
+});
+
+test('only an unreported impediment is presumed, and evidence always beats the default', () => {
+  const inputs = [{ impediment: false }, { impediment: true }];
+  assert.deepEqual(presumed(inputs, ['none', 'none']), [false, true]);
+  for (const { id } of EVIDENCE.filter(e => e.id !== 'none')) assert.deepEqual(presumed(inputs, [id, id]), [false, false]);
+  assert.equal(openGate(inputs, ['for', 'both']), 'conflict');
+  assert.equal(openGate(inputs, ['for', 'for']), 'deny');
 });
 
 test('drawings have no stray values and light only what is on', () => {

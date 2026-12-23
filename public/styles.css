@@ -110,6 +110,7 @@ output .changed{background:var(--alert)}
 .circuit text{fill:var(--ink);font:400 17px var(--pixel)}
 .wire{fill:none;stroke:var(--ink);stroke-width:1.5}
 .wire.on{stroke:var(--alert);stroke-width:5}
+.wire.presumed{stroke-dasharray:9 5}
 .gate,.lamp{fill:var(--paper);stroke:var(--ink);stroke-width:2}
 .gate.on,.lamp.on,.dot.on{fill:var(--alert)}
 .lamp.on{stroke-width:4}

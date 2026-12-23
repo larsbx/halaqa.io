@@ -1,5 +1,5 @@
 import { ACTS, EVENTS, after, resolve } from './message.js';
-import { EVIDENCE, RULES, WIRES, drawGate, drawPremise, labelOf, openGate, statusOf } from './circuit.js';
+import { EVIDENCE, RULES, WIRES, drawGate, drawPremise, labelOf, openGate, presumed, statusOf } from './circuit.js';
 import { paintSky, paintSpheres } from './dither.js';
 
 const $ = id => document.getElementById(id);
@@ -32,7 +32,7 @@ const renderMessage = () => {
   $('explain').textContent = why;
   $('basis').innerHTML = rows(claims.length
     ? claims.map(q => [q.value, `says ${q.issuer}${q.recognised ? '' : ' (not recognised)'}${q.current ? '' : ' (expired)'}`])
-    : [['Qualifiers', 'none for this act']]);
+    : [['Qualifiers', 'none for this act'], ...(kind === 'default' ? [['Source', 'maxim 6']] : [])]);
   $('reset').disabled = act === ACTS[0].id && events.size === 0;
 };
 for (const id of ['acts', 'events']) $(id).addEventListener('change', renderMessage);
@@ -68,7 +68,9 @@ const renderGate = () => {
   const kind = openGate(inputs, evidence);
   $('gate').setAttribute('viewBox', `0 0 460 ${inputs.length * 92 + 12}`);
   $('gate').innerHTML = drawGate(inputs, evidence);
-  $('gate-state').textContent = `${result}: ${kind === 'permit' ? 'yes' : labelOf(kind).toLowerCase()}. ${note}`;
+  const byDefault = kind === 'permit' && presumed(inputs, evidence).some(Boolean);
+  const answer = kind === 'permit' ? 'yes' : labelOf(kind).toLowerCase();
+  $('gate-state').textContent = `${result}: ${answer}${byDefault ? ', by default. No impediment is reported, so it is presumed absent (maxim 11)' : ''}. ${note}`;
 };
 const renderRule = () => {
   $('gate-inputs').innerHTML = ruleNow().inputs.map(({ label, impediment }) =>

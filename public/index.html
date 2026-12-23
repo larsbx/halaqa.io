@@ -59,8 +59,8 @@
           <tr><th scope="row">Context</th><td>Which act, person, place, time and rules is this about?</td><td data-label="Rule: ">Same context and same reports, same answer</td><td data-label="Compare with: ">Al-maḥkūm fīh and ʿalayh, the act and the person judged</td></tr>
           <tr><th scope="row">Evidence</th><td>What has been reported, for and against?</td><td data-label="Rule: ">Order doesn’t matter, and repeating a report adds nothing</td><td data-label="Compare with: ">Bayyina, evidence for a claim</td></tr>
           <tr><th scope="row">Authority</th><td>Who may act, on whose behalf?</td><td data-label="Rule: ">Passing it on can only narrow it</td><td data-label="Compare with: ">Wakāla, agency</td></tr>
-          <tr><th scope="row">Gate</th><td>What must be present, and what must be absent?</td><td data-label="Rule: ">One missing condition or one open impediment holds it shut</td><td data-label="Compare with: ">Sharṭ and māniʿ, condition and impediment</td></tr>
-          <tr><th scope="row">Verdict</th><td>What follows from what we know?</td><td data-label="Rule: ">Silence is never permission</td><td data-label="Compare with: ">Ḥukm, a ruling on an act</td></tr>
+          <tr><th scope="row">Gate</th><td>What must be present, and what must be absent?</td><td data-label="Rule: ">One missing condition or one standing impediment holds it shut</td><td data-label="Compare with: ">Sharṭ and māniʿ, condition and impediment</td></tr>
+          <tr><th scope="row">Verdict</th><td>What follows from what we know?</td><td data-label="Rule: ">Silence permits nothing unless a cited default says so</td><td data-label="Compare with: ">Ḥukm, a ruling on an act</td></tr>
           <tr><th scope="row">Carrying</th><td>Does the answer still hold somewhere else?</td><td data-label="Rule: ">Only if nothing it depends on has changed</td><td data-label="Compare with: ">Qiyās, analogy from a shared cause</td></tr>
           <tr><th scope="row">Agreement</th><td>Can these verdicts stand together?</td><td data-label="Rule: ">Yes, unless two differ on the same case</td><td data-label="Compare with: ">Ikhtilāf, disagreement between jurists</td></tr>
           <tr><th scope="row">Summary</th><td>What may be left out when passing it on?</td><td data-label="Rule: ">Only what can never change the answer</td><td data-label="Compare with: ">Open: no counterpart proposed</td></tr>
@@ -178,7 +178,7 @@ type Attestation = {
         </div>
       </div>
       <h3>Impediments cross the wires</h3>
-      <p>Conditions must be shown. Impediments must be ruled out, so their two evidence wires swap before the gate. The numbered rules come from the <a href="#maxims">bank of maxims</a> below, which speaks of present and absent. Disputed and unknown are our addition.</p>
+      <p>Conditions must be shown. An impediment counts the other way, so its two evidence wires swap before the gate. If nobody has reported one, <a href="#defaults">maxim 11</a> presumes it absent, drawn as a dashed wire. Any evidence overrides that.</p>
     </div>
   </div>
   <noscript><p>The circuits need JavaScript to draw.</p></noscript>
@@ -311,6 +311,27 @@ type Status =
     <p class="note">The maxims are candidates awaiting human review. Nothing here is a religious ruling.</p>
   </div>
 
+  <div class="dots table" id="defaults">
+    <h3 class="tab">qawaid.defaults</h3>
+    <div class="window">
+      <h4>When a question is open, we start from a maxim</h4>
+      <table>
+        <thead><tr><th scope="col">Open question</th><th scope="col">Working default</th><th scope="col">Source</th></tr></thead>
+        <tbody>
+          <tr><td>Has the delegation been revoked? Nobody says so</td><td data-label="Default: "><strong>It still stands, and the answer is marked as presumed</strong></td><td data-label="Source: ">Maxim 11. What was remains as it was, and certainty is not removed by doubt</td></tr>
+          <tr><td>Who has to bring evidence?</td><td data-label="Default: "><strong>Whoever makes the claim</strong></td><td data-label="Source: ">Maxim 10. Proof is on the claimant, and the oath on the one who denies</td></tr>
+          <tr><td>Nobody has qualified an ordinary act</td><td data-label="Default: "><strong>It is open. Acts of worship are the reverse</strong></td><td data-label="Source: ">Maxim 6. The default in worship is prohibition, and in customs permission</td></tr>
+          <tr><td>It was revoked, but the agent hasn’t heard</td><td data-label="Default: "><strong>The revocation binds at once</strong></td><td data-label="Source: ">Maxim 45. Whoever’s consent isn’t needed for a contract or its ending, their knowledge isn’t needed either</td></tr>
+          <tr><td>Strong signs point against a default</td><td data-label="Default: "><strong>The signs win</strong></td><td data-label="Source: ">Maxim 52. Strong indications take precedence over the presumption</td></tr>
+          <tr><td>Two parties disagree on a term</td><td data-label="Default: "><strong>The stronger evidence wins. If neither is stronger, it stays a conflict</strong></td><td data-label="Source: ">Maxim 37. The party with the stronger evidence prevails</td></tr>
+          <tr><td>May a circle add its own terms?</td><td data-label="Default: "><strong>Yes, within limits</strong></td><td data-label="Source: ">Maxim 23. People are bound by their stipulations, unless one permits the forbidden or forbids the permitted</td></tr>
+          <tr><td>An agent has to choose for someone else</td><td data-label="Default: "><strong>It must seek that person’s best interest</strong></td><td data-label="Source: ">Maxim 34. A choice given for another’s benefit obliges seeking their best interest</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">Source: al-Saʿdī, al-Qawāʿid wa’l-Uṣūl al-Jāmiʿa, paraphrased from <a href="https://github.com/larsbx/usul-al-fiqh-deontic-circuits/blob/6df5be0b5d12bd36a0696a9052fc90b9b08e28e9/corpus/proposals/sadi_qawaid.json">the bank</a>. Applying them to agents is our proposal and awaits a scholar’s review.</p>
+  </div>
+
   <div class="columns panels">
     <div class="wide">
       <div class="dots">
@@ -333,8 +354,8 @@ type Status =
         <div class="window"><h4>Where we need scholars</h4>
           <ul>
             <li>An isnād depends on the character of its transmitters. What can a chain of software signatures stand for?</li>
-            <li>May an impediment be presumed absent until someone shows it? Our gate says no. Some maxims suggest a default.</li>
-            <li>Which disagreements should software keep, not settle?</li>
+            <li>How strong must a sign be before it overrides a default? The sources differ.</li>
+            <li>Do our working defaults read each maxim correctly?</li>
           </ul></div>
       </div>
       <h3>Open questions</h3>

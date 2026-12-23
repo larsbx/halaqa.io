@@ -1,4 +1,4 @@
-// The decision circuit. Its laws are stated and proved in Lean (ContextAlgebra: circuit_correct, gate_open_iff).
+// The decision circuit. Its laws are stated and proved in Lean (ContextAlgebra: circuit_correct, gate_open_with_defaults).
 export const WIRES = [
   { id: 'scope', label: 'Scope' },
   { id: 'pro', label: 'For' },
@@ -46,20 +46,22 @@ export const RULES = [
     inputs: [need('Entitled'), impediment('Took it early')],
     note: 'Whoever hastens a thing before its time is punished by losing it.' },
 ];
-// An impediment is a premise with its two evidence wires crossed.
+// An impediment is a premise with its two evidence wires crossed. If nobody has
+// reported one, maxim 11 presumes it absent: what was remains as it was.
+export const presumed = (inputs, evidence) => inputs.map(({ impediment }, i) => impediment && evidence[i] === 'none');
 const wiresOf = ({ impediment }, id) => {
-  const { pro, con } = EVIDENCE.find(e => e.id === id);
+  const { pro, con } = EVIDENCE.find(e => e.id === (impediment && id === 'none' ? 'against' : id));
   return impediment ? { scope: true, pro: con, con: pro } : { scope: true, pro, con };
 };
 export const openGate = (inputs, evidence) => resolve(inputs.map((input, i) => statusOf(wiresOf(input, evidence[i]))));
 
 // Drawing --------------------------------------------------------------------
-const wire = (on, d) => `<path class="wire${on ? ' on' : ''}" d="${d}"/>`;
+const wire = (on, d, presumed = false) => `<path class="wire${on ? ' on' : ''}${presumed ? ' presumed' : ''}" d="${d}"/>`;
 const dot = (on, x, y) => `<circle class="dot${on ? ' on' : ''}" cx="${x}" cy="${y}" r="5"/>`;
 const text = (x, y, label, extra = '') => `<text x="${x}" y="${y}"${extra}>${label}</text>`;
 const and = (on, x, y, h) => `<path class="gate${on ? ' on' : ''}" d="M${x} ${y - h / 2}h22a${h / 2} ${h / 2} 0 0 1 0 ${h}h-22z"/>`;
 const lamp = (on, x, y) => `<circle class="lamp${on ? ' on' : ''}" cx="${x}" cy="${y}" r="11"/>`;
-const liveLast = parts => [...parts].sort((a, b) => a.includes(' on"') - b.includes(' on"')).join('');
+const liveLast = parts => [...parts].sort((a, b) => a.includes(' on') - b.includes(' on')).join('');
 
 export const drawPremise = wires => {
   const RAIL = { scope: 24, pro: 100, con: 176 }, GATE = 234, TOP = 128, STEP = 62;
@@ -92,15 +94,17 @@ export const drawGate = (inputs, evidence) => {
   const lane = (i, k) => i * STEP + 52 + k * GAP;
   const port = (i, k) => mid + (i - (inputs.length - 1) / 2) * 36 + (k - 0.5) * GAP;
   const kind = openGate(inputs, evidence), on = kind === 'permit';
+  const byDefault = presumed(inputs, evidence);
   const wires = inputs.flatMap((input, i) => {
     const { pro, con } = EVIDENCE.find(e => e.id === evidence[i]);
-    return [pro, con].map((live, k) => {
+    return [pro, con || byDefault[i]].map((live, k) => {
       const out = input.impediment ? 1 - k : k, bend = 204 - i * 18 + (inputs.length > 2 && i === 2 ? 36 : 0) - out * GAP;
-      return wire(live, `M12 ${lane(i, k)}H112L140 ${lane(i, out)}H${bend}V${port(i, out)}H${GATE}`);
+      return wire(live, `M12 ${lane(i, k)}H112L140 ${lane(i, out)}H${bend}V${port(i, out)}H${GATE}`, live && byDefault[i]);
     });
   });
   return liveLast(wires)
     + inputs.map(({ label, impediment }, i) => text(12, lane(i, 0) - 14, label)
+      + (byDefault[i] ? text(12, lane(i, 1) + 24, 'by maxim 11') : '')
       + (impediment ? `<rect class="cross" x="104" y="${lane(i, 0) - 8}" width="44" height="${GAP + 16}"/>` : '')).join('')
     + and(on, GATE, mid, inputs.length * 36 + 8)
     + wire(on, `M${GATE + 22 + (inputs.length * 36 + 8) / 2} ${mid}H390`)
