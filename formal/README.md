@@ -23,3 +23,5 @@ lean -DwarningAsError=true formal/ContextAlgebra.lean   # no output means every 
 **What it doesn't show.** The model leaves out signatures, time, revocation as an event, and how reports are admitted. It says nothing about running software. Which maxim supplies a default is an input, so the file proves nothing about Islamic law and issues no ruling.
 
 Labels such as `P1` and `C3` in the comments number the protocol's proof obligations. "In this model" marks results that cover only part of one. The file is a published copy: edit it in the protocol repository, then copy it here.
+
+Licensed under [Apache 2.0](../LICENSE).

@@ -54,3 +54,7 @@ In a Claude Code cloud session with the token saved as a network secret, `wrangl
 1. Connect this repository to the `halaqa-io` Worker (Cloudflare dashboard, Settings, Builds) with deploy command `npm run deploy`, so each push to `main` goes live.
 2. Move halaqa.io's DNS from Namecheap to Cloudflare, and recreate any @halaqa.io forwarding in Cloudflare Email Routing, since Namecheap's forwarding depends on its own DNS. Then add the `routes` line in `wrangler.jsonc`.
 3. For confirmation emails, onboard halaqa.io to Cloudflare Email Sending on the Workers Paid plan. Then add the `send_email` line.
+
+## License
+
+[Apache License 2.0](LICENSE), covering the code, page copy and Lean proofs in this repository. The fonts in `public/fonts/` keep their own SIL Open Font License, included beside them. Works the page links to have their own terms.
