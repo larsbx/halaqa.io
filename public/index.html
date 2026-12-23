@@ -67,7 +67,7 @@
         </tbody>
       </table>
     </div>
-    <p class="note">The rules are proved in Lean for a small model. The message format and software that would follow them are still a design.</p>
+    <p class="note">The rules are <a href="https://github.com/larsbx/halaqa.io/blob/2c4625b4bdc5e52af2765d00be24bb188ef7fc5d/formal/README.md">proved in Lean</a> for a small model. The message format and software that would follow them are still a design.</p>
   </div>
 
   <div class="columns panels">
@@ -165,7 +165,7 @@ type Attestation = {
         </div>
       </div>
       <h3>Why three wires</h3>
-      <p>With one wire, “refused”, “unknown” and “disputed” all look like zero. Your agent couldn’t tell whether to stop, ask for evidence or call a person.</p>
+      <p>With one wire, “refused”, “unknown” and “disputed” all look like zero. Your agent couldn’t tell whether to stop, ask for evidence or call a person. This circuit is <a href="https://github.com/larsbx/halaqa.io/blob/2c4625b4bdc5e52af2765d00be24bb188ef7fc5d/formal/ContextAlgebra.lean">proved</a> to match the decision rule for any number of premises.</p>
     </div>
     <div class="wide">
       <div class="dots">
@@ -372,7 +372,7 @@ type Status =
         <li>Peer-to-peer exchange over Iroh, direct and relayed</li>
         <li>Receipts that survive a lost reply and a restart</li>
         <li>A check that an action was properly delegated</li>
-        <li>A first context algebra, proved in Lean</li>
+        <li>A first context algebra, <a href="https://github.com/larsbx/halaqa.io/blob/2c4625b4bdc5e52af2765d00be24bb188ef7fc5d/formal/ContextAlgebra.lean">proved in Lean</a></li>
       </ul></div>
     <div class="wide"><h3>Next</h3>
       <ul>
