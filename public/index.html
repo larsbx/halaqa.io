@@ -47,26 +47,27 @@
     <div><h3>If you study law or logic</h3><p>Go to the research section for the formal theories of context we are comparing.</p></div>
   </div>
 
-  <div class="crop" id="abstractions"><h2>Eight Concepts Agents Can Share</h2></div>
+  <div class="crop" id="abstractions"><h2>An Algebra Of Context</h2><p>Agents need to combine what they know, pass it on and tell when an answer no longer applies. These eight concepts come from an algebra we are building for exactly that. Each one has a rule software can check.</p></div>
 
   <div class="dots table">
-    <h3 class="tab">halaqa.concepts</h3>
+    <h3 class="tab">context.algebra</h3>
     <div class="window">
-      <h4>Each one answers a question between agents</h4>
+      <h4>Eight concepts and the rule each one obeys</h4>
       <table>
-        <thead><tr><th scope="col">Concept</th><th scope="col">The question</th><th scope="col">Classical counterpart</th></tr></thead>
+        <thead><tr><th scope="col">Concept</th><th scope="col">The question</th><th scope="col">The rule</th><th scope="col">Compare with</th></tr></thead>
         <tbody>
-          <tr><th scope="row">Message</th><td>What exactly was said?</td><td data-label="Classical counterpart: ">Matn, the text of a report</td></tr>
-          <tr><th scope="row">Chain</th><td>How did it reach me, and through whom?</td><td data-label="Classical counterpart: ">Isnād, the chain of transmitters</td></tr>
-          <tr><th scope="row">Attestation</th><td>Who vouches for this, and for what?</td><td data-label="Classical counterpart: ">Shahāda, testimony</td></tr>
-          <tr><th scope="row">Delegation</th><td>Whom does this agent act for, and how far?</td><td data-label="Classical counterpart: ">Wakāla, agency</td></tr>
-          <tr><th scope="row">Context</th><td>Where and when does this hold?</td><td data-label="Classical counterpart: ">Qarīna, an indicator that fixes meaning</td></tr>
-          <tr><th scope="row">Qualifier</th><td>What may I do with it?</td><td data-label="Classical counterpart: ">Ḥukm, a ruling on an act</td></tr>
-          <tr><th scope="row">Conflict</th><td>What if two sources disagree?</td><td data-label="Classical counterpart: ">Taʿāruḍ, conflict between proofs</td></tr>
-          <tr><th scope="row">Circle</th><td>Whose rules apply here?</td><td data-label="Classical counterpart: ">Ḥalaqa, a circle of learning</td></tr>
+          <tr><th scope="row">Context</th><td>Which act, person, place, time and rules is this about?</td><td data-label="Rule: ">Same context and same reports, same answer</td><td data-label="Compare with: ">Al-maḥkūm fīh and ʿalayh, the act and the person judged</td></tr>
+          <tr><th scope="row">Evidence</th><td>What has been reported, for and against?</td><td data-label="Rule: ">Order doesn’t matter, and repeating a report adds nothing</td><td data-label="Compare with: ">Bayyina, evidence for a claim</td></tr>
+          <tr><th scope="row">Authority</th><td>Who may act, on whose behalf?</td><td data-label="Rule: ">Passing it on can only narrow it</td><td data-label="Compare with: ">Wakāla, agency</td></tr>
+          <tr><th scope="row">Gate</th><td>What must be present, and what must be absent?</td><td data-label="Rule: ">One missing condition or one open impediment holds it shut</td><td data-label="Compare with: ">Sharṭ and māniʿ, condition and impediment</td></tr>
+          <tr><th scope="row">Verdict</th><td>What follows from what we know?</td><td data-label="Rule: ">Silence is never permission</td><td data-label="Compare with: ">Ḥukm, a ruling on an act</td></tr>
+          <tr><th scope="row">Carrying</th><td>Does the answer still hold somewhere else?</td><td data-label="Rule: ">Only if nothing it depends on has changed</td><td data-label="Compare with: ">Qiyās, analogy from a shared cause</td></tr>
+          <tr><th scope="row">Agreement</th><td>Can these verdicts stand together?</td><td data-label="Rule: ">Yes, unless two differ on the same case</td><td data-label="Compare with: ">Ikhtilāf, disagreement between jurists</td></tr>
+          <tr><th scope="row">Summary</th><td>What may be left out when passing it on?</td><td data-label="Rule: ">Only what can never change the answer</td><td data-label="Compare with: ">Open: no counterpart proposed</td></tr>
         </tbody>
       </table>
     </div>
+    <p class="note">The rules are proved in Lean for a small model. The message format and software that would follow them are still a design.</p>
   </div>
 
   <div class="columns panels">
@@ -151,29 +152,36 @@ type Attestation = {
     <p class="note">A model of the proposed design, running in your browser. The qualifiers are samples, and a status doesn’t authorise an agent.</p>
   </div>
 
-  <div class="crop" id="circuits"><h2>Gates Below.<br>Verdicts Above.</h2><p>Halaqa’s rules are designed as <a href="https://github.com/larsbx/usul-al-fiqh-deontic-circuits/blob/6df5be0b5d12bd36a0696a9052fc90b9b08e28e9/docs/architecture/deontic-circuits-harness.md">deontic circuits</a>. Simple gates check facts such as signatures, dates and delegations. They never shrink a five-way status down to “allowed”.</p></div>
+  <div class="crop" id="circuits"><h2>Gates Below.<br>Verdicts Above.</h2><p>Halaqa’s rules are designed as <a href="https://github.com/larsbx/usul-al-fiqh-deontic-circuits/blob/6df5be0b5d12bd36a0696a9052fc90b9b08e28e9/docs/architecture/deontic-circuits-harness.md">deontic circuits</a>. Simple gates check the facts. What comes out is a verdict with five possible values, never a bare “allowed”. Flip the switches and follow the wires.</p></div>
 
-  <div class="dots table">
-    <h3 class="tab">premise.circuit</h3>
-    <div class="window">
-      <h4>One premise, three wires: in scope, for, against</h4>
-      <table>
-        <thead><tr><th scope="col">Result</th><th scope="col">When</th><th scope="col">Wires</th></tr></thead>
-        <tbody>
-          <tr><th scope="row">Permit</th><td>There is support and nothing against</td><td data-label="Wires: ">1 1 0</td></tr>
-          <tr><th scope="row">Deny</th><td>There is only evidence against</td><td data-label="Wires: ">1 0 1</td></tr>
-          <tr><th scope="row">Conflict</th><td>There is evidence on both sides</td><td data-label="Wires: ">1 1 1</td></tr>
-          <tr><th scope="row">Unresolved</th><td>There is no evidence either way</td><td data-label="Wires: ">1 0 0</td></tr>
-          <tr><th scope="row">Out of scope</th><td>The question doesn’t apply here</td><td data-label="Wires: ">0 any any</td></tr>
-        </tbody>
-      </table>
+  <div class="columns panels">
+    <div class="wide">
+      <div class="dots">
+        <h3 class="tab">premise.circuit</h3>
+        <div class="window circuit"><h4>One premise, three wires, five lamps</h4>
+          <fieldset id="premise-switches"><legend class="sr">What do you know about this premise?</legend></fieldset>
+          <svg id="premise" viewBox="0 0 460 402" aria-hidden="true"></svg>
+          <p id="premise-state" aria-live="polite"></p>
+        </div>
+      </div>
+      <h3>Why three wires</h3>
+      <p>With one wire, “refused”, “unknown” and “disputed” all look like zero. Your agent couldn’t tell whether to stop, ask for evidence or call a person.</p>
+    </div>
+    <div class="wide">
+      <div class="dots">
+        <h3 class="tab">rule.circuit</h3>
+        <div class="window circuit"><h4>A rule as a gate</h4>
+          <label class="sr" for="rule">Rule</label><select id="rule"></select>
+          <svg id="gate" viewBox="0 0 460 288" aria-hidden="true"></svg>
+          <div id="gate-inputs"></div>
+          <p id="gate-state" aria-live="polite"></p>
+        </div>
+      </div>
+      <h3>Impediments cross the wires</h3>
+      <p>Conditions must be shown. Impediments must be ruled out, so their two evidence wires swap before the gate. The numbered rules come from the <a href="#maxims">bank of maxims</a> below, which speaks of present and absent. Disputed and unknown are our addition.</p>
     </div>
   </div>
-
-  <div class="columns">
-    <div class="wide"><h3>Why three wires</h3><p>With one wire, “refused”, “unknown” and “disputed” all look like zero. Your agent couldn’t tell whether to stop, ask for evidence or call a person.</p></div>
-    <div class="wide"><h3>Many premises</h3><p>An action is permitted only when every premise it needs comes out as permit. One missing fact is enough to hold it back.</p></div>
-  </div>
+  <noscript><p>The circuits need JavaScript to draw.</p></noscript>
 
   <div class="columns panels">
     <div class="wide">
@@ -264,7 +272,7 @@ type Status =
     </div>
   </div>
 
-  <div class="crop" id="research"><h2>What Is A Context?</h2><p>Logicians, computer scientists and jurists have each answered this. Halaqa needs an answer that software can check. We are starting to compare the main formal theories with the terms of Islamic legal scholarship.</p></div>
+  <div class="crop" id="research"><h2>What Is A Context?</h2><p>Logicians, computer scientists and jurists have each answered this. Our algebra starts from our own work on typed context. We are comparing it with the main published theories and with the terms of Islamic legal scholarship.</p></div>
 
   <div class="dots table">
     <h3 class="tab">context.compared</h3>
@@ -273,6 +281,7 @@ type Status =
       <table>
         <thead><tr><th scope="col">Formal theory</th><th scope="col">Central idea</th><th scope="col">Compare with</th></tr></thead>
         <tbody>
+          <tr><th scope="row"><a href="https://github.com/larsbx/usul-al-fiqh-deontic-circuits/blob/6df5be0b5d12bd36a0696a9052fc90b9b08e28e9/docs/research/ida-context-theory-manuscript.md">Typed context</a><small>This project, 2026</small></th><td>A conclusion moves to a new case only along a checked step, and its premises need evidence again there</td><td data-label="Compare with: ">Taḥqīq al-manāṭ: checking that a rule’s basis is present in the case</td></tr>
           <tr><th scope="row"><a href="https://www.ijcai.org/proceedings/1993/78">Logic of context</a><small>McCarthy, 1993</small></th><td>A proposition is true in a context, and that statement is itself made in a context</td><td data-label="Compare with: ">Qarīna: indicators that fix what is meant</td></tr>
           <tr><th scope="row">Information flow<small>Barwise and Seligman, 1997</small></th><td>Information moves through channels that connect the parts of a system</td><td data-label="Compare with: ">Isnād: the chain of transmitters</td></tr>
           <tr><th scope="row"><a href="https://doi.org/10.1016/S0004-3702(01)00064-9">Local models</a><small>Ghidini and Giunchiglia, 2001</small></th><td>Reasoning is local to a context, and contexts are related by compatibility</td><td data-label="Compare with: ">Open: no counterpart proposed</td></tr>
@@ -281,6 +290,25 @@ type Status =
         </tbody>
       </table>
     </div>
+  </div>
+
+  <div class="crop" id="maxims"><h2>Maxims As Parts</h2><p>Jurists condensed centuries of cases into short maxims, the qawāʿid. A sister project is turning them into formal rules. Halaqa’s circuits will draw on that library.</p></div>
+
+  <div class="dots table">
+    <h3 class="tab">qawaid.bank</h3>
+    <div class="window">
+      <h4>The library, and what Halaqa takes from it</h4>
+      <table>
+        <thead><tr><th scope="col">Resource</th><th scope="col">What it holds</th><th scope="col">Use in Halaqa</th></tr></thead>
+        <tbody>
+          <tr><th scope="row"><a href="https://github.com/larsbx/usul-al-fiqh-deontic-circuits/blob/6df5be0b5d12bd36a0696a9052fc90b9b08e28e9/corpus/proposals/sadi_qawaid.json">Maxims</a><small>60 rules</small></th><td>The rules of al-Saʿdī’s al-Qawāʿid wa’l-Uṣūl al-Jāmiʿa, each linked to a formal reading in Lean</td><td data-label="Use in Halaqa: ">Conditions, impediments, defaults and burdens of proof</td></tr>
+          <tr><th scope="row"><a href="https://github.com/larsbx/usul-al-fiqh-deontic-circuits/blob/6df5be0b5d12bd36a0696a9052fc90b9b08e28e9/docs/architecture/schemata.md">Shapes</a><small>8 patterns</small></th><td>The patterns behind the maxims, such as gate, priority, closure and presumption</td><td data-label="Use in Halaqa: ">The kinds of circuit part. The gate above is the first</td></tr>
+          <tr><th scope="row"><a href="https://github.com/larsbx/usul-al-fiqh-deontic-circuits/tree/6df5be0b5d12bd36a0696a9052fc90b9b08e28e9/corpus/furuq">Distinctions</a><small>166 entries</small></th><td>Pairs of similar cases from the same book, asking whether one ruling covers both</td><td data-label="Use in Halaqa: ">Tests for when an answer may be carried to a new case</td></tr>
+          <tr><th scope="row"><a href="https://github.com/larsbx/usul-al-fiqh-deontic-circuits/blob/6df5be0b5d12bd36a0696a9052fc90b9b08e28e9/corpus/fatawa/bank_review_report.json">Fatwa labels</a><small>14,352 answers</small></th><td>Published answers labelled by software with one of the five statuses, then checked by rule</td><td data-label="Use in Halaqa: ">Tests for reading a status from text. 1,760 labels were flagged as misread</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">The maxims are candidates awaiting human review. Nothing here is a religious ruling.</p>
   </div>
 
   <div class="columns panels">
@@ -305,7 +333,7 @@ type Status =
         <div class="window"><h4>Where we need scholars</h4>
           <ul>
             <li>An isnād depends on the character of its transmitters. What can a chain of software signatures stand for?</li>
-            <li>When does a qualifier survive a move to a new context?</li>
+            <li>May an impediment be presumed absent until someone shows it? Our gate says no. Some maxims suggest a default.</li>
             <li>Which disagreements should software keep, not settle?</li>
           </ul></div>
       </div>
@@ -323,11 +351,12 @@ type Status =
         <li>Peer-to-peer exchange over Iroh, direct and relayed</li>
         <li>Receipts that survive a lost reply and a restart</li>
         <li>A check that an action was properly delegated</li>
+        <li>A first context algebra, proved in Lean</li>
       </ul></div>
     <div class="wide"><h3>Next</h3>
       <ul>
         <li>A message format with signed chains and qualifiers</li>
-        <li>A formal account of context, with proofs</li>
+        <li>The context algebra extended to real messages and software</li>
         <li>Adapters for the protocols agents already use</li>
         <li>A run between two independent hosts. Nothing is in production yet</li>
       </ul></div>
