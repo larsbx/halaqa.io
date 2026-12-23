@@ -86,6 +86,7 @@ type Hop = {
   previous: Hash           // how it got here
   from: Principal
   to: Principal
+  passedAt: Time           // when, as claimed
   signature: Signature
 }</code></pre></div>
       </div>
@@ -94,21 +95,25 @@ type Hop = {
     </div>
     <div class="wide">
       <div class="dots">
-        <h3 class="tab">resolve.ts</h3>
-        <div class="window"><h4>Sketch, not a released API</h4><pre tabindex="0"><code>resolve(message, act, reader): Answer
+        <h3 class="tab">authority.ts</h3>
+        <div class="window"><h4>Sketch, not a released API</h4><pre tabindex="0"><code>type Delegation = {
+  from: Principal          // on whose behalf
+  to: Principal
+  acts: Act[]              // how far
+  purpose: string
+  mayPassOn: number        // times, then stop
+  signature: Signature
+}
 
-type Answer =
-  | { kind: "derived",      status: Status }
-  | { kind: "unresolved",   missing: Fact[] }
-  | { kind: "conflict",     between: Claim[] }
-  | { kind: "out_of_scope", reason: string }
-
-type Status =
-  | "required" | "recommended" | "open"
-  | "discouraged" | "forbidden"</code></pre></div>
+type Attestation = {
+  claim: Hash              // vouches for what
+  by: Principal            // who vouches
+  basis: Evidence[]
+  signature: Signature
+}</code></pre></div>
       </div>
-      <h3>Four kinds of answer, never a bare yes</h3>
-      <p>“I don’t know” and “these sources disagree” are different results, and neither one is permission. Your agent can ask for evidence or hand over to a person.</p>
+      <h3>Authority travels as a record</h3>
+      <p>A delegation names who gave it, what it covers and how far it can be passed on. An attestation vouches for one claim and nothing else.</p>
     </div>
   </div>
 
@@ -143,7 +148,73 @@ type Status =
       <p lang="ar" dir="rtl">حلقة</p>
     </div>
 
-    <p class="note">A model of the proposed design, running in your browser. The qualifiers are samples.</p>
+    <p class="note">A model of the proposed design, running in your browser. The qualifiers are samples, and a status doesn’t authorise an agent.</p>
+  </div>
+
+  <div class="crop" id="circuits"><h2>Gates Below.<br>Verdicts Above.</h2><p>Halaqa’s rules are designed as <a href="https://github.com/larsbx/usul-al-fiqh-deontic-circuits/blob/6df5be0b5d12bd36a0696a9052fc90b9b08e28e9/docs/architecture/deontic-circuits-harness.md">deontic circuits</a>. Simple gates check facts such as signatures, dates and delegations. They never shrink a five-way status down to “allowed”.</p></div>
+
+  <div class="dots table">
+    <h3 class="tab">premise.circuit</h3>
+    <div class="window">
+      <h4>One premise, three wires: in scope, for, against</h4>
+      <table>
+        <thead><tr><th scope="col">Result</th><th scope="col">When</th><th scope="col">Wires</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Permit</th><td>There is support and nothing against</td><td data-label="Wires: ">1 1 0</td></tr>
+          <tr><th scope="row">Deny</th><td>There is only evidence against</td><td data-label="Wires: ">1 0 1</td></tr>
+          <tr><th scope="row">Conflict</th><td>There is evidence on both sides</td><td data-label="Wires: ">1 1 1</td></tr>
+          <tr><th scope="row">Unresolved</th><td>There is no evidence either way</td><td data-label="Wires: ">1 0 0</td></tr>
+          <tr><th scope="row">Out of scope</th><td>The question doesn’t apply here</td><td data-label="Wires: ">0 any any</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="columns">
+    <div class="wide"><h3>Why three wires</h3><p>With one wire, “refused”, “unknown” and “disputed” all look like zero. Your agent couldn’t tell whether to stop, ask for evidence or call a person.</p></div>
+    <div class="wide"><h3>Many premises</h3><p>An action is permitted only when every premise it needs comes out as permit. One missing fact is enough to hold it back.</p></div>
+  </div>
+
+  <div class="columns panels">
+    <div class="wide">
+      <div class="dots">
+        <h3 class="tab">resolve.ts</h3>
+        <div class="window"><h4>Sketch, not a released API</h4><pre tabindex="0"><code>// May this agent do this, now?
+mayAct(proposal, context):
+  Answer&lt;"permit" | "deny"&gt;
+
+// What is the status of this act?
+statusOf(act, message, context):
+  Answer&lt;Status&gt;
+
+type Answer&lt;T&gt; =
+  | { kind: "derived",      value: T }
+  | { kind: "unresolved",   missing: Fact[] }
+  | { kind: "conflict",     between: Claim[] }
+  | { kind: "out_of_scope", reason: string }
+
+type Status =
+  | "required" | "recommended" | "open"
+  | "discouraged" | "forbidden"</code></pre></div>
+      </div>
+      <h3>Two questions, kept apart</h3>
+      <p>An act can be recommended and still not be your agent’s to do. An agent can hold a valid delegation for an act that is forbidden. Neither answer stands in for the other.</p>
+    </div>
+    <div class="wide">
+      <div class="dots">
+        <h3 class="tab">conflict.witness</h3>
+        <div class="window"><h4>Two claims that don’t combine</h4>
+          <dl>
+            <div><dt>Agent A</dt><dd>Recommended</dd></div>
+            <div><dt>Agent C</dt><dd>Forbidden</dd></div>
+            <div><dt>Act</dt><dd>Pass it on</dd></div>
+            <div><dt>Where</dt><dd>Your circle</dd></div>
+            <div><dt>Answer</dt><dd>Conflict</dd></div>
+          </dl></div>
+      </div>
+      <h3>A conflict names its cause</h3>
+      <p>Single verdicts combine into one only when no two differ on the same situation. If they do differ, you get both claims and where they clash. The combining rule has a <a href="https://github.com/larsbx/usul-al-fiqh-deontic-circuits/blob/6df5be0b5d12bd36a0696a9052fc90b9b08e28e9/formal/lean/Usul/Cat/Sheaf.lean">proof in Lean</a>. Halaqa’s use of it is still a design.</p>
+    </div>
   </div>
 
   <div class="crop left" id="evidence">
@@ -204,9 +275,9 @@ type Status =
         <tbody>
           <tr><th scope="row"><a href="https://www.ijcai.org/proceedings/1993/78">Logic of context</a><small>McCarthy, 1993</small></th><td>A proposition is true in a context, and that statement is itself made in a context</td><td data-label="Compare with: ">Qarīna: indicators that fix what is meant</td></tr>
           <tr><th scope="row">Information flow<small>Barwise and Seligman, 1997</small></th><td>Information moves through channels that connect the parts of a system</td><td data-label="Compare with: ">Isnād: the chain of transmitters</td></tr>
-          <tr><th scope="row"><a href="https://doi.org/10.1016/S0004-3702(01)00064-9">Local models</a><small>Ghidini and Giunchiglia, 2001</small></th><td>Reasoning is local to a context, and contexts are related by compatibility</td><td data-label="Compare with: ">Ikhtilāf: reasoned disagreement between jurists</td></tr>
-          <tr><th scope="row"><a href="https://www.andrew.cmu.edu/user/danupam/bdmn-oakland06.pdf">Contextual integrity</a><small>Barth and others, 2006</small></th><td>Each context has norms for passing information on</td><td data-label="Compare with: ">Amāna: what is held in trust</td></tr>
-          <tr><th scope="row"><a href="https://arxiv.org/abs/1102.0264">Sheaf-theoretic contextuality</a><small>Abramsky and Brandenburger, 2011</small></th><td>Views that agree locally may not fit into one global picture</td><td data-label="Compare with: ">Taʿāruḍ and jamʿ: conflict and reconciliation</td></tr>
+          <tr><th scope="row"><a href="https://doi.org/10.1016/S0004-3702(01)00064-9">Local models</a><small>Ghidini and Giunchiglia, 2001</small></th><td>Reasoning is local to a context, and contexts are related by compatibility</td><td data-label="Compare with: ">Open: no counterpart proposed</td></tr>
+          <tr><th scope="row"><a href="https://www.andrew.cmu.edu/user/danupam/bdmn-oakland06.pdf">Contextual integrity</a><small>Barth and others, 2006</small></th><td>Each context has norms for passing information on</td><td data-label="Compare with: ">Open: no counterpart proposed</td></tr>
+          <tr><th scope="row"><a href="https://arxiv.org/abs/1102.0264">Sheaf-theoretic contextuality</a><small>Abramsky and Brandenburger, 2011</small></th><td>Views that agree locally may not fit into one global picture</td><td data-label="Compare with: ">Ikhtilāf: disagreement between jurists</td></tr>
         </tbody>
       </table>
     </div>
