@@ -14,12 +14,14 @@ npm start                                             # http://localhost:8787
 | `public/index.html` | All page copy |
 | `public/styles.css` | Design tokens at the top, then layout |
 | `public/src/message.js` | The example message and how its status is resolved, as pure functions |
+| `public/src/circuit.js` | The deontic circuits: one table drives both the logic and the drawing |
 | `public/src/dither.js` | The dithered sky and spheres |
 | `public/src/page.js` | Connects the page to the modules above |
 | `public/fonts/` | Host Grotesk, Departure Mono and Reem Kufi, under the SIL Open Font License |
 | `worker/signups.js` | Signup rules over D1 |
 | `worker/index.js` | HTTP routes, confirmation email and the confirm/leave page |
 | `migrations/` | Database schema |
+| `formal/` | The context algebra in Lean, with a guide to its theorems |
 
 `public/src/message.js` illustrates the proposed message design. It isn't the protocol: signed
 chains and qualifiers are not implemented yet, and the page says so. Its qualifiers are samples, not rulings.
