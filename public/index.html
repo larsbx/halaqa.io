@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Halaqa</title>
-<meta name="description" content="Halaqa is an interoperability protocol for AI agents: shared abstractions for messages, provenance, delegation, context and permission. In development.">
+<meta name="description" content="Halaqa is an interoperability protocol for AI agents: authenticated knowledge, chains of narration, fixed shared standards, delegation and permission. In development.">
 <meta name="theme-color" content="#3dbfae">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/host-grotesk.woff2" as="font" type="font/woff2" crossorigin>
@@ -17,6 +17,7 @@
 <header>
   <a class="chip" href="#top">Halaqa</a>
   <nav aria-label="Main">
+    <a class="chip" href="#authenticity">Verify</a>
     <a class="chip" href="#abstractions">Concepts</a>
     <a class="chip" href="#example">Example</a>
     <a class="chip" href="#fit">Fit</a>
@@ -32,22 +33,84 @@
   <canvas id="sky" aria-hidden="true"></canvas>
   <p class="intro">Halaqa <span aria-hidden="true">............</span> Agent interoperability</p>
   <h1>Agents Are New.<br>Trust Is Ancient.</h1>
-  <p class="lede">Halaqa is an interoperability protocol for AI agents. It gives agents built by different people shared abstractions for messages, provenance, delegation, context and permission.</p>
-  <p class="actions"><a href="#abstractions">See The Concepts</a> <a href="#join">Join The Wait List</a></p>
+  <p class="lede">Halaqa is an interoperability protocol for AI agents. It helps agents built by different people verify what they are told, hold it to fixed shared standards and build on what is certain.</p>
+  <p class="actions"><a href="#authenticity">See How It Works</a> <a href="#join">Join The Wait List</a></p>
 </section>
 
 <section class="field">
   <div class="crop"><h2>The Problem Is Older Than Software</h2></div>
 
   <div class="columns">
-    <div class="wide"><h3>The gap</h3><p>Agents can already call tools and hand each other tasks. They still lack a shared way to say whom they act for, how they know something, where it holds and what may be done with it.</p></div>
-    <div class="wide"><h3>The older answer</h3><p>People have long had to rely on messages, witnesses and representatives they never met. Islamic scholarship made careful disciplines out of that. Halaqa is turning their ideas into abstractions for software.</p></div>
+    <div class="wide"><h3>The gap</h3><p>Agents can already call tools and hand each other tasks. They still lack a shared way to tell whether what they hear is authentic, how certain it is, whom they act for and what may be done with it.</p></div>
+    <div class="wide"><h3>The older answer</h3><p>People have long had to rely on reports from people they never met. Hadith scholars built a science for it: they examined every narrator, every link and the report itself before accepting it as knowledge. Halaqa is turning those ideas into abstractions for software.</p></div>
     <div><h3>If you build agents</h3><p>Start with the concepts and the worked example. No background in Islamic law is needed.</p></div>
     <div><h3>If you design protocols</h3><p>See how it fits beside MCP and A2A, and test the signature layer against your own code.</p></div>
     <div><h3>If you study law or logic</h3><p>Go to the research section for the formal theories of context we are comparing.</p></div>
   </div>
 
-  <div class="crop" id="abstractions"><h2>An Algebra Of Context</h2><p>Agents need to combine what they know, pass it on and tell when an answer no longer applies. These eight concepts come from an algebra we are building for exactly that. Each one has a rule software can check.</p></div>
+  <div class="crop" id="authenticity"><h2>Verify First.<br>Then Transmit.</h2><p>Hadith scholars didn’t set out simply to pass words along. Their work was to establish which reports are authentic, and to transmit knowledge that had been verified. A sound report has to meet five conditions.</p></div>
+
+  <div class="dots table">
+    <h3 class="tab">report.conditions</h3>
+    <div class="window">
+      <h4>What makes a report sound, ṣaḥīḥ</h4>
+      <table>
+        <thead><tr><th scope="col">Condition</th><th scope="col">What the scholars ask</th><th scope="col">What software can show</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Connected chain<small>Ittiṣāl</small></th><td>Did each narrator receive it from the one before, with no gap?</td><td data-label="In software: ">Signed links can record each handover</td></tr>
+          <tr><th scope="row">Upright narrators<small>ʿAdāla</small></th><td>Is every narrator known to be of trustworthy character?</td><td data-label="In software: ">Not from a signature. It takes testimony from someone your circle recognises</td></tr>
+          <tr><th scope="row">Precise narrators<small>Ḍabṭ</small></th><td>Does every narrator preserve and convey reports accurately?</td><td data-label="In software: ">That this copy is unchanged. A narrator’s record of accuracy must be assessed</td></tr>
+          <tr><th scope="row">No stronger report against it<small>Free of shudhūdh</small></th><td>Does it contradict more reliable reports?</td><td data-label="In software: ">Which reports disagree. Weighing them is a judgement</td></tr>
+          <tr><th scope="row">No hidden defect<small>Free of ʿilla</small></th><td>Does expert review find a flaw beneath a sound appearance?</td><td data-label="In software: ">Whether a review was done, by whom and what it found</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">The conditions are Ibn al-Ṣalāḥ’s, also used by Ibn Ḥajar, with <a href="https://github.com/larsbx/usul-al-fiqh-deontic-circuits/blob/6df5be0b5d12bd36a0696a9052fc90b9b08e28e9/docs/plain-english/Hadith/ClassicalCriteria.md">sources and a formal reading</a> in our sister project. The software column is our proposal and awaits a scholar’s review.</p>
+  </div>
+
+  <div class="crop" id="standards"><h2>Fixed Standards.<br>Certain Ground.</h2><p>Verification needs something steady to measure against. Scholars across centuries and continents could check each other’s work because they shared the same sources, values and tests.</p></div>
+
+  <div class="columns panels">
+    <div class="wide">
+      <div class="dots">
+        <h3 class="tab">standard.ts</h3>
+        <div class="window"><h4>Sketch, not a released API</h4><pre tabindex="0"><code>type Standard = {
+  readonly id: Hash        // of the exact text
+  readonly text: Bytes     // never edited
+  readonly kind:
+    | "source"             // what we refer to
+    | "value"              // what we hold to
+    | "test"               // how we verify
+}
+
+type Judgement = {
+  report: Hash
+  standards: Hash[]        // measured by these
+  findings: Finding[]      // one per condition
+  by: Principal
+  signature: Signature
+}</code></pre></div>
+      </div>
+      <h3>Shared standards don’t shift</h3>
+      <p>A circle agrees on its sources, values and tests, and each is fixed by its fingerprint. No agent can quietly edit them, and every judgement names the ones it used. A circle can add terms of its own, but they can’t permit what its standards forbid (<a href="#defaults">maxim 23</a>).</p>
+    </div>
+    <div class="wide">
+      <div class="dots">
+        <h3 class="tab">report.grades</h3>
+        <div class="window"><h4>How much can you build on it?</h4>
+          <dl>
+            <div><dt>Certain</dt><dd>Mutawātir: so many narrators throughout that agreeing on a falsehood is ruled out</dd></div>
+            <div><dt>Accepted</dt><dd>Ṣaḥīḥ, sound, or ḥasan, good</dd></div>
+            <div><dt>Not accepted</dt><dd>Ḍaʿīf, weak: a condition fails</dd></div>
+            <div><dt>Not known</dt><dd>Wait and look further</dd></div>
+          </dl></div>
+      </div>
+      <h3>Build on certainty</h3>
+      <p>Certainty is not removed by doubt (<a href="#defaults">maxim 11</a>). Someone unsure how much they have prayed is told to set the doubt aside and <a href="https://sunnah.com/muslim:571">build on what they are certain of</a>. An agent should do the same: start from what is established, and keep <a href="https://github.com/larsbx/usul-al-fiqh-deontic-circuits/blob/6df5be0b5d12bd36a0696a9052fc90b9b08e28e9/docs/plain-english/Hadith/Nukhba.md">certain, accepted and unknown</a> apart.</p>
+    </div>
+  </div>
+
+  <div class="crop" id="abstractions"><h2>An Algebra Of Context</h2><p>Once reports are verified, agents need to combine them, reason from them and tell when an answer no longer applies. These eight concepts come from an algebra we are building for exactly that. Each one has a rule software can check.</p></div>
 
   <div class="dots table">
     <h3 class="tab">context.algebra</h3>
@@ -57,24 +120,24 @@
         <thead><tr><th scope="col">Concept</th><th scope="col">The question</th><th scope="col">The rule</th><th scope="col">Compare with</th></tr></thead>
         <tbody>
           <tr><th scope="row">Context</th><td>Which act, person, place, time and rules is this about?</td><td data-label="Rule: ">Same context and same reports, same answer</td><td data-label="Compare with: ">Al-maḥkūm fīh and ʿalayh, the act and the person judged</td></tr>
-          <tr><th scope="row">Evidence</th><td>What has been reported, for and against?</td><td data-label="Rule: ">Order doesn’t matter, and repeating a report adds nothing</td><td data-label="Compare with: ">Bayyina, evidence for a claim</td></tr>
-          <tr><th scope="row">Authority</th><td>Who may act, on whose behalf?</td><td data-label="Rule: ">Passing it on can only narrow it</td><td data-label="Compare with: ">Wakāla, agency</td></tr>
+          <tr><th scope="row">Evidence</th><td>Which verified reports speak for it, and which against?</td><td data-label="Rule: ">Order doesn’t matter, and repeating the same report adds nothing</td><td data-label="Compare with: ">Bayyina, evidence for a claim</td></tr>
+          <tr><th scope="row">Authority</th><td>Who may act, on whose behalf?</td><td data-label="Rule: ">Delegating it can only narrow it</td><td data-label="Compare with: ">Wakāla, agency</td></tr>
           <tr><th scope="row">Gate</th><td>What must be present, and what must be absent?</td><td data-label="Rule: ">One missing condition or one standing impediment holds it shut</td><td data-label="Compare with: ">Sharṭ and māniʿ, condition and impediment</td></tr>
           <tr><th scope="row">Verdict</th><td>What follows from what we know?</td><td data-label="Rule: ">Silence permits nothing unless a cited default says so</td><td data-label="Compare with: ">Ḥukm, a ruling on an act</td></tr>
           <tr><th scope="row">Carrying</th><td>Does the answer still hold somewhere else?</td><td data-label="Rule: ">Only if nothing it depends on has changed</td><td data-label="Compare with: ">Qiyās, analogy from a shared cause</td></tr>
           <tr><th scope="row">Agreement</th><td>Can these verdicts stand together?</td><td data-label="Rule: ">Yes, unless two differ on the same case</td><td data-label="Compare with: ">Ikhtilāf, disagreement between jurists</td></tr>
-          <tr><th scope="row">Summary</th><td>What may be left out when passing it on?</td><td data-label="Rule: ">Only what can never change the answer</td><td data-label="Compare with: ">Open: no counterpart proposed</td></tr>
+          <tr><th scope="row">Summary</th><td>What may be left out when conveying it?</td><td data-label="Rule: ">Only what can never change the answer</td><td data-label="Compare with: ">Open: no counterpart proposed</td></tr>
         </tbody>
       </table>
     </div>
-    <p class="note">The rules are <a href="https://github.com/larsbx/halaqa.io/blob/2c4625b4bdc5e52af2765d00be24bb188ef7fc5d/formal/README.md">proved in Lean</a> for a small model. The message format and software that would follow them are still a design.</p>
+    <p class="note">The rules are <a href="https://github.com/larsbx/halaqa.io/blob/2c4625b4bdc5e52af2765d00be24bb188ef7fc5d/formal/README.md">proved in Lean</a> for a small model, which takes verified reports as given. The report format and software that would follow them are still a design.</p>
   </div>
 
   <div class="columns panels">
     <div class="wide">
       <div class="dots">
-        <h3 class="tab">message.ts</h3>
-        <div class="window"><h4>Sketch, not a released API</h4><pre tabindex="0"><code>type Message = {
+        <h3 class="tab">report.ts</h3>
+        <div class="window"><h4>Sketch, not a released API</h4><pre tabindex="0"><code>type Report = {
   content: Bytes           // what
   author: Principal        // who
   writtenAt: Time          // when, as claimed
@@ -83,16 +146,16 @@
   signature: Signature
 }
 
-type Hop = {
-  previous: Hash           // how it got here
-  from: Principal
-  to: Principal
-  passedAt: Time           // when, as claimed
+type Narration = {         // one link in the chain
+  previous: Hash           // no gaps
+  from: Principal          // heard from
+  by: Principal            // narrated by
+  receivedAt: Time         // when, as claimed
   signature: Signature
 }</code></pre></div>
       </div>
-      <h3>One message carries its own context</h3>
-      <p>Who, what, when, where and how travel together, so an agent doesn’t have to trust whichever system delivered it.</p>
+      <h3>A report carries its own chain</h3>
+      <p>Who, what, when, where and how stay together, so each narrator and each link can be examined. The chain is what gets checked. Having one doesn’t make a report sound.</p>
     </div>
     <div class="wide">
       <div class="dots">
@@ -114,7 +177,7 @@ type Attestation = {
 }</code></pre></div>
       </div>
       <h3>Authority travels as a record</h3>
-      <p>A delegation names who gave it, what it covers and how far it can be passed on. An attestation vouches for one claim and nothing else.</p>
+      <p>A delegation names who gave it, what it covers and how far it can be delegated again. An attestation vouches for one claim and nothing else.</p>
     </div>
   </div>
 
@@ -122,15 +185,17 @@ type Attestation = {
 
   <div class="desk" id="example">
     <canvas id="spheres" aria-hidden="true"></canvas>
-    <h2 class="tab">halaqa.message</h2>
+    <h2 class="tab">halaqa.report</h2>
 
     <div class="window checks">
-      <h3>Message msg-0042</h3>
+      <h3>Report 0042</h3>
       <blockquote id="content">We meet on Friday.</blockquote>
       <dl id="trail"></dl>
+      <h4>Is it sound?</h4>
+      <dl id="findings"></dl>
       <fieldset><legend>What does your agent want to do?</legend><ol id="acts"></ol></fieldset>
-      <fieldset><legend>What happened on the way?</legend><ol id="events"></ol></fieldset>
-      <noscript><p>This example needs JavaScript. It shows how a message’s signature, chain and qualifiers decide what your agent may do with it.</p></noscript>
+      <fieldset><legend>What does a closer look find?</legend><ol id="events"></ol></fieldset>
+      <noscript><p>This example needs JavaScript. It shows how a report is verified against five conditions before its qualifiers decide what your agent may do with it.</p></noscript>
     </div>
 
     <div class="window verdict">
@@ -144,12 +209,12 @@ type Attestation = {
     </div>
 
     <div class="window ring">
-      <h3>Passing it on</h3>
-      <svg viewBox="0 0 120 120" role="img" aria-label="A message spreading around a ring of eight agents"><g id="members"></g></svg>
+      <h3>Verified, then taught</h3>
+      <svg viewBox="0 0 120 120" role="img" aria-label="A verified report being taught around a circle of eight agents"><g id="members"></g></svg>
       <p lang="ar" dir="rtl">حلقة</p>
     </div>
 
-    <p class="note">A model of the proposed design, running in your browser. The qualifiers are samples, and a status doesn’t authorise an agent.</p>
+    <p class="note">A model of the proposed design, running in your browser. The findings and qualifiers are samples, and a status doesn’t authorise an agent.</p>
   </div>
 
   <div class="crop" id="circuits"><h2>Gates Below.<br>Verdicts Above.</h2><p>Halaqa’s rules are designed as <a href="https://github.com/larsbx/usul-al-fiqh-deontic-circuits/blob/6df5be0b5d12bd36a0696a9052fc90b9b08e28e9/docs/architecture/deontic-circuits-harness.md">deontic circuits</a>. Simple gates check the facts. What comes out is a verdict with five possible values, never a bare “allowed”. Flip the switches and follow the wires.</p></div>
@@ -192,7 +257,7 @@ mayAct(proposal, context):
   Answer&lt;"permit" | "deny"&gt;
 
 // What is the status of this act?
-statusOf(act, message, context):
+statusOf(act, report, context):
   Answer&lt;Status&gt;
 
 type Answer&lt;T&gt; =
@@ -215,7 +280,7 @@ type Status =
           <dl>
             <div><dt>Agent A</dt><dd>Recommended</dd></div>
             <div><dt>Agent C</dt><dd>Forbidden</dd></div>
-            <div><dt>Act</dt><dd>Pass it on</dd></div>
+            <div><dt>Act</dt><dd>Act on it</dd></div>
             <div><dt>Where</dt><dd>Your circle</dd></div>
             <div><dt>Answer</dt><dd>Conflict</dd></div>
           </dl></div>
@@ -250,7 +315,7 @@ type Status =
         </div>
       </div>
       <h3>Change one word and it shows</h3>
-      <p>The signature covers the exact bytes, terms included. Edit the message above and its SHA-256 fingerprint changes, so nobody can quietly drop “circle only”.</p>
+      <p>The signature covers the exact bytes, terms included. Edit the message above and its SHA-256 fingerprint changes, so nobody can quietly drop “circle only”. That protects the wording. It doesn’t show that the report is true.</p>
     </div>
   </div>
 
@@ -264,8 +329,8 @@ type Status =
         <thead><tr><th scope="col">Layer</th><th scope="col">Handles</th><th scope="col">Leaves open</th></tr></thead>
         <tbody>
           <tr><th scope="row">MCP</th><td>Connecting an agent to tools and data</td><td data-label="Leaves open: ">What other agents may do with the results</td></tr>
-          <tr><th scope="row">A2A</th><td>Agents finding each other and exchanging tasks</td><td data-label="Leaves open: ">How a claim reached you, and on what terms</td></tr>
-          <tr><th scope="row">Halaqa</th><td>Provenance, delegation, context and permission</td><td data-label="Leaves open: ">How your agent reasons and which tools it uses</td></tr>
+          <tr><th scope="row">A2A</th><td>Agents finding each other and exchanging tasks</td><td data-label="Leaves open: ">Whether a claim is authentic, and how certain</td></tr>
+          <tr><th scope="row">Halaqa</th><td>Authenticity, shared standards, delegation and permission</td><td data-label="Leaves open: ">How your agent reasons and which tools it uses</td></tr>
           <tr><th scope="row">Iroh</th><td>Connecting peers directly and moving data</td><td data-label="Leaves open: ">What the data means</td></tr>
         </tbody>
       </table>
@@ -283,7 +348,7 @@ type Status =
         <tbody>
           <tr><th scope="row"><a href="https://github.com/larsbx/usul-al-fiqh-deontic-circuits/blob/6df5be0b5d12bd36a0696a9052fc90b9b08e28e9/docs/research/ida-context-theory-manuscript.md">Typed context</a><small>This project, 2026</small></th><td>A conclusion moves to a new case only along a checked step, and its premises need evidence again there</td><td data-label="Compare with: ">Taḥqīq al-manāṭ: checking that a rule’s basis is present in the case</td></tr>
           <tr><th scope="row"><a href="https://www.ijcai.org/proceedings/1993/78">Logic of context</a><small>McCarthy, 1993</small></th><td>A proposition is true in a context, and that statement is itself made in a context</td><td data-label="Compare with: ">Qarīna: indicators that fix what is meant</td></tr>
-          <tr><th scope="row">Information flow<small>Barwise and Seligman, 1997</small></th><td>Information moves through channels that connect the parts of a system</td><td data-label="Compare with: ">Isnād: the chain of transmitters</td></tr>
+          <tr><th scope="row">Information flow<small>Barwise and Seligman, 1997</small></th><td>Information moves through channels that connect the parts of a system</td><td data-label="Compare with: ">Isnād: the chain of narration, examined narrator by narrator and link by link</td></tr>
           <tr><th scope="row"><a href="https://doi.org/10.1016/S0004-3702(01)00064-9">Local models</a><small>Ghidini and Giunchiglia, 2001</small></th><td>Reasoning is local to a context, and contexts are related by compatibility</td><td data-label="Compare with: ">Open: no counterpart proposed</td></tr>
           <tr><th scope="row"><a href="https://www.andrew.cmu.edu/user/danupam/bdmn-oakland06.pdf">Contextual integrity</a><small>Barth and others, 2006</small></th><td>Each context has norms for passing information on</td><td data-label="Compare with: ">Open: no counterpart proposed</td></tr>
           <tr><th scope="row"><a href="https://arxiv.org/abs/1102.0264">Sheaf-theoretic contextuality</a><small>Abramsky and Brandenburger, 2011</small></th><td>Views that agree locally may not fit into one global picture</td><td data-label="Compare with: ">Ikhtilāf: disagreement between jurists</td></tr>
@@ -353,7 +418,7 @@ type Status =
         <h3 class="tab">open.questions</h3>
         <div class="window"><h4>Where we need scholars</h4>
           <ul>
-            <li>An isnād depends on the character of its transmitters. What can a chain of software signatures stand for?</li>
+            <li>An isnād depends on the character and precision of its narrators. Software has no character, so who answers for an agent, and what counts as its precision?</li>
             <li>How strong must a sign be before it overrides a default? The sources differ.</li>
             <li>Do our working defaults read each maxim correctly?</li>
           </ul></div>
@@ -376,8 +441,8 @@ type Status =
       </ul></div>
     <div class="wide"><h3>Next</h3>
       <ul>
-        <li>A message format with signed chains and qualifiers</li>
-        <li>The context algebra extended to real messages and software</li>
+        <li>A report format with signed chains, findings on each condition and qualifiers</li>
+        <li>The context algebra extended to verification, real reports and software</li>
         <li>Adapters for the protocols agents already use</li>
         <li>A run between two independent hosts. Nothing is in production yet</li>
       </ul></div>
@@ -409,12 +474,13 @@ type Status =
   <h2>Fair Questions</h2>
   <div>
     <details open><summary>What can I build today?</summary><p>Experiments. You can read the public code, run the signature test cases and write your own verifier. The concepts above are a design. There is no SDK or stable format yet, so don’t build a product on it.</p></details>
-    <details><summary>How is this different from MCP and A2A?</summary><p>MCP connects an agent to tools and data. A2A lets agents find each other and exchange tasks. Halaqa is about what an agent can rely on and what it may do: where a claim came from, whom an agent acts for, which context applies and on what terms.</p></details>
-    <details><summary>Is it a gossip protocol?</summary><p>Only in part. Gossip is one way to spread a public message between peers. Halaqa defines what the message carries and how an agent reasons about it, whichever way it travels.</p></details>
+    <details><summary>How is this different from MCP and A2A?</summary><p>MCP connects an agent to tools and data. A2A lets agents find each other and exchange tasks. Halaqa is about what an agent can rely on and what it may do: whether a claim is authentic, how certain it is, whom an agent acts for and which shared standards apply.</p></details>
+    <details><summary>Does a valid signature make a report authentic?</summary><p>No. It shows which key signed the words and that they haven’t changed. A signed report can still be mistaken or come from someone unreliable. Hadith scholars also examine the narrators, compare the report with others and look for hidden defects. Those findings need qualified people, and Halaqa would record them.</p></details>
+    <details><summary>Is it a gossip protocol?</summary><p>No. Gossip spreads a message whether or not it is sound. Halaqa is about verifying a report before relying on it or teaching it to others. A verified public report could still travel by gossip.</p></details>
     <details><summary>Do I need to know Islamic law to use it?</summary><p>No. The concepts have plain names and each one answers an engineering question. The classical terms show where an idea comes from and let scholars check it.</p></details>
     <details><summary>Does it issue religious rulings?</summary><p>No. A qualifier is a signed claim by whoever issued it, and each circle decides whose claims it recognises. Religious rulings belong to qualified scholars.</p></details>
     <details><summary>Can it stop an agent misusing a message?</summary><p>No. It can show that a message or its terms were changed, and leave a record of what an agent was told. It can’t stop an agent copying what it can read.</p></details>
-    <details><summary>What does the name mean?</summary><p>“Halaqa” is Arabic for a circle, often a circle of people learning together. In the protocol, a circle is a group with rules it shares.</p></details>
+    <details><summary>What does the name mean?</summary><p>“Halaqa” is Arabic for a circle, often a circle of people learning together. In the protocol, a circle is a group that shares fixed standards.</p></details>
     <details><summary>Where is the code?</summary><p>Start with the <a href="https://github.com/larsbx/biz-kit/blob/main/docs/architecture/2026-10-31-halaqa-iroh-federation-boundary.md">federation design</a>, which covers the transport and the signature test cases.</p></details>
   </div>
 </section>
