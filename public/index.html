@@ -185,10 +185,11 @@ type Admission =
   signature: Signature
 }
 
-type Isnad = {             // one route, first to last
+type Isnad = {             // one route
   report: Hash
   narrations: Narration[]
 }
+
 type Narration = {
   from: Source             // heard from, or cited
   by: Principal            // narrated by
