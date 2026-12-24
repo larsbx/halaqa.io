@@ -13,3 +13,18 @@ jobs:
       - run: npm ci
       - run: npm test
       - run: npx wrangler deploy --dry-run
+  lean:
+    runs-on: ubuntu-latest
+    env:
+      LEAN: lean-4.34.1-linux
+      SHA256: 47bf4bbd78f70c2e9670598ab7124d92b6efb7330ff33e5fbb4030f6fd72e4e4
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install pinned Lean
+        run: |
+          curl -sSfL -o lean.tar.zst "https://github.com/leanprover/lean4/releases/download/v4.34.1/$LEAN.tar.zst"
+          echo "$SHA256  lean.tar.zst" | sha256sum -c
+          tar --use-compress-program=unzstd -xf lean.tar.zst -C "$RUNNER_TEMP"
+      - name: Check proofs, treating gaps and warnings as errors
+        run: |
+          for f in formal/*.lean; do "$RUNNER_TEMP/$LEAN/bin/lean" -DwarningAsError=true "$f"; done

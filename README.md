@@ -14,12 +14,14 @@ npm start                                             # http://localhost:8787
 | `public/index.html` | All page copy |
 | `public/styles.css` | Design tokens at the top, then layout |
 | `public/src/message.js` | The example message and how its status is resolved, as pure functions |
+| `public/src/circuit.js` | The deontic circuits: one table drives both the logic and the drawing |
 | `public/src/dither.js` | The dithered sky and spheres |
 | `public/src/page.js` | Connects the page to the modules above |
 | `public/fonts/` | Host Grotesk, Departure Mono and Reem Kufi, under the SIL Open Font License |
 | `worker/signups.js` | Signup rules over D1 |
 | `worker/index.js` | HTTP routes, confirmation email and the confirm/leave page |
 | `migrations/` | Database schema |
+| `formal/` | The context algebra in Lean, with a guide to its theorems |
 
 `public/src/message.js` illustrates the proposed message design. It isn't the protocol: signed
 chains and qualifiers are not implemented yet, and the page says so. Its qualifiers are samples, not rulings.
@@ -52,3 +54,7 @@ In a Claude Code cloud session with the token saved as a network secret, `wrangl
 1. Connect this repository to the `halaqa-io` Worker (Cloudflare dashboard, Settings, Builds) with deploy command `npm run deploy`, so each push to `main` goes live.
 2. Move halaqa.io's DNS from Namecheap to Cloudflare, and recreate any @halaqa.io forwarding in Cloudflare Email Routing, since Namecheap's forwarding depends on its own DNS. Then add the `routes` line in `wrangler.jsonc`.
 3. For confirmation emails, onboard halaqa.io to Cloudflare Email Sending on the Workers Paid plan. Then add the `send_email` line.
+
+## License
+
+[Apache License 2.0](LICENSE), covering the code, page copy and Lean proofs in this repository. The fonts in `public/fonts/` keep their own SIL Open Font License, included beside them. Works the page links to have their own terms.

@@ -1,4 +1,5 @@
 import { ACTS, EVENTS, after, resolve } from './message.js';
+import { EVIDENCE, RULES, WIRES, drawGate, drawPremise, labelOf, openGate, presumed, statusOf } from './circuit.js';
 import { paintSky, paintSpheres } from './dither.js';
 
 const $ = id => document.getElementById(id);
@@ -31,7 +32,7 @@ const renderMessage = () => {
   $('explain').textContent = why;
   $('basis').innerHTML = rows(claims.length
     ? claims.map(q => [q.value, `says ${q.issuer}${q.recognised ? '' : ' (not recognised)'}${q.current ? '' : ' (expired)'}`])
-    : [['Qualifiers', 'none for this act']]);
+    : [['Qualifiers', 'none for this act'], ...(kind === 'default' ? [['Source', 'maxim 6']] : [])]);
   $('reset').disabled = act === ACTS[0].id && events.size === 0;
 };
 for (const id of ['acts', 'events']) $(id).addEventListener('change', renderMessage);
@@ -40,6 +41,47 @@ $('reset').addEventListener('click', () => {
   renderMessage();
 });
 renderMessage();
+
+// Circuits -------------------------------------------------------------------
+const MEANING = {
+  permit: 'There is support and nothing against. This premise holds.',
+  deny: 'There is only evidence against. This premise fails.',
+  conflict: 'There is evidence on both sides. Someone has to settle it.',
+  unresolved: 'There is no evidence either way. Ask before you act.',
+  out_of_scope: 'The question doesn’t apply here, whatever the evidence says.',
+};
+$('premise-switches').innerHTML = WIRES.map(({ id, label }) =>
+  `<label><input type="checkbox" id="wire-${id}"${id === 'con' ? '' : ' checked'}><span>${label}</span></label>`).join('');
+const renderPremise = () => {
+  const wires = Object.fromEntries(WIRES.map(({ id }) => [id, $(`wire-${id}`).checked]));
+  const kind = statusOf(wires);
+  $('premise').innerHTML = drawPremise(wires);
+  $('premise-state').textContent = `${labelOf(kind)}. ${MEANING[kind]}`;
+};
+$('premise-switches').addEventListener('change', renderPremise);
+renderPremise();
+
+const ruleNow = () => RULES.find(r => r.id === $('rule').value);
+const renderGate = () => {
+  const { inputs, result, note } = ruleNow();
+  const evidence = [...$('gate-inputs').querySelectorAll('select')].map(s => s.value);
+  const kind = openGate(inputs, evidence);
+  $('gate').setAttribute('viewBox', `0 0 460 ${inputs.length * 92 + 12}`);
+  $('gate').innerHTML = drawGate(inputs, evidence);
+  const byDefault = kind === 'permit' && presumed(inputs, evidence).some(Boolean);
+  const answer = kind === 'permit' ? 'yes' : labelOf(kind).toLowerCase();
+  $('gate-state').textContent = `${result}: ${answer}${byDefault ? ', by default. No impediment is reported, so it is presumed absent (maxim 11)' : ''}. ${note}`;
+};
+const renderRule = () => {
+  $('gate-inputs').innerHTML = ruleNow().inputs.map(({ label, impediment }) =>
+    `<label><span>${label}</span><select>${EVIDENCE.map(e =>
+      `<option value="${e.id}"${e.id === (impediment ? 'none' : 'for') ? ' selected' : ''}>${e.label}</option>`).join('')}</select></label>`).join('');
+  renderGate();
+};
+$('rule').innerHTML = RULES.map(r => `<option value="${r.id}">${r.label}</option>`).join('');
+$('rule').addEventListener('change', renderRule);
+$('gate-inputs').addEventListener('change', renderGate);
+renderRule();
 
 // Test cases -----------------------------------------------------------------
 $('cases').innerHTML = repeat(74, i => `<i${i < 8 ? ' class="ok"' : ''}></i>`);

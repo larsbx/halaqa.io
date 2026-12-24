@@ -1,6 +1,7 @@
 // A small model of the proposed Halaqa message: content, a chain of hops, and
 // deontic qualifiers on acts. Illustrative: the protocol does not implement it yet.
-// Only one admitted, uncontested value gives a status. Silence never does.
+// Only one admitted, uncontested value gives a status. If nobody has said anything
+// about an ordinary act, maxim 6 of the qawāʿid supplies the default.
 
 const STATUSES = {
   Required: 'Do it. This is binding.',
@@ -50,13 +51,15 @@ export const after = events => EVENTS.reduce((m, e) => (events.has(e.id) ? e.app
 
 const unresolved = why => ({ kind: 'unresolved', stamp: 'Unresolved', why });
 
+const DEFAULT = { kind: 'default', stamp: 'Open', why: 'Nobody has qualified this act. Ordinary dealings are open by default (maxim 6).' };
+
 export const resolve = ({ authentic, hops, qualifiers }, act) => {
   const relevant = qualifiers.filter(q => q.act === act);
   const recognised = relevant.filter(q => q.recognised);
   const values = [...new Set(recognised.filter(q => q.current).map(q => q.value))];
   if (!authentic) return { kind: 'rejected', stamp: 'Rejected', why: 'These are not the author’s words. The signature does not match.' };
   if (!hops.every(h => h.signed)) return unresolved('The chain has a gap, so you can’t tell how it got here.');
-  if (!relevant.length) return unresolved('No qualifier covers this act. Silence is not permission.');
+  if (!relevant.length) return DEFAULT;
   if (!recognised.length) return unresolved('There is a qualifier, but not from an issuer your circle recognises.');
   if (!values.length) return unresolved('The qualifier has expired. It applied then, not now.');
   if (values.length > 1) return { kind: 'conflict', stamp: 'Conflict', why: 'Recognised issuers disagree. Someone with authority has to settle it.' };
