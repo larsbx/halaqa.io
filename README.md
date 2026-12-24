@@ -23,13 +23,14 @@ npm start                                             # http://localhost:8787
 | `migrations/` | Database schema |
 | `formal/` | The context algebra in Lean, with a guide to its theorems |
 
-`public/src/report.js` illustrates the proposed report design. It isn't the protocol: signed
-chains, findings and qualifiers are not implemented yet, and the page says so. Its findings and
+`public/src/report.js` illustrates the proposed report design. It isn't the protocol: isnāds,
+findings and qualifiers are not implemented yet, and the page says so. Its findings and
 qualifiers are samples, not rulings.
 
 The copy leads with verification, not message passing. Hadith scholarship transmits *authenticated*
 knowledge, so don't present a signature or a chain as proof that a report is sound, and keep
-"accepted" distinct from "certain".
+"accepted" distinct from "certain". Keep three things apart: authentication (who sent this, unchanged),
+the isnād (source, provenance and citation of the information) and proof (what supports the claim).
 
 Status claims on the page come from biz-kit's
 [roadmap](https://github.com/larsbx/biz-kit/blob/main/docs/roadmap.md) and

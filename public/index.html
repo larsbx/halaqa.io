@@ -57,9 +57,9 @@
       <table>
         <thead><tr><th scope="col">Condition</th><th scope="col">What the scholars ask</th><th scope="col">What software can show</th></tr></thead>
         <tbody>
-          <tr><th scope="row">Connected chain<small>Ittiṣāl</small></th><td>Did each narrator receive it from the one before, with no gap?</td><td data-label="In software: ">Signed links can record each handover</td></tr>
+          <tr><th scope="row">Connected chain<small>Ittiṣāl</small></th><td>Did each narrator receive it from the one before, with no gap?</td><td data-label="In software: ">The isnād names each source and handover. Whether each took place must be assessed</td></tr>
           <tr><th scope="row">Upright narrators<small>ʿAdāla</small></th><td>Is every narrator known to be of trustworthy character?</td><td data-label="In software: ">Not from a signature. It takes testimony from someone your circle recognises</td></tr>
-          <tr><th scope="row">Precise narrators<small>Ḍabṭ</small></th><td>Does every narrator preserve and convey reports accurately?</td><td data-label="In software: ">That this copy is unchanged. A narrator’s record of accuracy must be assessed</td></tr>
+          <tr><th scope="row">Precise narrators<small>Ḍabṭ</small></th><td>Does every narrator preserve and convey reports accurately?</td><td data-label="In software: ">Not from an unchanged copy. A narrator’s record of accuracy must be assessed</td></tr>
           <tr><th scope="row">No stronger report against it<small>Free of shudhūdh</small></th><td>Does it contradict more reliable reports?</td><td data-label="In software: ">Which reports disagree. Weighing them is a judgement</td></tr>
           <tr><th scope="row">No hidden defect<small>Free of ʿilla</small></th><td>Does expert review find a flaw beneath a sound appearance?</td><td data-label="In software: ">Whether a review was done, by whom and what it found</td></tr>
         </tbody>
@@ -185,16 +185,20 @@ type Admission =
   signature: Signature
 }
 
-type Narration = {         // one link in the chain
-  previous: Hash           // no gaps
-  from: Principal          // heard from
+type Isnad = {             // one route
+  report: Hash
+  narrations: Narration[]
+}
+
+type Narration = {
+  from: Source             // heard from, or cited
   by: Principal            // narrated by
   receivedAt: Time         // when, as claimed
-  signature: Signature
+  citation: Citation       // where to check it
 }</code></pre></div>
       </div>
-      <h3>A report carries its own chain</h3>
-      <p>Who, what, when, where and how stay together, so each narrator and each link can be examined. The chain is what gets checked. Having one doesn’t make a report sound.</p>
+      <h3>The isnād belongs to the information</h3>
+      <p>It holds the source, the provenance and the citations, so each narrator and each link can be examined. Authenticating a connection is separate: it shows who sent you something, not where they got it. Proof of a claim is separate again.</p>
     </div>
     <div class="wide">
       <div class="dots">
@@ -481,7 +485,7 @@ type Status =
       </ul></div>
     <div class="wide"><h3>Next</h3>
       <ul>
-        <li>A report format with signed chains, findings on each condition and qualifiers</li>
+        <li>A report format with its isnād, findings on each condition and qualifiers</li>
         <li>A shared form for declaring objectives and joining a circle</li>
         <li>The context algebra extended to verification, real reports and software</li>
         <li>Adapters for the protocols agents already use</li>
