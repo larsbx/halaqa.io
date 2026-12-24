@@ -1,11 +1,11 @@
-import { ACTS, EVENTS, after, resolve } from './message.js';
+import { ACTS, CONDITIONS, EVENTS, after, resolve } from './report.js';
 import { EVIDENCE, RULES, WIRES, drawGate, drawPremise, labelOf, openGate, presumed, statusOf } from './circuit.js';
 import { paintSky, paintSpheres } from './dither.js';
 
 const $ = id => document.getElementById(id);
 const repeat = (n, html) => Array.from({ length: n }, (_, i) => html(i)).join('');
 
-// Message --------------------------------------------------------------------
+// Report ---------------------------------------------------------------------
 const options = (type, items) => items.map(({ id, label }, i) =>
   `<li><label><input type="${type}" name="${type}" id="${id}"${type === 'radio' && !i ? ' checked' : ''}><span>${label}</span></label></li>`).join('');
 const rows = entries => entries.map(([term, text]) => `<div><dt>${term}</dt><dd>${text}</dd></div>`).join('');
@@ -13,20 +13,22 @@ $('acts').innerHTML = options('radio', ACTS);
 $('events').innerHTML = options('checkbox', EVENTS);
 const picked = id => [...$(id).querySelectorAll('input:checked')].map(i => i.id);
 
-const renderMessage = () => {
+const FOUND = { established: 'yes', refuted: 'no', unresolved: 'not known' };
+const renderReport = () => {
   const [act] = picked('acts');
   const events = new Set(picked('events'));
-  const message = after(events);
-  const { kind, stamp, why } = resolve(message, act);
-  const claims = message.qualifiers.filter(q => q.act === act);
+  const report = after(events);
+  const { kind, stamp, why } = resolve(report, act);
+  const claims = report.qualifiers.filter(q => q.act === act);
 
-  $('content').textContent = message.content;
+  $('content').textContent = report.content;
   $('trail').innerHTML = rows([
-    ['Who', `Agent A (signature ${message.authentic ? 'matches' : 'does not match'})`],
-    ['When', message.when],
-    ['Where', message.where],
-    ['How', [...message.hops.map(h => h.from + (h.signed ? '' : ' (unsigned)')), 'your agent'].join(' → ')],
+    ['Who', `Agent A (signature ${report.intact ? 'matches' : 'does not match'})`],
+    ['When', report.when],
+    ['Where', report.where],
+    ['How', [...report.narrators, 'your agent'].join(' → ')],
   ]);
+  $('findings').innerHTML = rows(CONDITIONS.map(c => [c.label, FOUND[report.findings[c.id]]]));
   $('stamp').dataset.kind = kind;
   $('stamp').textContent = stamp;
   $('explain').textContent = why;
@@ -35,12 +37,12 @@ const renderMessage = () => {
     : [['Qualifiers', 'none for this act'], ...(kind === 'default' ? [['Source', 'maxim 6']] : [])]);
   $('reset').disabled = act === ACTS[0].id && events.size === 0;
 };
-for (const id of ['acts', 'events']) $(id).addEventListener('change', renderMessage);
+for (const id of ['acts', 'events']) $(id).addEventListener('change', renderReport);
 $('reset').addEventListener('click', () => {
   for (const id of ['acts', 'events']) $(id).querySelectorAll('input').forEach(i => { i.checked = i.id === ACTS[0].id; });
-  renderMessage();
+  renderReport();
 });
-renderMessage();
+renderReport();
 
 // Circuits -------------------------------------------------------------------
 const MEANING = {
@@ -128,7 +130,7 @@ $('signup').addEventListener('submit', async event => {
   }
 });
 
-// Circle: each round, every peer that has the message passes it to the next ----
+// Circle: each round, every peer that holds the verified report teaches the next ----
 $('members').innerHTML = repeat(8, i => {
   const angle = i * Math.PI / 4;
   return `<circle cx="${60 + 44 * Math.sin(angle)}" cy="${60 - 44 * Math.cos(angle)}" r="9"/>`;

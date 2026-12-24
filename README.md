@@ -13,7 +13,7 @@ npm start                                             # http://localhost:8787
 | --- | --- |
 | `public/index.html` | All page copy |
 | `public/styles.css` | Design tokens at the top, then layout |
-| `public/src/message.js` | The example message and how its status is resolved, as pure functions |
+| `public/src/report.js` | The example report: how it is verified, then how its status is resolved, as pure functions |
 | `public/src/circuit.js` | The deontic circuits: one table drives both the logic and the drawing |
 | `public/src/dither.js` | The dithered sky and spheres |
 | `public/src/page.js` | Connects the page to the modules above |
@@ -23,8 +23,13 @@ npm start                                             # http://localhost:8787
 | `migrations/` | Database schema |
 | `formal/` | The context algebra in Lean, with a guide to its theorems |
 
-`public/src/message.js` illustrates the proposed message design. It isn't the protocol: signed
-chains and qualifiers are not implemented yet, and the page says so. Its qualifiers are samples, not rulings.
+`public/src/report.js` illustrates the proposed report design. It isn't the protocol: signed
+chains, findings and qualifiers are not implemented yet, and the page says so. Its findings and
+qualifiers are samples, not rulings.
+
+The copy leads with verification, not message passing. Hadith scholarship transmits *authenticated*
+knowledge, so don't present a signature or a chain as proof that a report is sound, and keep
+"accepted" distinct from "certain".
 
 Status claims on the page come from biz-kit's
 [roadmap](https://github.com/larsbx/biz-kit/blob/main/docs/roadmap.md) and
