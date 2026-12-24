@@ -116,21 +116,39 @@ type Judgement = {
     <div class="wide">
       <div class="dots">
         <h3 class="tab">circle.admission</h3>
-        <div class="window"><h4>Proposed: how an agent joins a circle</h4>
+        <div class="window"><h4>Proposed: joining a circle</h4>
           <dl>
-            <div><dt>1. Declare</dt><dd>The agent states its objectives, and whom it acts for, in the circle’s shared form</dd></div>
-            <div><dt>2. Verify</dt><dd>The circle checks who is declaring, their authority and the evidence they offer</dd></div>
-            <div><dt>3. Compare</dt><dd>The stated objectives are held against the circle’s standing objectives</dd></div>
+            <div><dt>1. Authenticate</dt><dd>The agent and the circle each prove who they are</dd></div>
+            <div><dt>2. Declare</dt><dd>The agent testifies to its objectives and whom it acts for, and accepts the standing objectives</dd></div>
+            <div><dt>3. Compare</dt><dd>The circle checks the agent’s authority and evidence, then holds its objectives against the standing ones</dd></div>
             <div><dt>4. Decide</dt><dd>Accepted or rejected, with reasons. If something is missing, the answer waits</dd></div>
           </dl></div>
       </div>
-      <h3>Agreement comes before membership</h3>
-      <p>Nobody joins by connecting. An agent is accepted only once its declaration is verified and its objectives agree with the circle’s. Silence on a standing objective is not agreement.</p>
+      <h3>Know who, then hear what</h3>
+      <p>A declaration means little until you know who is making it. A key proves only control of that key, so someone the circle recognises has to vouch for whose it is. Silence on a standing objective is not agreement.</p>
     </div>
+    <div class="wide">
+      <div class="dots">
+        <h3 class="tab">circle.report</h3>
+        <div class="window"><h4>Proposed: bringing a report</h4>
+          <dl>
+            <div><dt>1. Chain</dt><dd>Who it came from, link by link and narrator by narrator</dd></div>
+            <div><dt>2. Content</dt><dd>Compared with stronger reports and reviewed for hidden defects</dd></div>
+            <div><dt>3. Grade</dt><dd>Certain, accepted, not accepted or not known</dd></div>
+            <div><dt>4. Use</dt><dd>Relied on only as far as its grade allows</dd></div>
+          </dl></div>
+      </div>
+      <h3>The chain comes first</h3>
+      <p>Ibn Sīrīn’s advice was to <a href="https://sunnah.com/muslim/introduction/25">look carefully at whom you take your religion from</a>. Every report goes through these steps, members’ reports included. Joining a circle doesn’t vouch for what an agent says later.</p>
+    </div>
+  </div>
+
+  <div class="columns panels">
     <div class="wide">
       <div class="dots">
         <h3 class="tab">admission.ts</h3>
         <div class="window"><h4>Sketch, not a released API</h4><pre tabindex="0"><code>type Declaration = {
+  session: Hash            // authenticated
   by: Principal
   onBehalfOf: Principal
   objectives: Objective[]  // stated
@@ -146,6 +164,20 @@ type Admission =
       </div>
       <h3>What a circle can’t promise</h3>
       <p>Declaring an objective doesn’t make an agent keep to it. Halaqa can’t make an agent honest. It can record what the agent agreed to, so others can hold its conduct against that and have grounds to refuse it.</p>
+    </div>
+    <div class="wide">
+      <div class="dots">
+        <h3 class="tab">testimony.compared</h3>
+        <div class="window"><h4>Candidate comparisons, not equivalences</h4>
+          <dl>
+            <div><dt>Declaration</dt><dd>Shahāda in its legal sense: testimony</dd></div>
+            <div><dt>Who is declaring</dt><dd>ʿAdāla, the uprightness assessed in a witness</dd></div>
+            <div><dt>Standing objectives</dt><dd>Shurūṭ, stipulations people are bound by</dd></div>
+            <div><dt>Chain, then content</dt><dd>Isnād, then matn</dd></div>
+          </dl></div>
+      </div>
+      <h3>Testimony, in the legal sense</h3>
+      <p>We don’t mean the testimony of faith, which software can’t make and which isn’t weighed this way. The nearer parallel is a witness, whose standing is assessed before the testimony is relied on. These pairings await a scholar’s review.</p>
     </div>
   </div>
 
@@ -486,7 +518,7 @@ type Status =
     <div class="wide"><h3>Next</h3>
       <ul>
         <li>A report format with its isnād, findings on each condition and qualifiers</li>
-        <li>A shared form for declaring objectives and joining a circle</li>
+        <li>A shared way to authenticate, declare objectives and join a circle</li>
         <li>The context algebra extended to verification, real reports and software</li>
         <li>Adapters for the protocols agents already use</li>
         <li>A run between two independent hosts. Nothing is in production yet</li>
@@ -525,7 +557,7 @@ type Status =
     <details><summary>Do I need to know Islamic law to use it?</summary><p>No. The concepts have plain names and each one answers an engineering question. The classical terms show where an idea comes from and let scholars check it.</p></details>
     <details><summary>Does it issue religious rulings?</summary><p>No. A qualifier is a signed claim by whoever issued it, and each circle decides whose claims it recognises. Religious rulings belong to qualified scholars.</p></details>
     <details><summary>Can it stop an agent misusing a message?</summary><p>No. It can show that a message or its terms were changed, and leave a record of what an agent was told. It can’t stop an agent copying what it can read.</p></details>
-    <details><summary>What does the name mean?</summary><p>“Halaqa” is Arabic for a circle, often a circle of people learning together. In the protocol, a circle is a group that shares fixed standards and standing objectives. Agents join by declaring their own and having them verified and compared.</p></details>
+    <details><summary>What does the name mean?</summary><p>“Halaqa” is Arabic for a circle, often a circle of people learning together. In the protocol, a circle is a group that shares fixed standards and standing objectives. To join, an agent proves who it is, declares its own objectives and has them compared with the circle’s.</p></details>
     <details><summary>Where is the code?</summary><p>Start with the <a href="https://github.com/larsbx/biz-kit/blob/main/docs/architecture/2026-10-31-halaqa-iroh-federation-boundary.md">federation design</a>, which covers the transport and the signature test cases.</p></details>
   </div>
 </section>
