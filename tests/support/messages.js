@@ -1,0 +1,34 @@
+// Every English message the site can show, collected from the page, the models and the code.
+import { readFileSync } from 'node:fs';
+import { parseHTML } from 'linkedom';
+import { messages } from '../../public/src/i18n.js';
+import { ACTS, CONDITIONS, EVENTS, after, resolve } from '../../public/src/report.js';
+import { DECODER, EVIDENCE, MEANING, REASON, RULES, WIRES } from '../../public/src/circuit.js';
+import { LISTS, parseSignup } from '../../worker/signups.js';
+
+const read = path => readFileSync(new URL(`../../${path}`, import.meta.url), 'utf8');
+const unique = list => [...new Set(list)];
+const literals = path => [...read(path).matchAll(/\bt\('([^']+)'/g)].map(m => m[1]);
+const labels = list => list.map(({ label }) => label);
+
+export const openPage = () => parseHTML(read('public/index.html')).document;
+
+const reports = Array.from({ length: 2 ** EVENTS.length }, (_, mask) => after(new Set(EVENTS.filter((_, i) => mask >> i & 1).map(e => e.id))));
+
+export const PAGE = unique([
+  ...messages(openPage()).map(m => m.key),
+  ...literals('public/src/page.js'), ...literals('public/src/circuit.js'),
+  ...labels([...ACTS, ...EVENTS, ...CONDITIONS, ...WIRES, ...DECODER, ...EVIDENCE, ...RULES, ...RULES.flatMap(r => r.inputs)]),
+  ...CONDITIONS.flatMap(c => [c.refuted, c.unresolved]),
+  ...RULES.flatMap(r => [r.result, r.note]),
+  ...Object.values(REASON), ...Object.values(MEANING),
+  ...reports.flatMap(r => [r.content, r.when, r.where, ...r.route.filter(step => step !== '?'), ...r.qualifiers.flatMap(q => [q.value, q.issuer])]),
+  ...reports.flatMap(r => ACTS.flatMap(({ id }) => { const { stamp, why } = resolve(r, id); return [stamp, why]; })),
+]);
+
+const form = fields => { const f = new FormData(); fields.forEach(([k, v]) => f.append(k, v)); return f; };
+export const WORKER = unique([
+  ...literals('worker/index.js'),
+  ...Object.values(LISTS), Object.values(LISTS).join(' and '),
+  parseSignup(form([])).error, parseSignup(form([['email', 'a@b.co']])).error,
+]);

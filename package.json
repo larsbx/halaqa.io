@@ -9,6 +9,7 @@
     "deploy": "wrangler d1 migrations apply halaqa-io --remote && wrangler deploy"
   },
   "devDependencies": {
+    "linkedom": "^0.18.15",
     "wrangler": "^4.176.2"
   }
 }

@@ -105,3 +105,28 @@ test('works without JavaScript; bad tokens are escaped and unknown paths are 404
   assert.equal((await open('%22%3E%3Cscript%3E')).status, 404);
   assert.equal((await worker.fetch(new Request('https://halaqa.io/x'), env)).status, 404);
 });
+
+test('the chosen language follows a signup from the form to the email, the page and back', async () => {
+  const { sent, join, open, post, token } = setup();
+  const lang = ['lang', 'ar'];
+  const arabic = /\p{sc=Arab}/u;
+  assert.match((await (await join('a@b.co', ['waitlist'], [lang])).json()).message, arabic);
+  assert.match((await (await join('nope', ['waitlist'], [lang])).json()).message, arabic);
+  assert.match(sent[0].subject, arabic);
+  assert.match(sent[0].text, /token=[\w-]+&lang=ar\n/);
+  const html = await (await open(`${token()}&lang=ar`)).text();
+  assert.match(html, /<html lang="ar" dir="rtl">/);
+  assert.match(html, /name="lang" value="ar"/);
+  assert.match(html, /href="\/\?lang=ar"/);
+  const after = await post('/signup/confirm', { token: token(), lang: 'ar' });
+  assert.match(after.headers.get('location'), /&lang=ar$/);
+});
+
+test('an unknown language is English, and is never echoed', async () => {
+  const { sent, join, open, token } = setup();
+  await join('a@b.co', ['waitlist'], [['lang', '"><script>']]);
+  assert.match(sent[0].subject, /^Confirm/);
+  const html = await (await open(`${token()}&lang=%22%3E%3Cscript%3E`)).text();
+  assert.match(html, /<html lang="en" dir="ltr">/);
+  assert.doesNotMatch(html, /<script/);
+});

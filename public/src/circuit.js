@@ -1,4 +1,6 @@
 // The decision circuit. Its laws are stated and proved in Lean (ContextAlgebra: circuit_correct, gate_open_with_defaults).
+import { translator } from './i18n.js';
+
 export const WIRES = [
   { id: 'scope', label: 'Scope' },
   { id: 'pro', label: 'For' },
@@ -58,15 +60,24 @@ export const openGate = (inputs, evidence) => resolve(inputs.map((input, i) => s
 // Why a rule's gate is shut. Open means only that the rule applies, not that an act is permitted.
 export const REASON = { deny: 'Not met', conflict: 'Disputed', unresolved: 'Unknown', out_of_scope: 'Out of scope' };
 
+export const MEANING = {
+  permit: 'There is support and nothing against. This premise holds.',
+  deny: 'There is only evidence against. This premise fails.',
+  conflict: 'There is evidence on both sides. Someone has to settle it.',
+  unresolved: 'There is no evidence either way. Ask before you act.',
+  out_of_scope: 'The question doesn’t apply here, whatever the evidence says.',
+};
+
 // Drawing --------------------------------------------------------------------
 const wire = (on, d, presumed = false) => `<path class="wire${on ? ' on' : ''}${presumed ? ' presumed' : ''}" d="${d}"/>`;
 const dot = (on, x, y) => `<circle class="dot${on ? ' on' : ''}" cx="${x}" cy="${y}" r="5"/>`;
 const text = (x, y, label, extra = '') => `<text x="${x}" y="${y}"${extra}>${label}</text>`;
 const and = (on, x, y, h) => `<path class="gate${on ? ' on' : ''}" d="M${x} ${y - h / 2}h22a${h / 2} ${h / 2} 0 0 1 0 ${h}h-22z"/>`;
 const lamp = (on, x, y) => `<circle class="lamp${on ? ' on' : ''}" cx="${x}" cy="${y}" r="11"/>`;
+const english = translator(); // until a page passes its own
 const liveLast = parts => [...parts].sort((a, b) => a.includes(' on') - b.includes(' on')).join('');
 
-export const drawPremise = wires => {
+export const drawPremise = (wires, translate = english) => {
   const RAIL = { scope: 24, pro: 100, con: 176 }, GATE = 234, TOP = 128, STEP = 62;
   const railX = t => RAIL[t.wire] + (t.want ? 0 : 38);
   const level = t => wires[t.wire] === t.want;
@@ -85,16 +96,16 @@ export const drawPremise = wires => {
   return liveLast([...rails, ...taps.map(t => wire(level(t), `M${railX(t)} ${t.y}H${GATE}`))])
     + inverters.join('')
     + taps.map(t => dot(level(t), railX(t), t.y)).join('')
-    + WIRES.map(w => text(RAIL[w.id] - 10, 24, w.label)).join('')
+    + WIRES.map(w => text(RAIL[w.id] - 10, 24, translate(w.label))).join('')
     + decode(wires).map(({ label, on }, i) => {
       const y = rowY(i);
-      return and(on, GATE, y, 42) + wire(on, `M${GATE + 43} ${y}H${GATE + 62}`) + lamp(on, GATE + 73, y) + text(GATE + 92, y + 6, label);
+      return and(on, GATE, y, 42) + wire(on, `M${GATE + 43} ${y}H${GATE + 62}`) + lamp(on, GATE + 73, y) + text(GATE + 92, y + 6, translate(label));
     }).join('');
 };
 
 // Each input needs its For wire live and its Against wire dead, so every Against
 // wire enters the AND gate through an inverting bubble.
-export const drawGate = (inputs, evidence) => {
+export const drawGate = (inputs, evidence, t = english) => {
   const STEP = 92, GATE = 244, GAP = 9, BUBBLE = 4, height = inputs.length * STEP, mid = height / 2 + 6;
   const lane = (i, k) => i * STEP + 52 + k * GAP;
   const port = (i, k) => mid + (i - (inputs.length - 1) / 2) * 36 + (k - 0.5) * GAP;
@@ -108,12 +119,12 @@ export const drawGate = (inputs, evidence) => {
     });
   });
   return liveLast(wires)
-    + inputs.map(({ label, impediment }, i) => text(12, lane(i, 0) - 14, label)
-      + (byDefault[i] ? text(12, lane(i, 1) + 24, 'by maxim 11') : '')
+    + inputs.map(({ label, impediment }, i) => text(12, lane(i, 0) - 14, t(label))
+      + (byDefault[i] ? text(12, lane(i, 1) + 24, t('by maxim 11')) : '')
       + (impediment ? `<rect class="cross" x="104" y="${lane(i, 0) - 8}" width="44" height="${GAP + 16}"/>` : '')).join('')
     + inputs.map((_, i) => `<circle class="gate" cx="${GATE - BUBBLE}" cy="${port(i, 1)}" r="${BUBBLE}"/>`).join('')
     + and(on, GATE, mid, inputs.length * 36 + 8)
     + wire(on, `M${GATE + 22 + (inputs.length * 36 + 8) / 2} ${mid}H390`)
     + lamp(on, 401, mid)
-    + [on ? 'Open' : 'Shut', ...(on ? [] : [REASON[kind]])].map((line, i) => text(456, mid + 38 + i * 20, line, ' text-anchor="end"')).join('');
+    + [on ? t('gate|Open') : t('gate|Shut'), ...(on ? [] : [t(REASON[kind])])].map((line, i) => text(456, mid + 38 + i * 20, line, ' text-anchor="end"')).join('');
 };
