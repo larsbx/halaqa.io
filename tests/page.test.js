@@ -29,3 +29,7 @@ test('page.js finds every module and element it uses', () => {
   const ids = new Set(matches(html, /\bid="([^"]+)"/g));
   for (const id of matches(script, /\$\('([^']+)'\)/g)) assert.ok(ids.has(id), `#${id}`);
 });
+
+test('sources in private repositories are cited, not linked', () => {
+  assert.doesNotMatch(html, /href="https:\/\/github\.com\/larsbx\/usul-al-fiqh/);
+});
