@@ -55,6 +55,9 @@ const wiresOf = ({ impediment }, id) => {
 };
 export const openGate = (inputs, evidence) => resolve(inputs.map((input, i) => statusOf(wiresOf(input, evidence[i]))));
 
+// Why a rule's gate is shut. Open means only that the rule applies, not that an act is permitted.
+export const REASON = { deny: 'Not met', conflict: 'Disputed', unresolved: 'Unknown', out_of_scope: 'Out of scope' };
+
 // Drawing --------------------------------------------------------------------
 const wire = (on, d, presumed = false) => `<path class="wire${on ? ' on' : ''}${presumed ? ' presumed' : ''}" d="${d}"/>`;
 const dot = (on, x, y) => `<circle class="dot${on ? ' on' : ''}" cx="${x}" cy="${y}" r="5"/>`;
@@ -89,8 +92,10 @@ export const drawPremise = wires => {
     }).join('');
 };
 
+// Each input needs its For wire live and its Against wire dead, so every Against
+// wire enters the AND gate through an inverting bubble.
 export const drawGate = (inputs, evidence) => {
-  const STEP = 92, GATE = 244, GAP = 9, height = inputs.length * STEP, mid = height / 2 + 6;
+  const STEP = 92, GATE = 244, GAP = 9, BUBBLE = 4, height = inputs.length * STEP, mid = height / 2 + 6;
   const lane = (i, k) => i * STEP + 52 + k * GAP;
   const port = (i, k) => mid + (i - (inputs.length - 1) / 2) * 36 + (k - 0.5) * GAP;
   const kind = openGate(inputs, evidence), on = kind === 'permit';
@@ -99,14 +104,16 @@ export const drawGate = (inputs, evidence) => {
     const { pro, con } = EVIDENCE.find(e => e.id === evidence[i]);
     return [pro, con || byDefault[i]].map((live, k) => {
       const out = input.impediment ? 1 - k : k, bend = 204 - i * 18 + (inputs.length > 2 && i === 2 ? 36 : 0) - out * GAP;
-      return wire(live, `M12 ${lane(i, k)}H112L140 ${lane(i, out)}H${bend}V${port(i, out)}H${GATE}`, live && byDefault[i]);
+      return wire(live, `M12 ${lane(i, k)}H112L140 ${lane(i, out)}H${bend}V${port(i, out)}H${GATE - out * 2 * BUBBLE}`, live && byDefault[i]);
     });
   });
   return liveLast(wires)
     + inputs.map(({ label, impediment }, i) => text(12, lane(i, 0) - 14, label)
       + (byDefault[i] ? text(12, lane(i, 1) + 24, 'by maxim 11') : '')
       + (impediment ? `<rect class="cross" x="104" y="${lane(i, 0) - 8}" width="44" height="${GAP + 16}"/>` : '')).join('')
+    + inputs.map((_, i) => `<circle class="gate" cx="${GATE - BUBBLE}" cy="${port(i, 1)}" r="${BUBBLE}"/>`).join('')
     + and(on, GATE, mid, inputs.length * 36 + 8)
     + wire(on, `M${GATE + 22 + (inputs.length * 36 + 8) / 2} ${mid}H390`)
-    + lamp(on, 401, mid) + text(456, mid + 38, labelOf(kind), ' text-anchor="end"');
+    + lamp(on, 401, mid)
+    + [on ? 'Open' : 'Shut', ...(on ? [] : [REASON[kind]])].map((line, i) => text(456, mid + 38 + i * 20, line, ' text-anchor="end"')).join('');
 };

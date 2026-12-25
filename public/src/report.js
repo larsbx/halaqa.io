@@ -26,7 +26,7 @@ export const ACTS = [
   { id: 'act_on', label: 'Act on it' },
   { id: 'share_out', label: 'Share it outside the circle' },
   { id: 'keep', label: 'Keep a copy' },
-  { id: 'translate', label: 'Publish a translation' },
+  { id: 'translate', label: 'Translate it for the circle' },
 ];
 
 const qualifier = (act, value, issuer, { recognised = true, current = true } = {}) =>
@@ -37,7 +37,7 @@ export const REPORT = {
   when: 'Tuesday',
   where: 'Your circle',
   intact: true,
-  narrators: ['Agent A', 'Agent B'],
+  route: ['Agent A', 'Agent B', 'your agent'],
   findings: Object.fromEntries(CONDITIONS.map(c => [c.id, 'established'])),
   qualifiers: [
     qualifier('act_on', 'Recommended', 'Agent A'),
@@ -51,7 +51,7 @@ const requalify = change => r => ({ ...r, qualifiers: r.qualifiers.map(q => ({ .
 
 export const EVENTS = [
   { id: 'altered', label: 'The words were changed after Agent A signed', apply: r => ({ ...r, content: 'We meet on Monday.', intact: false }) },
-  { id: 'unlinked', label: 'Agent B doesn’t say who they had it from', apply: finding('connected', 'unresolved') },
+  { id: 'unlinked', label: 'Agent B doesn’t say who they had it from', apply: r => ({ ...finding('connected', 'unresolved')(r), route: ['?', ...r.route.slice(1)] }) },
   { id: 'unknown', label: 'Nobody can vouch for Agent B', apply: finding('upright', 'unresolved') },
   { id: 'imprecise', label: 'Agent B is known to get reports wrong', apply: finding('precise', 'refuted') },
   { id: 'contradicts', label: 'More reliable reports say otherwise', apply: finding('consistent', 'refuted') },
@@ -76,6 +76,11 @@ export const verify = ({ intact, findings }) => {
   if (first('unresolved')) return unresolved(first('unresolved').unresolved);
   return null;
 };
+
+// How many peers hold the report after some rounds. Each holder teaches the next one
+// round the circle, and nobody teaches a report that isn't verified.
+export const PEERS = 8;
+export const taught = (report, round) => (verify(report) ? 0 : Math.min(round + 1, PEERS));
 
 const statusOf = (qualifiers, act) => {
   const relevant = qualifiers.filter(q => q.act === act);

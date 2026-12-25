@@ -73,7 +73,8 @@ button:disabled{opacity:.55;cursor:default}
 .ring svg{width:100%;padding:12px 24px 0}
 .ring circle{fill:var(--paper);stroke:var(--ink)}
 .ring circle.holding{fill:var(--ink)}
-.ring p{padding:0 0 10px;text-align:center;font-size:30px}
+.ring .count{min-height:2.6em;padding:0 10px;font:400 16px/1.3 var(--pixel)}
+.ring p:not(.count){padding:0 0 10px;text-align:center;font-size:30px}
 .note{grid-column:1/-1;justify-self:start;padding:3px 8px;background:var(--field);font:400 14px/1.4 var(--pixel)}
 
 .crop{--c:var(--ink) 0 14px,transparent 0 calc(100% - 14px),var(--ink) 0;padding:clamp(24px,4vw,56px) 12px;text-align:center;

@@ -1,9 +1,26 @@
-import { ACTS, CONDITIONS, EVENTS, after, resolve } from './report.js';
-import { EVIDENCE, RULES, WIRES, drawGate, drawPremise, labelOf, openGate, presumed, statusOf } from './circuit.js';
+import { ACTS, CONDITIONS, EVENTS, PEERS, after, resolve, taught, verify } from './report.js';
+import { EVIDENCE, RULES, REASON, WIRES, drawGate, drawPremise, labelOf, openGate, presumed, statusOf } from './circuit.js';
 import { paintSky, paintSpheres } from './dither.js';
 
 const $ = id => document.getElementById(id);
 const repeat = (n, html) => Array.from({ length: n }, (_, i) => html(i)).join('');
+
+// Circle: a verified report goes from each peer to the next, then rests -----------
+$('members').innerHTML = repeat(PEERS, i => {
+  const angle = i * 2 * Math.PI / PEERS;
+  return `<circle cx="${60 + 44 * Math.sin(angle)}" cy="${60 - 44 * Math.cos(angle)}" r="9"/>`;
+});
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+let ring = { report: null, round: 0 };
+const renderRing = next => {
+  ring = next;
+  const holders = taught(ring.report, ring.round);
+  [...$('members').children].forEach((c, i) => c.classList.toggle('holding', i < holders));
+  $('taught').textContent = holders ? `${holders} of ${PEERS} hold it` : 'Not verified, so not taught';
+};
+setInterval(() => {
+  if (!document.hidden && ring.round < PEERS) renderRing({ ...ring, round: reducedMotion.matches ? PEERS : ring.round + 1 });
+}, 900);
 
 // Report ---------------------------------------------------------------------
 const options = (type, items) => items.map(({ id, label }, i) =>
@@ -26,23 +43,28 @@ const renderReport = () => {
     ['Who', `Agent A (signature ${report.intact ? 'matches' : 'does not match'})`],
     ['When', report.when],
     ['Where', report.where],
-    ['How', [...report.narrators, 'your agent'].join(' → ')],
+    ['How', report.route.join(' → ')],
   ]);
-  $('findings').innerHTML = rows(CONDITIONS.map(c => [c.label, FOUND[report.findings[c.id]]]));
+  $('findings').innerHTML = rows(CONDITIONS.map(c => [c.label, report.intact ? FOUND[report.findings[c.id]] : 'not examined']));
   $('stamp').dataset.kind = kind;
   $('stamp').textContent = stamp;
   $('explain').textContent = why;
-  $('basis').innerHTML = rows(claims.length
+  $('basis').innerHTML = rows(verify(report) ? [['Qualifiers', 'not considered']] : claims.length
     ? claims.map(q => [q.value, `says ${q.issuer}${q.recognised ? '' : ' (not recognised)'}${q.current ? '' : ' (expired)'}`])
     : [['Qualifiers', 'none for this act'], ...(kind === 'default' ? [['Source', 'maxim 6']] : [])]);
   $('reset').disabled = act === ACTS[0].id && events.size === 0;
 };
-for (const id of ['acts', 'events']) $(id).addEventListener('change', renderReport);
+const restart = () => {
+  renderReport();
+  renderRing({ report: after(new Set(picked('events'))), round: 0 });
+};
+$('acts').addEventListener('change', renderReport);
+$('events').addEventListener('change', restart);
 $('reset').addEventListener('click', () => {
   for (const id of ['acts', 'events']) $(id).querySelectorAll('input').forEach(i => { i.checked = i.id === ACTS[0].id; });
-  renderReport();
+  restart();
 });
-renderReport();
+restart();
 
 // Circuits -------------------------------------------------------------------
 const MEANING = {
@@ -71,7 +93,7 @@ const renderGate = () => {
   $('gate').setAttribute('viewBox', `0 0 460 ${inputs.length * 92 + 12}`);
   $('gate').innerHTML = drawGate(inputs, evidence);
   const byDefault = kind === 'permit' && presumed(inputs, evidence).some(Boolean);
-  const answer = kind === 'permit' ? 'yes' : labelOf(kind).toLowerCase();
+  const answer = kind === 'permit' ? 'yes' : kind === 'deny' ? 'no' : REASON[kind].toLowerCase();
   $('gate-state').textContent = `${result}: ${answer}${byDefault ? ', by default. No impediment is reported, so it is presumed absent (maxim 11)' : ''}. ${note}`;
 };
 const renderRule = () => {
@@ -129,20 +151,6 @@ $('signup').addEventListener('submit', async event => {
     button.disabled = false;
   }
 });
-
-// Circle: each round, every peer that holds the verified report teaches the next ----
-$('members').innerHTML = repeat(8, i => {
-  const angle = i * Math.PI / 4;
-  return `<circle cx="${60 + 44 * Math.sin(angle)}" cy="${60 - 44 * Math.cos(angle)}" r="9"/>`;
-});
-const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-const HOLDERS = [1, 2, 4, 8];
-const renderRound = round => [...$('members').children].forEach((c, i) => c.classList.toggle('holding', i < HOLDERS[round % HOLDERS.length]));
-let round = 1;
-renderRound(round);
-setInterval(() => {
-  if (!reducedMotion.matches && !document.hidden) renderRound(++round);
-}, 900);
 
 // Backdrops ------------------------------------------------------------------
 const backdrops = new Map([
