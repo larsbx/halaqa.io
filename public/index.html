@@ -65,7 +65,7 @@
         </tbody>
       </table>
     </div>
-    <p class="note">The conditions are Ibn al-Ṣalāḥ’s, also used by Ibn Ḥajar, with <a href="https://github.com/larsbx/usul-al-fiqh-deontic-circuits/blob/6df5be0b5d12bd36a0696a9052fc90b9b08e28e9/docs/plain-english/Hadith/ClassicalCriteria.md">sources and a formal reading</a> in our sister project. The software column is our proposal and awaits a scholar’s review.</p>
+    <p class="note">The conditions are from Ibn al-Ṣalāḥ, <em>Muqaddima</em>, type 1, and are also used by Ibn Ḥajar in <em>Nukhbat al-Fikar</em>. Our sister project gives them a formal reading in Lean. The software column is our proposal and awaits a scholar’s review.</p>
   </div>
 
   <div class="crop" id="standards"><h2>Fixed Standards.<br>Certain Ground.</h2><p>Verification needs something steady to measure against. Scholars across centuries and continents could check each other’s work because they shared the same sources, values and tests.</p></div>
@@ -106,7 +106,7 @@ type Judgement = {
           </dl></div>
       </div>
       <h3>Build on certainty</h3>
-      <p>Certainty is not removed by doubt (<a href="#defaults">maxim 11</a>). Someone unsure how much they have prayed is told to set the doubt aside and <a href="https://sunnah.com/muslim:571">build on what they are certain of</a>. An agent should do the same: start from what is established, and keep <a href="https://github.com/larsbx/usul-al-fiqh-deontic-circuits/blob/6df5be0b5d12bd36a0696a9052fc90b9b08e28e9/docs/plain-english/Hadith/Nukhba.md">certain, accepted and unknown</a> apart.</p>
+      <p>Certainty is not removed by doubt (<a href="#defaults">maxim 11</a>). Someone unsure how much they have prayed is told to set the doubt aside and <a href="https://sunnah.com/muslim:571">build on what they are certain of</a>. An agent should do the same: start from what is established, and keep certain, accepted and unknown apart (compare Ibn Ḥajar, <em>Nuzhat al-Naẓar</em>).</p>
     </div>
   </div>
 
@@ -292,7 +292,7 @@ type Attestation = {
     <p class="note">A model of the proposed design, running in your browser. The findings and qualifiers are samples, and a status doesn’t authorise an agent.</p>
   </div>
 
-  <div class="crop" id="circuits"><h2>Gates Below.<br>Verdicts Above.</h2><p>Halaqa’s rules are designed as <a href="https://github.com/larsbx/usul-al-fiqh-deontic-circuits/blob/6df5be0b5d12bd36a0696a9052fc90b9b08e28e9/docs/architecture/deontic-circuits-harness.md">deontic circuits</a>. Simple gates check the facts. What comes out is a verdict with five possible values, never a bare “allowed”. Flip the switches and follow the wires.</p></div>
+  <div class="crop" id="circuits"><h2>Gates Below.<br>Verdicts Above.</h2><p>Halaqa’s rules are designed as deontic circuits. Simple gates check the facts. What comes out is a verdict with five possible values, never a bare “allowed”. Flip the switches and follow the wires.</p></div>
 
   <div class="columns panels">
     <div class="wide">
@@ -361,7 +361,7 @@ type Status =
           </dl></div>
       </div>
       <h3>A conflict names its cause</h3>
-      <p>Single verdicts combine into one only when no two differ on the same situation. If they do differ, you get both claims and where they clash. The combining rule has a <a href="https://github.com/larsbx/usul-al-fiqh-deontic-circuits/blob/6df5be0b5d12bd36a0696a9052fc90b9b08e28e9/formal/lean/Usul/Cat/Sheaf.lean">proof in Lean</a>. Halaqa’s use of it is still a design.</p>
+      <p>Single verdicts combine into one only when no two differ on the same situation. If they do differ, you get both claims and where they clash. The combining rule is proved in Lean in our sister project (module Usul.Cat.Sheaf). Halaqa’s use of it is still a design.</p>
     </div>
   </div>
 
@@ -421,7 +421,7 @@ type Status =
       <table>
         <thead><tr><th scope="col">Formal theory</th><th scope="col">Central idea</th><th scope="col">Compare with</th></tr></thead>
         <tbody>
-          <tr><th scope="row"><a href="https://github.com/larsbx/usul-al-fiqh-deontic-circuits/blob/6df5be0b5d12bd36a0696a9052fc90b9b08e28e9/docs/research/ida-context-theory-manuscript.md">Typed context</a><small>This project, 2026</small></th><td>A conclusion moves to a new case only along a checked step, and its premises need evidence again there</td><td data-label="Compare with: ">Taḥqīq al-manāṭ: checking that a rule’s basis is present in the case</td></tr>
+          <tr><th scope="row">Typed context<small>This project, draft manuscript, 2026</small></th><td>A conclusion moves to a new case only along a checked step, and its premises need evidence again there</td><td data-label="Compare with: ">Taḥqīq al-manāṭ: checking that a rule’s basis is present in the case</td></tr>
           <tr><th scope="row"><a href="https://www.ijcai.org/proceedings/1993/78">Logic of context</a><small>McCarthy, 1993</small></th><td>A proposition is true in a context, and that statement is itself made in a context</td><td data-label="Compare with: ">Qarīna: indicators that fix what is meant</td></tr>
           <tr><th scope="row">Information flow<small>Barwise and Seligman, 1997</small></th><td>Information moves through channels that connect the parts of a system</td><td data-label="Compare with: ">Isnād: the chain of narration, examined narrator by narrator and link by link</td></tr>
           <tr><th scope="row"><a href="https://doi.org/10.1016/S0004-3702(01)00064-9">Local models</a><small>Ghidini and Giunchiglia, 2001</small></th><td>Reasoning is local to a context, and contexts are related by compatibility</td><td data-label="Compare with: ">Open: no counterpart proposed</td></tr>
@@ -441,10 +441,10 @@ type Status =
       <table>
         <thead><tr><th scope="col">Resource</th><th scope="col">What it holds</th><th scope="col">Use in Halaqa</th></tr></thead>
         <tbody>
-          <tr><th scope="row"><a href="https://github.com/larsbx/usul-al-fiqh-deontic-circuits/blob/6df5be0b5d12bd36a0696a9052fc90b9b08e28e9/corpus/proposals/sadi_qawaid.json">Maxims</a><small>60 rules</small></th><td>The rules of al-Saʿdī’s al-Qawāʿid wa’l-Uṣūl al-Jāmiʿa, each linked to a formal reading in Lean</td><td data-label="Use in Halaqa: ">Conditions, impediments, defaults and burdens of proof</td></tr>
-          <tr><th scope="row"><a href="https://github.com/larsbx/usul-al-fiqh-deontic-circuits/blob/6df5be0b5d12bd36a0696a9052fc90b9b08e28e9/docs/architecture/schemata.md">Shapes</a><small>8 patterns</small></th><td>The patterns behind the maxims, such as gate, priority, closure and presumption</td><td data-label="Use in Halaqa: ">The kinds of circuit part. The gate above is the first</td></tr>
-          <tr><th scope="row"><a href="https://github.com/larsbx/usul-al-fiqh-deontic-circuits/tree/6df5be0b5d12bd36a0696a9052fc90b9b08e28e9/corpus/furuq">Distinctions</a><small>166 entries</small></th><td>Pairs of similar cases from the same book, asking whether one ruling covers both</td><td data-label="Use in Halaqa: ">Tests for when an answer may be carried to a new case</td></tr>
-          <tr><th scope="row"><a href="https://github.com/larsbx/usul-al-fiqh-deontic-circuits/blob/6df5be0b5d12bd36a0696a9052fc90b9b08e28e9/corpus/fatawa/bank_review_report.json">Fatwa labels</a><small>14,352 answers</small></th><td>Published answers labelled by software with one of the five statuses, then checked by rule</td><td data-label="Use in Halaqa: ">Tests for reading a status from text. 1,760 labels were flagged as misread</td></tr>
+          <tr><th scope="row">Maxims<small>60 rules</small></th><td>The rules of al-Saʿdī’s al-Qawāʿid wa’l-Uṣūl al-Jāmiʿa, each linked to a formal reading in Lean</td><td data-label="Use in Halaqa: ">Conditions, impediments, defaults and burdens of proof</td></tr>
+          <tr><th scope="row">Shapes<small>8 patterns</small></th><td>The patterns behind the maxims, such as gate, priority, closure and presumption</td><td data-label="Use in Halaqa: ">The kinds of circuit part. The gate above is the first</td></tr>
+          <tr><th scope="row">Distinctions<small>166 entries</small></th><td>Pairs of similar cases from the same book, asking whether one ruling covers both</td><td data-label="Use in Halaqa: ">Tests for when an answer may be carried to a new case</td></tr>
+          <tr><th scope="row">Fatwa labels<small>14,352 answers</small></th><td>Published IslamQA answers labelled by software with one of the five statuses, then checked by rule</td><td data-label="Use in Halaqa: ">Tests for reading a status from text. 1,760 labels were flagged as misread</td></tr>
         </tbody>
       </table>
     </div>
@@ -469,7 +469,7 @@ type Status =
         </tbody>
       </table>
     </div>
-    <p class="note">Source: al-Saʿdī, al-Qawāʿid wa’l-Uṣūl al-Jāmiʿa, paraphrased from <a href="https://github.com/larsbx/usul-al-fiqh-deontic-circuits/blob/6df5be0b5d12bd36a0696a9052fc90b9b08e28e9/corpus/proposals/sadi_qawaid.json">the bank</a>. Applying them to agents is our proposal and awaits a scholar’s review.</p>
+    <p class="note">Source: al-Saʿdī, al-Qawāʿid wa’l-Uṣūl al-Jāmiʿa, paraphrased from our working list of his sixty maxims. Applying them to agents is our proposal and awaits a scholar’s review.</p>
   </div>
 
   <div class="columns panels">
