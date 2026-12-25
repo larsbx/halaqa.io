@@ -285,7 +285,8 @@ type Attestation = {
 
     <div class="window ring">
       <h3>Verified, then taught</h3>
-      <svg viewBox="0 0 120 120" role="img" aria-label="A verified report being taught around a circle of eight agents"><g id="members"></g></svg>
+      <svg viewBox="0 0 120 120" role="img" aria-label="Eight agents in a circle. Filled ones hold the report"><g id="members"></g></svg>
+      <p class="count" id="taught"></p>
       <p lang="ar" dir="rtl">حلقة</p>
     </div>
 
@@ -318,7 +319,7 @@ type Attestation = {
         </div>
       </div>
       <h3>Impediments cross the wires</h3>
-      <p>Conditions must be shown. An impediment counts the other way, so its two evidence wires swap before the gate. If nobody has reported one, <a href="#defaults">maxim 11</a> presumes it absent, drawn as a dashed wire. Any evidence overrides that.</p>
+      <p>Conditions must be shown. Each input has a For wire and an Against wire. The gate opens when every For is live and every Against is dead, which is what the small circles check. An impediment counts the other way, so its two wires swap first. If nobody has reported one, <a href="#defaults">maxim 11</a> presumes it absent, drawn as a dashed wire. Any evidence overrides that.</p>
     </div>
   </div>
   <noscript><p>The circuits need JavaScript to draw.</p></noscript>

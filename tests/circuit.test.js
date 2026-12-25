@@ -43,6 +43,33 @@ test('drawings have no stray values and light only what is on', () => {
   for (const { inputs } of RULES) assert.doesNotMatch(drawGate(inputs, inputs.map(() => 'none')), /undefined|NaN/);
 });
 
+test('reading the drawn gate as an AND, with bubbles as inverters, gives the lamp', () => {
+  for (const { id, inputs } of RULES) for (const evidence of product(inputs.map(() => EVIDENCE.map(e => e.id)))) {
+    const svg = drawGate(inputs, evidence);
+    const bubbles = new Set([...svg.matchAll(/<circle class="gate" cx="[^"]+" cy="([^"]+)"/g)].map(m => m[1]));
+    const ports = [...svg.matchAll(/<path class="(wire[^"]*)" d="M12 [^"]*V([\d.]+)H\d+"/g)].map(m => ({ live: m[1].includes(' on'), y: m[2] }));
+    assert.equal(ports.length, 2 * inputs.length);
+    assert.equal(bubbles.size, inputs.length);
+    const drawn = ports.every(({ live, y }) => live !== bubbles.has(y));
+    assert.equal(drawn, openGate(inputs, evidence) === 'permit', `${id} ${evidence}`);
+    assert.equal(svg.includes('class="lamp on"'), drawn, `${id} ${evidence}`);
+  }
+});
+
+test('reading the drawn premise circuit gives the lamps', () => {
+  for (const wires of allWires) {
+    const svg = drawPremise(wires);
+    const gates = [...svg.matchAll(/class="gate( on)?" d="M234 ([\d.]+)h22a/g)].map(m => ({ on: !!m[1], top: +m[2] }));
+    const inputs = [...svg.matchAll(/class="wire( on)?" d="M\d+ ([\d.]+)H234"/g)].map(m => ({ on: !!m[1], y: +m[2] }));
+    assert.equal(gates.length, DECODER.length);
+    for (const { on, top } of gates) {
+      const own = inputs.filter(({ y }) => y > top && y < top + 42);
+      assert.ok(own.length);
+      assert.equal(own.every(i => i.on), on);
+    }
+  }
+});
+
 test('every decoder gate reads known wires', () => {
   const names = new Set(WIRES.map(w => w.id));
   for (const { taps } of DECODER) for (const { wire } of taps) assert.ok(names.has(wire));
