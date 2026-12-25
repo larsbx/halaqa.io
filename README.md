@@ -11,14 +11,18 @@ npm start                                             # http://localhost:8787
 
 | Path | What it holds |
 | --- | --- |
-| `public/index.html` | All page copy |
+| `public/index.html` | All page copy, in English |
+| `public/src/i18n.js` | Languages and how the page is translated |
+| `public/src/i18n/` | One catalogue per language, keyed by the English text |
+| `public/src/prefs.js` | Applies the saved theme and language before first paint |
 | `public/styles.css` | Design tokens at the top, then layout |
 | `public/src/report.js` | The example report: how it is verified, then how its status is resolved, as pure functions |
 | `public/src/circuit.js` | The deontic circuits: one table drives both the logic and the drawing |
 | `public/src/dither.js` | The dithered sky and spheres |
 | `public/src/page.js` | Connects the page to the modules above |
-| `public/fonts/` | Host Grotesk, Departure Mono and Reem Kufi, under the SIL Open Font License |
+| `public/fonts/` | Host Grotesk, Departure Mono, Reem Kufi and four Noto families, under the SIL Open Font License |
 | `worker/signups.js` | Signup rules over D1 |
+| `worker/messages.js` | Signup replies, pages and email in each language |
 | `worker/index.js` | HTTP routes, confirmation email and the confirm/leave page |
 | `migrations/` | Database schema |
 | `formal/` | The context algebra in Lean, with a guide to its theorems |
@@ -38,6 +42,16 @@ Status claims on the page come from biz-kit's
 The research section cites published work only. Check a reference before adding it, and keep the
 pairings with Islamic terms labelled as candidates until specialists have reviewed them.
 Keep them in step, and don't publish details from private repositories here.
+
+## Languages and theme
+
+Settings in the header switches the theme (device, light or dark) and the language: English, Arabic, Bengali, French, Hindi, Indonesian, Turkish or Urdu. Both choices stay in the browser's `localStorage`. `/?lang=ar` links to a language directly. Signup replies, the confirmation email and the confirm page follow it.
+
+English is the source. **When you change English copy, update that entry in every catalogue**: the English text is the key, and `npm test` lists what is missing or stale. `translate="no"` marks what stays as it is, such as code samples. `data-context` tells apart an English word that needs two translations.
+
+The translations are drafts, and the site says so. They need review by native speakers who know the fiqh and hadith terms.
+
+Colours are `light-dark()` pairs at the top of `styles.css`. `--field`, `--alert`, `--grey` and `--paper` carry text; `--live` and `--teal` don't.
 
 ## Signups
 

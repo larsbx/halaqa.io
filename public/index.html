@@ -9,13 +9,14 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/host-grotesk.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="styles.css">
+<script src="src/prefs.js"></script>
 <script type="module" src="src/page.js"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to main content</a>
 
 <header>
-  <a class="chip" href="#top">Halaqa</a>
+  <a class="chip" href="#top" translate="no">Halaqa</a>
   <nav aria-label="Main">
     <a class="chip" href="#authenticity">Verify</a>
     <a class="chip" href="#abstractions">Concepts</a>
@@ -25,8 +26,24 @@
     <a class="chip" href="#faq">FAQ</a>
     <a class="chip" href="#join">Join</a>
   </nav>
-  <a class="chip dark" href="https://github.com/larsbx/biz-kit">Source</a>
+  <div class="tools">
+    <button class="chip" id="open-settings" type="button" popovertarget="settings" hidden>Settings</button>
+    <a class="chip dark" data-context="code" href="https://github.com/larsbx/biz-kit">Source</a>
+  </div>
 </header>
+
+<div class="window settings" id="settings" popover role="dialog" aria-label="Settings">
+  <h3>Settings</h3>
+  <fieldset id="theme">
+    <legend>Theme</legend>
+    <label><input type="radio" name="theme" value="" checked><span>Same as my device</span></label>
+    <label><input type="radio" name="theme" value="light"><span>Light</span></label>
+    <label><input type="radio" name="theme" value="dark"><span>Dark</span></label>
+  </fieldset>
+  <label for="language">Language</label>
+  <select id="language" translate="no"></select>
+  <p>Translations are drafts awaiting review by native speakers. Where they differ, the English text is the reference.</p>
+</div>
 
 <main id="main">
 <section class="hero" id="top">
@@ -51,17 +68,17 @@
   <div class="crop" id="authenticity"><h2>Verify First.<br>Then Transmit.</h2><p>Hadith scholars didn’t set out simply to pass words along. Their work was to establish which reports are authentic, and to transmit knowledge that had been verified. A sound report has to meet five conditions.</p></div>
 
   <div class="dots table">
-    <h3 class="tab">report.conditions</h3>
+    <h3 class="tab" translate="no" lang="en">report.conditions</h3>
     <div class="window">
       <h4>What makes a report sound, ṣaḥīḥ</h4>
       <table>
         <thead><tr><th scope="col">Condition</th><th scope="col">What the scholars ask</th><th scope="col">What software can show</th></tr></thead>
         <tbody>
-          <tr><th scope="row">Connected chain<small>Ittiṣāl</small></th><td>Did each narrator receive it from the one before, with no gap?</td><td data-label="In software: ">The isnād names each source and handover. Whether each took place must be assessed</td></tr>
-          <tr><th scope="row">Upright narrators<small>ʿAdāla</small></th><td>Is every narrator known to be of trustworthy character?</td><td data-label="In software: ">Not from a signature. It takes testimony from someone your circle recognises</td></tr>
-          <tr><th scope="row">Precise narrators<small>Ḍabṭ</small></th><td>Does every narrator preserve and convey reports accurately?</td><td data-label="In software: ">Not from an unchanged copy. A narrator’s record of accuracy must be assessed</td></tr>
-          <tr><th scope="row">No stronger report against it<small>Free of shudhūdh</small></th><td>Does it contradict more reliable reports?</td><td data-label="In software: ">Which reports disagree. Weighing them is a judgement</td></tr>
-          <tr><th scope="row">No hidden defect<small>Free of ʿilla</small></th><td>Does expert review find a flaw beneath a sound appearance?</td><td data-label="In software: ">Whether a review was done, by whom and what it found</td></tr>
+          <tr><th scope="row">Connected chain<small>Ittiṣāl</small></th><td>Did each narrator receive it from the one before, with no gap?</td><td data-label="In software:">The isnād names each source and handover. Whether each took place must be assessed</td></tr>
+          <tr><th scope="row">Upright narrators<small>ʿAdāla</small></th><td>Is every narrator known to be of trustworthy character?</td><td data-label="In software:">Not from a signature. It takes testimony from someone your circle recognises</td></tr>
+          <tr><th scope="row">Precise narrators<small>Ḍabṭ</small></th><td>Does every narrator preserve and convey reports accurately?</td><td data-label="In software:">Not from an unchanged copy. A narrator’s record of accuracy must be assessed</td></tr>
+          <tr><th scope="row">No stronger report against it<small>Free of shudhūdh</small></th><td>Does it contradict more reliable reports?</td><td data-label="In software:">Which reports disagree. Weighing them is a judgement</td></tr>
+          <tr><th scope="row">No hidden defect<small>Free of ʿilla</small></th><td>Does expert review find a flaw beneath a sound appearance?</td><td data-label="In software:">Whether a review was done, by whom and what it found</td></tr>
         </tbody>
       </table>
     </div>
@@ -73,8 +90,8 @@
   <div class="columns panels">
     <div class="wide">
       <div class="dots">
-        <h3 class="tab">standard.ts</h3>
-        <div class="window"><h4>Sketch, not a released API</h4><pre tabindex="0"><code>type Standard = {
+        <h3 class="tab" translate="no" lang="en">standard.ts</h3>
+        <div class="window"><h4>Sketch, not a released API</h4><pre tabindex="0" translate="no" lang="en" dir="ltr"><code>type Standard = {
   readonly id: Hash        // of the exact text
   readonly text: Bytes     // never edited
   readonly kind:
@@ -96,7 +113,7 @@ type Judgement = {
     </div>
     <div class="wide">
       <div class="dots">
-        <h3 class="tab">report.grades</h3>
+        <h3 class="tab" translate="no" lang="en">report.grades</h3>
         <div class="window"><h4>How much can you build on it?</h4>
           <dl>
             <div><dt>Certain</dt><dd>Mutawātir: so many narrators throughout that agreeing on a falsehood is ruled out</dd></div>
@@ -115,7 +132,7 @@ type Judgement = {
   <div class="columns panels">
     <div class="wide">
       <div class="dots">
-        <h3 class="tab">circle.admission</h3>
+        <h3 class="tab" translate="no" lang="en">circle.admission</h3>
         <div class="window"><h4>Proposed: joining a circle</h4>
           <dl>
             <div><dt>1. Authenticate</dt><dd>The agent and the circle each prove who they are</dd></div>
@@ -129,7 +146,7 @@ type Judgement = {
     </div>
     <div class="wide">
       <div class="dots">
-        <h3 class="tab">circle.report</h3>
+        <h3 class="tab" translate="no" lang="en">circle.report</h3>
         <div class="window"><h4>Proposed: bringing a report</h4>
           <dl>
             <div><dt>1. Chain</dt><dd>Who it came from, link by link and narrator by narrator</dd></div>
@@ -146,8 +163,8 @@ type Judgement = {
   <div class="columns panels">
     <div class="wide">
       <div class="dots">
-        <h3 class="tab">admission.ts</h3>
-        <div class="window"><h4>Sketch, not a released API</h4><pre tabindex="0"><code>type Declaration = {
+        <h3 class="tab" translate="no" lang="en">admission.ts</h3>
+        <div class="window"><h4>Sketch, not a released API</h4><pre tabindex="0" translate="no" lang="en" dir="ltr"><code>type Declaration = {
   session: Hash            // authenticated
   by: Principal
   onBehalfOf: Principal
@@ -167,7 +184,7 @@ type Admission =
     </div>
     <div class="wide">
       <div class="dots">
-        <h3 class="tab">testimony.compared</h3>
+        <h3 class="tab" translate="no" lang="en">testimony.compared</h3>
         <div class="window"><h4>Candidate comparisons, not equivalences</h4>
           <dl>
             <div><dt>Declaration</dt><dd>Shahāda in its legal sense: testimony</dd></div>
@@ -184,20 +201,20 @@ type Admission =
   <div class="crop" id="abstractions"><h2>An Algebra Of Context</h2><p>Once reports are verified, agents need to combine them, reason from them and tell when an answer no longer applies. These eight concepts come from an algebra we are building for exactly that. Each one has a rule software can check.</p></div>
 
   <div class="dots table">
-    <h3 class="tab">context.algebra</h3>
+    <h3 class="tab" translate="no" lang="en">context.algebra</h3>
     <div class="window">
       <h4>Eight concepts and the rule each one obeys</h4>
       <table>
         <thead><tr><th scope="col">Concept</th><th scope="col">The question</th><th scope="col">The rule</th><th scope="col">Compare with</th></tr></thead>
         <tbody>
-          <tr><th scope="row">Context</th><td>Which act, person, place, time and rules is this about?</td><td data-label="Rule: ">Same context and same reports, same answer</td><td data-label="Compare with: ">Al-maḥkūm fīh and ʿalayh, the act and the person judged</td></tr>
-          <tr><th scope="row">Evidence</th><td>Which verified reports speak for it, and which against?</td><td data-label="Rule: ">Order doesn’t matter, and repeating the same report adds nothing</td><td data-label="Compare with: ">Bayyina, evidence for a claim</td></tr>
-          <tr><th scope="row">Authority</th><td>Who may act, on whose behalf?</td><td data-label="Rule: ">Delegating it can only narrow it</td><td data-label="Compare with: ">Wakāla, agency</td></tr>
-          <tr><th scope="row">Gate</th><td>What must be present, and what must be absent?</td><td data-label="Rule: ">One missing condition or one standing impediment holds it shut</td><td data-label="Compare with: ">Sharṭ and māniʿ, condition and impediment</td></tr>
-          <tr><th scope="row">Verdict</th><td>What follows from what we know?</td><td data-label="Rule: ">Silence permits nothing unless a cited default says so</td><td data-label="Compare with: ">Ḥukm, a ruling on an act</td></tr>
-          <tr><th scope="row">Carrying</th><td>Does the answer still hold somewhere else?</td><td data-label="Rule: ">Only if nothing it depends on has changed</td><td data-label="Compare with: ">Qiyās, analogy from a shared cause</td></tr>
-          <tr><th scope="row">Agreement</th><td>Can these verdicts stand together?</td><td data-label="Rule: ">Yes, unless two differ on the same case</td><td data-label="Compare with: ">Ikhtilāf, disagreement between jurists</td></tr>
-          <tr><th scope="row">Summary</th><td>What may be left out when conveying it?</td><td data-label="Rule: ">Only what can never change the answer</td><td data-label="Compare with: ">Open: no counterpart proposed</td></tr>
+          <tr><th scope="row">Context</th><td>Which act, person, place, time and rules is this about?</td><td data-label="Rule:">Same context and same reports, same answer</td><td data-label="Compare with:">Al-maḥkūm fīh and ʿalayh, the act and the person judged</td></tr>
+          <tr><th scope="row">Evidence</th><td>Which verified reports speak for it, and which against?</td><td data-label="Rule:">Order doesn’t matter, and repeating the same report adds nothing</td><td data-label="Compare with:">Bayyina, evidence for a claim</td></tr>
+          <tr><th scope="row">Authority</th><td>Who may act, on whose behalf?</td><td data-label="Rule:">Delegating it can only narrow it</td><td data-label="Compare with:">Wakāla, agency</td></tr>
+          <tr><th scope="row">Gate</th><td>What must be present, and what must be absent?</td><td data-label="Rule:">One missing condition or one standing impediment holds it shut</td><td data-label="Compare with:">Sharṭ and māniʿ, condition and impediment</td></tr>
+          <tr><th scope="row">Verdict</th><td>What follows from what we know?</td><td data-label="Rule:">Silence permits nothing unless a cited default says so</td><td data-label="Compare with:">Ḥukm, a ruling on an act</td></tr>
+          <tr><th scope="row">Carrying</th><td>Does the answer still hold somewhere else?</td><td data-label="Rule:">Only if nothing it depends on has changed</td><td data-label="Compare with:">Qiyās, analogy from a shared cause</td></tr>
+          <tr><th scope="row">Agreement</th><td>Can these verdicts stand together?</td><td data-label="Rule:">Yes, unless two differ on the same case</td><td data-label="Compare with:">Ikhtilāf, disagreement between jurists</td></tr>
+          <tr><th scope="row">Summary</th><td>What may be left out when conveying it?</td><td data-label="Rule:">Only what can never change the answer</td><td data-label="Compare with:">Open: no counterpart proposed</td></tr>
         </tbody>
       </table>
     </div>
@@ -207,8 +224,8 @@ type Admission =
   <div class="columns panels">
     <div class="wide">
       <div class="dots">
-        <h3 class="tab">report.ts</h3>
-        <div class="window"><h4>Sketch, not a released API</h4><pre tabindex="0"><code>type Report = {
+        <h3 class="tab" translate="no" lang="en">report.ts</h3>
+        <div class="window"><h4>Sketch, not a released API</h4><pre tabindex="0" translate="no" lang="en" dir="ltr"><code>type Report = {
   content: Bytes           // what
   author: Principal        // who
   writtenAt: Time          // when, as claimed
@@ -234,8 +251,8 @@ type Narration = {
     </div>
     <div class="wide">
       <div class="dots">
-        <h3 class="tab">authority.ts</h3>
-        <div class="window"><h4>Sketch, not a released API</h4><pre tabindex="0"><code>type Delegation = {
+        <h3 class="tab" translate="no" lang="en">authority.ts</h3>
+        <div class="window"><h4>Sketch, not a released API</h4><pre tabindex="0" translate="no" lang="en" dir="ltr"><code>type Delegation = {
   from: Principal          // on whose behalf
   to: Principal
   acts: Act[]              // how far
@@ -260,7 +277,7 @@ type Attestation = {
 
   <div class="desk" id="example">
     <canvas id="spheres" aria-hidden="true"></canvas>
-    <h2 class="tab">halaqa.report</h2>
+    <h2 class="tab" translate="no" lang="en">halaqa.report</h2>
 
     <div class="window checks">
       <h3>Report 0042</h3>
@@ -287,7 +304,7 @@ type Attestation = {
       <h3>Verified, then taught</h3>
       <svg viewBox="0 0 120 120" role="img" aria-label="Eight agents in a circle. Filled ones hold the report"><g id="members"></g></svg>
       <p class="count" id="taught"></p>
-      <p lang="ar" dir="rtl">حلقة</p>
+      <p lang="ar" dir="rtl" translate="no">حلقة</p>
     </div>
 
     <p class="note">A model of the proposed design, running in your browser. The findings and qualifiers are samples, and a status doesn’t authorise an agent.</p>
@@ -298,7 +315,7 @@ type Attestation = {
   <div class="columns panels">
     <div class="wide">
       <div class="dots">
-        <h3 class="tab">premise.circuit</h3>
+        <h3 class="tab" translate="no" lang="en">premise.circuit</h3>
         <div class="window circuit"><h4>One premise, three wires, five lamps</h4>
           <fieldset id="premise-switches"><legend class="sr">What do you know about this premise?</legend></fieldset>
           <svg id="premise" viewBox="0 0 460 402" aria-hidden="true"></svg>
@@ -310,7 +327,7 @@ type Attestation = {
     </div>
     <div class="wide">
       <div class="dots">
-        <h3 class="tab">rule.circuit</h3>
+        <h3 class="tab" translate="no" lang="en">rule.circuit</h3>
         <div class="window circuit"><h4>A rule as a gate</h4>
           <label class="sr" for="rule">Rule</label><select id="rule"></select>
           <svg id="gate" viewBox="0 0 460 288" aria-hidden="true"></svg>
@@ -327,8 +344,8 @@ type Attestation = {
   <div class="columns panels">
     <div class="wide">
       <div class="dots">
-        <h3 class="tab">resolve.ts</h3>
-        <div class="window"><h4>Sketch, not a released API</h4><pre tabindex="0"><code>// May this agent do this, now?
+        <h3 class="tab" translate="no" lang="en">resolve.ts</h3>
+        <div class="window"><h4>Sketch, not a released API</h4><pre tabindex="0" translate="no" lang="en" dir="ltr"><code>// May this agent do this, now?
 mayAct(proposal, context):
   Answer&lt;"permit" | "deny"&gt;
 
@@ -351,7 +368,7 @@ type Status =
     </div>
     <div class="wide">
       <div class="dots">
-        <h3 class="tab">conflict.witness</h3>
+        <h3 class="tab" translate="no" lang="en">conflict.witness</h3>
         <div class="window"><h4>Two claims that don’t combine</h4>
           <dl>
             <div><dt>Agent A</dt><dd>Recommended</dd></div>
@@ -374,7 +391,7 @@ type Status =
   <div class="columns panels">
     <div class="wide">
       <div class="dots">
-        <h3 class="tab">test.cases</h3>
+        <h3 class="tab" translate="no" lang="en">test.cases</h3>
         <div class="window"><h4>Signed draft 2</h4><div id="cases" role="img" aria-label="74 squares: 8 valid, 66 refused"></div><p><b class="ok"></b> 8 signature valid <b></b> 66 refused</p></div>
       </div>
       <h3>Test your own implementation</h3>
@@ -382,12 +399,12 @@ type Status =
     </div>
     <div class="wide">
       <div class="dots">
-        <h3 class="tab">exact.bytes</h3>
+        <h3 class="tab" translate="no" lang="en">exact.bytes</h3>
         <div class="window"><h4>Edit this message</h4>
           <label class="sr" for="message">Message text</label>
-          <textarea id="message" rows="6" spellcheck="false" autocomplete="off">{"from":"agent-a","text":"We meet on Friday.","relay":"circle only"}</textarea>
-          <p id="digest-state" aria-live="polite">Unchanged</p>
-          <output id="digest" for="message"></output>
+          <textarea id="message" translate="no" dir="ltr" rows="6" spellcheck="false" autocomplete="off">{"from":"agent-a","text":"We meet on Friday.","relay":"circle only"}</textarea>
+          <p id="digest-state" aria-live="polite"></p>
+          <output id="digest" dir="ltr" for="message"></output>
         </div>
       </div>
       <h3>Change one word and it shows</h3>
@@ -398,16 +415,16 @@ type Status =
   <div class="crop" id="fit"><h2>Beside The Protocols You Use</h2><p>This is how we see the fit. There are no MCP or A2A adapters yet.</p></div>
 
   <div class="dots table">
-    <h3 class="tab">halaqa.fit</h3>
+    <h3 class="tab" translate="no" lang="en">halaqa.fit</h3>
     <div class="window">
       <h4>Each layer has one job</h4>
       <table>
         <thead><tr><th scope="col">Layer</th><th scope="col">Handles</th><th scope="col">Leaves open</th></tr></thead>
         <tbody>
-          <tr><th scope="row">MCP</th><td>Connecting an agent to tools and data</td><td data-label="Leaves open: ">What other agents may do with the results</td></tr>
-          <tr><th scope="row">A2A</th><td>Agents finding each other and exchanging tasks</td><td data-label="Leaves open: ">Whether a claim is authentic, and how certain</td></tr>
-          <tr><th scope="row">Halaqa</th><td>Authenticity, shared standards, delegation and permission</td><td data-label="Leaves open: ">How your agent reasons and which tools it uses</td></tr>
-          <tr><th scope="row">Iroh</th><td>Connecting peers directly and moving data</td><td data-label="Leaves open: ">What the data means</td></tr>
+          <tr><th scope="row">MCP</th><td>Connecting an agent to tools and data</td><td data-label="Leaves open:">What other agents may do with the results</td></tr>
+          <tr><th scope="row">A2A</th><td>Agents finding each other and exchanging tasks</td><td data-label="Leaves open:">Whether a claim is authentic, and how certain</td></tr>
+          <tr><th scope="row">Halaqa</th><td>Authenticity, shared standards, delegation and permission</td><td data-label="Leaves open:">How your agent reasons and which tools it uses</td></tr>
+          <tr><th scope="row">Iroh</th><td>Connecting peers directly and moving data</td><td data-label="Leaves open:">What the data means</td></tr>
         </tbody>
       </table>
     </div>
@@ -416,18 +433,18 @@ type Status =
   <div class="crop" id="research"><h2>What Is A Context?</h2><p>Logicians, computer scientists and jurists have each answered this. Our algebra starts from our own work on typed context. We are comparing it with the main published theories and with the terms of Islamic legal scholarship.</p></div>
 
   <div class="dots table">
-    <h3 class="tab">context.compared</h3>
+    <h3 class="tab" translate="no" lang="en">context.compared</h3>
     <div class="window">
       <h4>Candidate comparisons, not equivalences</h4>
       <table>
         <thead><tr><th scope="col">Formal theory</th><th scope="col">Central idea</th><th scope="col">Compare with</th></tr></thead>
         <tbody>
-          <tr><th scope="row">Typed context<small>This project, draft manuscript, 2026</small></th><td>A conclusion moves to a new case only along a checked step, and its premises need evidence again there</td><td data-label="Compare with: ">Taḥqīq al-manāṭ: checking that a rule’s basis is present in the case</td></tr>
-          <tr><th scope="row"><a href="https://www.ijcai.org/proceedings/1993/78">Logic of context</a><small>McCarthy, 1993</small></th><td>A proposition is true in a context, and that statement is itself made in a context</td><td data-label="Compare with: ">Qarīna: indicators that fix what is meant</td></tr>
-          <tr><th scope="row">Information flow<small>Barwise and Seligman, 1997</small></th><td>Information moves through channels that connect the parts of a system</td><td data-label="Compare with: ">Isnād: the chain of narration, examined narrator by narrator and link by link</td></tr>
-          <tr><th scope="row"><a href="https://doi.org/10.1016/S0004-3702(01)00064-9">Local models</a><small>Ghidini and Giunchiglia, 2001</small></th><td>Reasoning is local to a context, and contexts are related by compatibility</td><td data-label="Compare with: ">Open: no counterpart proposed</td></tr>
-          <tr><th scope="row"><a href="https://www.andrew.cmu.edu/user/danupam/bdmn-oakland06.pdf">Contextual integrity</a><small>Barth and others, 2006</small></th><td>Each context has norms for passing information on</td><td data-label="Compare with: ">Open: no counterpart proposed</td></tr>
-          <tr><th scope="row"><a href="https://arxiv.org/abs/1102.0264">Sheaf-theoretic contextuality</a><small>Abramsky and Brandenburger, 2011</small></th><td>Views that agree locally may not fit into one global picture</td><td data-label="Compare with: ">Ikhtilāf: disagreement between jurists</td></tr>
+          <tr><th scope="row">Typed context<small>This project, draft manuscript, 2026</small></th><td>A conclusion moves to a new case only along a checked step, and its premises need evidence again there</td><td data-label="Compare with:">Taḥqīq al-manāṭ: checking that a rule’s basis is present in the case</td></tr>
+          <tr><th scope="row"><a href="https://www.ijcai.org/proceedings/1993/78">Logic of context</a><small>McCarthy, 1993</small></th><td>A proposition is true in a context, and that statement is itself made in a context</td><td data-label="Compare with:">Qarīna: indicators that fix what is meant</td></tr>
+          <tr><th scope="row">Information flow<small>Barwise and Seligman, 1997</small></th><td>Information moves through channels that connect the parts of a system</td><td data-label="Compare with:">Isnād: the chain of narration, examined narrator by narrator and link by link</td></tr>
+          <tr><th scope="row"><a href="https://doi.org/10.1016/S0004-3702(01)00064-9">Local models</a><small>Ghidini and Giunchiglia, 2001</small></th><td>Reasoning is local to a context, and contexts are related by compatibility</td><td data-label="Compare with:">Open: no counterpart proposed</td></tr>
+          <tr><th scope="row"><a href="https://www.andrew.cmu.edu/user/danupam/bdmn-oakland06.pdf">Contextual integrity</a><small>Barth and others, 2006</small></th><td>Each context has norms for passing information on</td><td data-label="Compare with:">Open: no counterpart proposed</td></tr>
+          <tr><th scope="row"><a href="https://arxiv.org/abs/1102.0264">Sheaf-theoretic contextuality</a><small>Abramsky and Brandenburger, 2011</small></th><td>Views that agree locally may not fit into one global picture</td><td data-label="Compare with:">Ikhtilāf: disagreement between jurists</td></tr>
         </tbody>
       </table>
     </div>
@@ -436,16 +453,16 @@ type Status =
   <div class="crop" id="maxims"><h2>Maxims As Parts</h2><p>Jurists condensed centuries of cases into short maxims, the qawāʿid. A sister project is turning them into formal rules. Halaqa’s circuits will draw on that library.</p></div>
 
   <div class="dots table">
-    <h3 class="tab">qawaid.bank</h3>
+    <h3 class="tab" translate="no" lang="en">qawaid.bank</h3>
     <div class="window">
       <h4>The library, and what Halaqa takes from it</h4>
       <table>
         <thead><tr><th scope="col">Resource</th><th scope="col">What it holds</th><th scope="col">Use in Halaqa</th></tr></thead>
         <tbody>
-          <tr><th scope="row">Maxims<small>60 rules</small></th><td>The rules of al-Saʿdī’s al-Qawāʿid wa’l-Uṣūl al-Jāmiʿa, each linked to a formal reading in Lean</td><td data-label="Use in Halaqa: ">Conditions, impediments, defaults and burdens of proof</td></tr>
-          <tr><th scope="row">Shapes<small>8 patterns</small></th><td>The patterns behind the maxims, such as gate, priority, closure and presumption</td><td data-label="Use in Halaqa: ">The kinds of circuit part. The gate above is the first</td></tr>
-          <tr><th scope="row">Distinctions<small>166 entries</small></th><td>Pairs of similar cases from the same book, asking whether one ruling covers both</td><td data-label="Use in Halaqa: ">Tests for when an answer may be carried to a new case</td></tr>
-          <tr><th scope="row">Fatwa labels<small>14,352 answers</small></th><td>Published IslamQA answers labelled by software with one of the five statuses, then checked by rule</td><td data-label="Use in Halaqa: ">Tests for reading a status from text. 1,760 labels were flagged as misread</td></tr>
+          <tr><th scope="row">Maxims<small>60 rules</small></th><td>The rules of al-Saʿdī’s al-Qawāʿid wa’l-Uṣūl al-Jāmiʿa, each linked to a formal reading in Lean</td><td data-label="Use in Halaqa:">Conditions, impediments, defaults and burdens of proof</td></tr>
+          <tr><th scope="row">Shapes<small>8 patterns</small></th><td>The patterns behind the maxims, such as gate, priority, closure and presumption</td><td data-label="Use in Halaqa:">The kinds of circuit part. The gate above is the first</td></tr>
+          <tr><th scope="row">Distinctions<small>166 entries</small></th><td>Pairs of similar cases from the same book, asking whether one ruling covers both</td><td data-label="Use in Halaqa:">Tests for when an answer may be carried to a new case</td></tr>
+          <tr><th scope="row">Fatwa labels<small>14,352 answers</small></th><td>Published IslamQA answers labelled by software with one of the five statuses, then checked by rule</td><td data-label="Use in Halaqa:">Tests for reading a status from text. 1,760 labels were flagged as misread</td></tr>
         </tbody>
       </table>
     </div>
@@ -453,20 +470,20 @@ type Status =
   </div>
 
   <div class="dots table" id="defaults">
-    <h3 class="tab">qawaid.defaults</h3>
+    <h3 class="tab" translate="no" lang="en">qawaid.defaults</h3>
     <div class="window">
       <h4>When a question is open, we start from a maxim</h4>
       <table>
         <thead><tr><th scope="col">Open question</th><th scope="col">Working default</th><th scope="col">Source</th></tr></thead>
         <tbody>
-          <tr><td>Has the delegation been revoked? Nobody says so</td><td data-label="Default: "><strong>It still stands, and the answer is marked as presumed</strong></td><td data-label="Source: ">Maxim 11. What was remains as it was, and certainty is not removed by doubt</td></tr>
-          <tr><td>Who has to bring evidence?</td><td data-label="Default: "><strong>Whoever makes the claim</strong></td><td data-label="Source: ">Maxim 10. Proof is on the claimant, and the oath on the one who denies</td></tr>
-          <tr><td>Nobody has qualified an ordinary act</td><td data-label="Default: "><strong>It is open. Acts of worship are the reverse</strong></td><td data-label="Source: ">Maxim 6. The default in worship is prohibition, and in customs permission</td></tr>
-          <tr><td>It was revoked, but the agent hasn’t heard</td><td data-label="Default: "><strong>The revocation binds at once</strong></td><td data-label="Source: ">Maxim 45. Whoever’s consent isn’t needed for a contract or its ending, their knowledge isn’t needed either</td></tr>
-          <tr><td>Strong signs point against a default</td><td data-label="Default: "><strong>The signs win</strong></td><td data-label="Source: ">Maxim 52. Strong indications take precedence over the presumption</td></tr>
-          <tr><td>Two parties disagree on a term</td><td data-label="Default: "><strong>The stronger evidence wins. If neither is stronger, it stays a conflict</strong></td><td data-label="Source: ">Maxim 37. The party with the stronger evidence prevails</td></tr>
-          <tr><td>May a circle add its own terms?</td><td data-label="Default: "><strong>Yes, within limits</strong></td><td data-label="Source: ">Maxim 23. People are bound by their stipulations, unless one permits the forbidden or forbids the permitted</td></tr>
-          <tr><td>An agent has to choose for someone else</td><td data-label="Default: "><strong>It must seek that person’s best interest</strong></td><td data-label="Source: ">Maxim 34. A choice given for another’s benefit obliges seeking their best interest</td></tr>
+          <tr><td>Has the delegation been revoked? Nobody says so</td><td data-label="Default:"><strong>It still stands, and the answer is marked as presumed</strong></td><td data-label="Source:">Maxim 11. What was remains as it was, and certainty is not removed by doubt</td></tr>
+          <tr><td>Who has to bring evidence?</td><td data-label="Default:"><strong>Whoever makes the claim</strong></td><td data-label="Source:">Maxim 10. Proof is on the claimant, and the oath on the one who denies</td></tr>
+          <tr><td>Nobody has qualified an ordinary act</td><td data-label="Default:"><strong>It is open. Acts of worship are the reverse</strong></td><td data-label="Source:">Maxim 6. The default in worship is prohibition, and in customs permission</td></tr>
+          <tr><td>It was revoked, but the agent hasn’t heard</td><td data-label="Default:"><strong>The revocation binds at once</strong></td><td data-label="Source:">Maxim 45. Whoever’s consent isn’t needed for a contract or its ending, their knowledge isn’t needed either</td></tr>
+          <tr><td>Strong signs point against a default</td><td data-label="Default:"><strong>The signs win</strong></td><td data-label="Source:">Maxim 52. Strong indications take precedence over the presumption</td></tr>
+          <tr><td>Two parties disagree on a term</td><td data-label="Default:"><strong>The stronger evidence wins. If neither is stronger, it stays a conflict</strong></td><td data-label="Source:">Maxim 37. The party with the stronger evidence prevails</td></tr>
+          <tr><td>May a circle add its own terms?</td><td data-label="Default:"><strong>Yes, within limits</strong></td><td data-label="Source:">Maxim 23. People are bound by their stipulations, unless one permits the forbidden or forbids the permitted</td></tr>
+          <tr><td>An agent has to choose for someone else</td><td data-label="Default:"><strong>It must seek that person’s best interest</strong></td><td data-label="Source:">Maxim 34. A choice given for another’s benefit obliges seeking their best interest</td></tr>
         </tbody>
       </table>
     </div>
@@ -476,7 +493,7 @@ type Status =
   <div class="columns panels">
     <div class="wide">
       <div class="dots">
-        <h3 class="tab">status.names</h3>
+        <h3 class="tab" translate="no" lang="en">status.names</h3>
         <div class="window"><h4>Five statuses</h4>
           <dl>
             <div><dt>Required</dt><dd>Wājib</dd></div>
@@ -491,7 +508,7 @@ type Status =
     </div>
     <div class="wide">
       <div class="dots">
-        <h3 class="tab">open.questions</h3>
+        <h3 class="tab" translate="no" lang="en">open.questions</h3>
         <div class="window"><h4>Where we need scholars</h4>
           <ul>
             <li>An isnād depends on the character and precision of its narrators. Software has no character, so who answers for an agent, and what counts as its precision?</li>
@@ -533,6 +550,7 @@ type Status =
     <p>Leave your email and we’ll tell you when there is a version you can build on.</p>
   </div>
   <form class="window" id="signup" method="post" action="/api/signup">
+    <input id="signup-lang" type="hidden" name="lang" value="en">
     <h3>Sign up</h3>
     <label for="email">Email address</label>
     <input id="email" name="email" type="email" autocomplete="email" maxlength="254" required>
@@ -565,7 +583,8 @@ type Status =
 </main>
 
 <footer>
-  <p class="wordmark"><span>Halaqa</span> <span lang="ar" dir="rtl">حلقة</span></p>
+  <p class="wordmark" translate="no" dir="ltr"><span>Halaqa</span> <span lang="ar" dir="rtl">حلقة</span></p>
+  <p id="draft" hidden>Translations are drafts awaiting review by native speakers. Where they differ, the English text is the reference.</p>
   <p>In development. No cookies or tracking on this site. <a href="https://github.com/larsbx/halaqa.io">Site source</a></p>
 </footer>
 </body>
