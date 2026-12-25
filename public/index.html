@@ -48,7 +48,7 @@
     <div><h3>If you study law or logic</h3><p>Go to the research section for the formal theories of context we are comparing.</p></div>
   </div>
 
-  <div class="crop" id="authenticity"><h2>Verify First.<br>Then Transmit.</h2><p>Hadith scholars didn’t set out simply to pass words along. Their work was to establish which reports are authentic, and to transmit knowledge that had been verified. A sound report has to meet five conditions.</p></div>
+  <div class="crop" id="authenticity"><h2>Verify First.<br>Then Transmit.</h2><p>Hadith scholars didn’t set out simply to pass words along. Their work was to establish which reports are authentic, and to transmit knowledge that had been verified. A sound report has to meet five conditions. The first three are asked of each route it came by, and one route that meets them all is enough.</p></div>
 
   <div class="dots table">
     <h3 class="tab">report.conditions</h3>
@@ -65,7 +65,7 @@
         </tbody>
       </table>
     </div>
-    <p class="note">The conditions are from Ibn al-Ṣalāḥ, <em>Muqaddima</em>, type 1, and are also used by Ibn Ḥajar in <em>Nukhbat al-Fikar</em>. Our sister project gives them a formal reading in Lean. The software column is our proposal and awaits a scholar’s review.</p>
+    <p class="note">The conditions are from Ibn al-Ṣalāḥ, <em>Muqaddima</em>, type 1, where he adds that a report called “not sound” may still be true. They are also used by Ibn Ḥajar in <em>Nukhbat al-Fikar</em>. Our sister project gives them a formal reading in Lean. The software column is our proposal and awaits a scholar’s review.</p>
   </div>
 
   <div class="crop" id="standards"><h2>Fixed Standards.<br>Certain Ground.</h2><p>Verification needs something steady to measure against. Scholars across centuries and continents could check each other’s work because they shared the same sources, values and tests.</p></div>
@@ -84,7 +84,7 @@
 }
 
 type Judgement = {
-  report: Hash
+  about: Hash              // a report, or one route
   standards: Hash[]        // measured by these
   findings: Finding[]      // one per condition
   by: Principal
@@ -101,7 +101,7 @@ type Judgement = {
           <dl>
             <div><dt>Certain</dt><dd>Mutawātir: so many narrators throughout that agreeing on a falsehood is ruled out</dd></div>
             <div><dt>Accepted</dt><dd>Ṣaḥīḥ, sound, or ḥasan, good</dd></div>
-            <div><dt>Not accepted</dt><dd>Ḍaʿīf, weak: a condition fails</dd></div>
+            <div><dt>Not accepted</dt><dd>Ḍaʿīf, weak: a condition isn’t met. That doesn’t make it false</dd></div>
             <div><dt>Not known</dt><dd>Wait and look further</dd></div>
           </dl></div>
       </div>
@@ -132,7 +132,7 @@ type Judgement = {
         <h3 class="tab">circle.report</h3>
         <div class="window"><h4>Proposed: bringing a report</h4>
           <dl>
-            <div><dt>1. Chain</dt><dd>Who it came from, link by link and narrator by narrator</dd></div>
+            <div><dt>1. Chain</dt><dd>Who it came from, link by link and narrator by narrator. Each route is examined by itself</dd></div>
             <div><dt>2. Content</dt><dd>Compared with stronger reports and reviewed for hidden defects</dd></div>
             <div><dt>3. Grade</dt><dd>Certain, accepted, not accepted or not known</dd></div>
             <div><dt>4. Use</dt><dd>Relied on only as far as its grade allows</dd></div>
@@ -554,6 +554,7 @@ type Status =
     <details open><summary>What can I build today?</summary><p>Experiments. You can read the public code, run the signature test cases and write your own verifier. The concepts above are a design. There is no SDK or stable format yet, so don’t build a product on it.</p></details>
     <details><summary>How is this different from MCP and A2A?</summary><p>MCP connects an agent to tools and data. A2A lets agents find each other and exchange tasks. Halaqa is about what an agent can rely on and what it may do: whether a claim is authentic, how certain it is, whom an agent acts for and which shared standards apply.</p></details>
     <details><summary>Does a valid signature make a report authentic?</summary><p>No. It shows which key signed the words and that they haven’t changed. A signed report can still be mistaken or come from someone unreliable. Hadith scholars also examine the narrators, compare the report with others and look for hidden defects. Those findings need qualified people, and Halaqa would record them.</p></details>
+    <details><summary>Is a report false if its chain has a liar or a gap?</summary><p>No. That route fails, so you can’t rely on the report by it. The report may still be true and may have reached someone else by a sound route (Ibn al-Ṣalāḥ, <em>Muqaddima</em>, types 1 and 22). It stays unresolved until a sound route is found, or a finding on the report itself settles it.</p></details>
     <details><summary>Is it a gossip protocol?</summary><p>No. Gossip spreads a message whether or not it is sound. Halaqa is about verifying a report before relying on it or teaching it to others. A verified public report could still travel by gossip.</p></details>
     <details><summary>Do I need to know Islamic law to use it?</summary><p>No. The concepts have plain names and each one answers an engineering question. The classical terms show where an idea comes from and let scholars check it.</p></details>
     <details><summary>Does it issue religious rulings?</summary><p>No. A qualifier is a signed claim by whoever issued it, and each circle decides whose claims it recognises. Religious rulings belong to qualified scholars.</p></details>

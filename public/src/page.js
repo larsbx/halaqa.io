@@ -1,4 +1,4 @@
-import { ACTS, CONDITIONS, EVENTS, PEERS, after, resolve, taught, verify } from './report.js';
+import { ACTS, EVENTS, PEERS, REPORT_CONDITIONS, ROUTE_CONDITIONS, after, resolve, taught, verify } from './report.js';
 import { EVIDENCE, RULES, REASON, WIRES, drawGate, drawPremise, labelOf, openGate, presumed, statusOf } from './circuit.js';
 import { paintSky, paintSpheres } from './dither.js';
 
@@ -43,9 +43,10 @@ const renderReport = () => {
     ['Who', `Agent A (signature ${report.intact ? 'matches' : 'does not match'})`],
     ['When', report.when],
     ['Where', report.where],
-    ['How', report.route.join(' → ')],
+    ...report.routes.map((r, i) => [i ? 'Also' : 'How', r.trail.join(' → ')]),
   ]);
-  $('findings').innerHTML = rows(CONDITIONS.map(c => [c.label, report.intact ? FOUND[report.findings[c.id]] : 'not examined']));
+  const found = (...judged) => c => [c.label, report.intact ? judged.map(({ findings }) => FOUND[findings[c.id]]).join(' / ') : 'not examined'];
+  $('findings').innerHTML = rows([...ROUTE_CONDITIONS.map(found(...report.routes)), ...REPORT_CONDITIONS.map(found(report))]);
   $('stamp').dataset.kind = kind;
   $('stamp').textContent = stamp;
   $('explain').textContent = why;
