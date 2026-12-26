@@ -1,0 +1,88 @@
+# Proof obligations
+
+**Every obligation is open for running software.** "Proved for the model" means a
+theorem in [`formal/`](../formal/).
+
+Write `S` for the full context snapshot and `κ(S)` for the part a certificate
+binds.
+
+| ID | Statement | Existing support | Today |
+|---|---|---|---|
+| P1 No default permission | `resolve(v) = Derived permit ⇒ Req ≠ ∅ ∧ ∀r ∈ Req, v(r) = holds` | `permit_iff`; gate regression tests | proved for the model; tested for the gate |
+| P2 Order independence | `resolve` is invariant under reordering `Req` | `resolve_congr` | proved for the model; the gate's reason depends on order |
+| P3 Lossless diagnosis | `D` is exactly the non-holding requirements | `mem_diagnosis` | proved for the model; **false** for the gate: first failure only |
+| P4 Conservative refinement | On well-typed inputs where every status is `holds`, `fails` or `unresolved`, `resolve` permits iff the gate admits, and the gate's reason is in `D` | none | open |
+| P5 Context identity | Equal `κ` implies equal results: `κ(S) = κ(S′) ⇒ resolve(S) = resolve(S′)` | `descends_iff` gives the general test; `scope_guard_descent_criterion` covers exact scope tests | **false** for `resolution_hash` as `κ`: it omits the clock and the revocation state, which change the result |
+| P6 Authority at commitment | Each effect is authorized in its own pre-state, including after `resolve → revoke → commit` | `step_execution_authorized`, for an atomic model | partly tested, unproved: [gate audit](gate-audit.md), still open 1 and 6 |
+| P7 Receipt persistence | Later events never erase a receipt; replay does not make it current authority | `run_receipt_persistent`, `run_execution_witness` | open for the durable log |
+| P8 Delegation narrows | `child ≤ parent` in acts, tools, purpose, validity and depth, where `≤` is a preorder | `authority_narrows`, for scope only | scope proved for the model; purpose and depth checked in the gate |
+| D1 Delegation binding | `permit` implies the proposal's author is the delegation's `to`, and its circle and time lie within the delegation | gate regression tests, no proof | tested at resolution and at commitment, unproved |
+| D2 Delegation chain | A valid chain starts at a recognised authority, links each `from` to the parent's `to`, and has length at most the first `depth` plus one | `linked_length`, for length only | length proved for the model; not represented in the gate |
+| D3 Attestation scope | An attestation changes the status only of premises about its own `claim` | none | not represented |
+| E1 Entry check | `check` permits iff who is declaring is established and the declaration is signed and fits the charter | `check_permit_iff` | proved for the model |
+| E2 Entry is local | A declaration for another circle, charter or epoch is `OutOfScope` | `other_place_out_of_scope` | proved for the model |
+| E3 Entry diagnosis | There are no objections iff `check` permits | `no_objections_iff` | proved for the model |
+| E4, E5 Acceptance | No entry without the circle accepting that exact declaration | `offer_alone_is_not_entry`, `changed_terms_are_not_entry` | proved for the model; who may accept is not represented |
+| E6 Standing is a ceiling | Authority under an entry stays within the charter and the declaration | `delegation_stays_under_ceiling` | proved for the model |
+| E7 Standing is not authority | An act with another requirement that does not hold is not permitted by standing | `standing_does_not_authorize` | proved for the model |
+| E8 Authentication required | `check` permits only with an authenticated session and a vouched-for key | `authentication_required` | proved for the model; the handshake is not represented |
+| P9 Question separation | No `NormResult` alone yields `permit`; no `AuthResult` alone yields a ruling | question-indexed `Answer` type | not represented |
+| P10 Context transport | A result reused in a new context has re-admitted premises there | ACT-05 admission, bounded fragment | not represented |
+| C1 Circuit agreement | The circuit in [resolution](../spec/resolution.md#circuit-form) equals `resolve` for every nonempty finite `Req` | `circuit_correct` | proved for the model |
+| C2 No collapse | No gate output is used as a verdict; every Boolean projection names the verdict it views | source fixtures for the collapse boundary | not represented |
+| C3 Gluing | `Conflict` over issuers is returned iff an obstruction exists, and `D` contains it | `agree_iff_no_clash`, for single verdicts; `no_glue_iff_obstruction`, `iglues_iff` | single verdicts proved for the model; `D` not represented |
+| M1 Qualifier integrity | If a report's signature verifies, its content and `qualifiers₀` are exactly what the author signed | signature assumption needed | not represented |
+| M2 *Isnād* well-formed | In an `Isnad`, each narration after the first has as `from` the previous `by`, and the last `by` is whoever conveyed it | none | not represented |
+| M3 Convergence | Nodes with the same records and the same context resolve every act identically | `same_reports_same_answer` | proved for the model; no report format yet |
+| M4 Relay discipline | A conforming node forwards only on `Derived permit` for `relay` | P1 | not represented |
+| M5 No false corroboration | Adding narrations or duplicate copies never changes a premise's status | `repetition_adds_nothing`, for exact duplicates | duplicates proved for the model; extra narrations not represented |
+| V1 Verification first | A report has a status only if all five conditions hold, and a copy whose signature fails gets none | `permit_iff` once verification is stated as an instance; the site's example tests it | not represented |
+| V2 Separation | Authentication alone never changes a finding or a proof, and neither a sound *isnād* nor a proof authenticates a sender | none | not represented |
+| V3 Fixed standards | A judgement names every standard it used, and equal ids mean equal text | collision-resistance assumption needed | not represented |
+| V4 Standards bind | No term a circle adds yields `permit` for an act its standards forbid | none | not represented |
+
+M2 concerns form only. It cannot show that a named handover took place or that no
+narrator was left out. Those are findings on *ittiṣāl* and *ʿilla*.
+
+Theorems named here are about models, not about the running gate. Those from
+the *uṣūl* repository's `Cat.Sheaf`, `Schema`, `Sadi`, `Qawaid`,
+`Typing.IDAContext` and `IDAGuardedContext` modules were rebuilt at the pinned
+revision. Other cited theorems were only read. Using one
+here requires an adapter and a proof that its hypotheses hold. P5 also needs
+the full dependency set, including defaults, defeaters and completeness
+assumptions, not only the scope key.
+
+**Evidence required per obligation:** a Lean statement and proof without
+unlisted axioms; an executable reference; and accepted, rejected and mutated
+vectors that the implementation must match. Vectors alone do not discharge
+an obligation.
+
+## Order of work
+
+1. ~~Close the fail-open cases in `BuzzBridge`.~~ Done in [PR #568][fix].
+2. ~~Bind each delegation to its recipient, circle and period in
+   `BuzzBridge` (D1).~~ Done for `resolve/1` in [PR #571][bind], and
+   at commitment in PRs [#573][commit] and [#574][record].
+3. Settle the records in [`spec/`](../spec/); prove V1 to V4, M1 to M3, M5, D2
+   and D3 with signatures as an explicit assumption. Decide how a
+   proposal refers to its evidence, so that a certificate can name it.
+4. ~~Specify `Status` and `resolve` in Lean; prove P1 to P3 and C1.~~ Done for
+   the model in [`ContextAlgebra.lean`](../formal/ContextAlgebra.lean), with cited defaults. `Result` still lacks its
+   diagnosis `D` as part of the returned value.
+5. Prove P4 against a model of the gate; compare it with the Elixir code on
+   shared vectors.
+6. Choose the account of context from [research](research.md). Define `κ` and prove P5 and P8. Then settle P6 and P7 at the durable commit
+   boundary.
+7. Add `Q_norm`, C2, C3, M4, P9 and P10 only after the open [decisions](decisions.md).
+
+**Claim rule.** Until P1 to P6, D1 to D3, E1 to E8 and M1 to M5 hold for the implementation in use,
+describe the concepts as a *design* and the theories as *candidates under
+comparison*. Do not say the protocol "implements" or "is verified by" any of
+them. The same rule covers the Islamic terms: say "counterpart" or "compare
+with", never "equivalent". It covers V1 to V4 too: until they hold, do not say
+that Halaqa verifies reports, only that it is designed to.
+
+[fix]: https://github.com/larsbx/biz-kit/pull/568
+[bind]: https://github.com/larsbx/biz-kit/pull/571
+[commit]: https://github.com/larsbx/biz-kit/pull/573
+[record]: https://github.com/larsbx/biz-kit/pull/574

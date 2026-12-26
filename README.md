@@ -1,6 +1,10 @@
 # halaqa.io
 
-The public website for Halaqa, with its wait list and newsletter signup. It runs as one Cloudflare Worker: static files from `public/`, signups in a D1 database. There is no build step, and pages make no third-party requests.
+Halaqa is an interoperability protocol for AI agents. This repository holds its design, its
+proofs and its public website. **The design is a proposal**: start with
+[`spec/principles.md`](spec/principles.md).
+
+The website, with its wait list and newsletter signup, runs as one Cloudflare Worker: static files from `public/`, signups in a D1 database. There is no build step, and pages make no third-party requests.
 
 ```sh
 npm ci
@@ -25,7 +29,12 @@ npm start                                             # http://localhost:8787
 | `worker/messages.js` | Signup replies, pages and email in each language |
 | `worker/index.js` | HTTP routes, confirmation email and the confirm/leave page |
 | `migrations/` | Database schema |
-| `formal/` | The context algebra in Lean, with a guide to its theorems |
+| [`formal/`](formal/README.md) | The context algebra and circle entry in Lean, with a guide to their theorems |
+| [`spec/`](spec/principles.md) | The design: [principles](spec/principles.md), [reports](spec/report.md), [entry](spec/entry.md), [delegation](spec/delegation.md), [resolution](spec/resolution.md), [terms](spec/terms.md) |
+| `spec/federation/` | Draft contracts for exchange over Iroh, [unsigned](spec/federation/draft-0.md) and [signed](spec/federation/signed-draft-2.md), with test vectors and reference decoders |
+| [`docs/obligations.md`](docs/obligations.md) | What must be proved, what is, and the order of work |
+| [`docs/decisions.md`](docs/decisions.md) | What is settled, what is open and who decides, and where the page differs from the design |
+| [`docs/research.md`](docs/research.md), [`docs/gate-audit.md`](docs/gate-audit.md) | Sources and theories compared; findings on the gate in biz-kit |
 
 `public/src/report.js` illustrates the proposed report design. It isn't the protocol: isnāds,
 findings and qualifiers are not implemented yet, and the page says so. Its findings and
@@ -77,4 +86,4 @@ In a Claude Code cloud session with the token saved as a network secret, `wrangl
 
 ## License
 
-[Apache License 2.0](LICENSE), covering the code, page copy and Lean proofs in this repository. The fonts in `public/fonts/` keep their own SIL Open Font License, included beside them. Works the page links to have their own terms.
+[Apache License 2.0](LICENSE), covering the code, page copy, design documents, test vectors and Lean proofs in this repository. The fonts in `public/fonts/` keep their own SIL Open Font License, included beside them. Works the page links to have their own terms.
