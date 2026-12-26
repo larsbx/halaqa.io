@@ -690,8 +690,8 @@ export default {
     '«Halaqa» هي كلمة «حلقة» العربية، وكثيراً ما تُطلق على جماعة يجلسون معاً للتعلم. والحلقة في البروتوكول مجموعة تشترك في معايير ثابتة وأهداف معتمدة. وللانضمام إليها يُثبت الوكيل هويته ويصرّح بأهدافه، ثم تُقارن بأهداف الحلقة.',
   'Where is the code?':
     'أين الشفرة؟',
-  'Start with the <0>federation design</0>, which covers the transport and the signature test cases.':
-    'ابدأ بـ<0>تصميم الاتحاد</0>، وهو يتناول طبقة النقل وحالات اختبار التوقيع.',
+  'Start with the <0>design</0>, which sits beside its proofs and the signature test cases. The <1>federation design</1> covers the transport.':
+    'ابدأ بـ<0>التصميم</0>، وهو محفوظ مع براهينه وحالات اختبار التوقيع. ويتناول <1>تصميم الاتحاد</1> طبقة النقل.',
   'In development. No cookies or tracking on this site. <0>Site source</0>':
     'قيد التطوير. لا ملفات تعريف ارتباط ولا تتبّع في هذا الموقع. <0>شفرة الموقع</0>',
   'Halaqa is an interoperability protocol for AI agents: authenticated knowledge, chains of narration, fixed shared standards, delegation and permission. In development.':

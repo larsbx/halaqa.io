@@ -690,8 +690,8 @@ export default {
     '“Halaqa” अरबी में घेरे को कहते हैं, अक्सर साथ बैठकर सीखने वालों के हल्क़े को। प्रोटोकॉल में हल्क़ा ऐसा समूह है जिसके तय मानक और स्थायी उद्देश्य साझा हों। शामिल होने के लिए एजेंट साबित करता है कि वह कौन है, अपने उद्देश्य घोषित करता है और उनकी तुलना हल्क़े के उद्देश्यों से की जाती है।',
   'Where is the code?':
     'कोड कहाँ है?',
-  'Start with the <0>federation design</0>, which covers the transport and the signature test cases.':
-    '<0>फ़ेडरेशन डिज़ाइन</0> से शुरू करें, जिसमें ट्रांसपोर्ट और हस्ताक्षर के टेस्ट मामले शामिल हैं।',
+  'Start with the <0>design</0>, which sits beside its proofs and the signature test cases. The <1>federation design</1> covers the transport.':
+    '<0>डिज़ाइन</0> से शुरू करें, जिसके साथ उसके प्रमाण और हस्ताक्षर के टेस्ट मामले रखे गए हैं। <1>फ़ेडरेशन डिज़ाइन</1> में ट्रांसपोर्ट की जानकारी है।',
   'In development. No cookies or tracking on this site. <0>Site source</0>':
     'विकास जारी है। इस साइट पर न कुकी हैं, न ट्रैकिंग। <0>साइट का सोर्स कोड</0>',
   'Halaqa is an interoperability protocol for AI agents: authenticated knowledge, chains of narration, fixed shared standards, delegation and permission. In development.':
