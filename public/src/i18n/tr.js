@@ -690,8 +690,8 @@ export default {
     '“Halaqa” Arapçada halka demektir; çoğu zaman birlikte öğrenen insanların halkası. Protokolde halka, sabit ölçütleri ve daimî hedefleri paylaşan bir gruptur. Katılmak için ajan kim olduğunu kanıtlar, kendi hedeflerini beyan eder ve bunlar halkanınkilerle karşılaştırılır.',
   'Where is the code?':
     'Kod nerede?',
-  'Start with the <0>federation design</0>, which covers the transport and the signature test cases.':
-    '<0>Federasyon tasarımıyla</0> başlayın; aktarım katmanını ve imza test durumlarını kapsar.',
+  'Start with the <0>design</0>, which sits beside its proofs and the signature test cases. The <1>federation design</1> covers the transport.':
+    '<0>Tasarımla</0> başlayın; kanıtları ve imza test durumlarıyla birlikte tutulur. <1>Federasyon tasarımı</1> aktarım katmanını kapsar.',
   'In development. No cookies or tracking on this site. <0>Site source</0>':
     'Geliştirme aşamasında. Bu sitede çerez veya izleme yok. <0>Sitenin kaynak kodu</0>',
   'Halaqa is an interoperability protocol for AI agents: authenticated knowledge, chains of narration, fixed shared standards, delegation and permission. In development.':

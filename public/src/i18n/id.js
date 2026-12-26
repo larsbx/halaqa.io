@@ -690,8 +690,8 @@ export default {
     '“Halaqa” berasal dari bahasa Arab yang berarti lingkaran, sering kali lingkaran orang yang belajar bersama. Dalam protokol ini, halaqah adalah kelompok yang berbagi standar yang tetap dan tujuan tetap. Untuk bergabung, agen membuktikan identitasnya, mendeklarasikan tujuannya sendiri, lalu tujuan itu dibandingkan dengan tujuan halaqah.',
   'Where is the code?':
     'Di mana kodenya?',
-  'Start with the <0>federation design</0>, which covers the transport and the signature test cases.':
-    'Mulailah dari <0>rancangan federasi</0>, yang mencakup transpor dan kasus uji tanda tangan.',
+  'Start with the <0>design</0>, which sits beside its proofs and the signature test cases. The <1>federation design</1> covers the transport.':
+    'Mulailah dari <0>rancangan</0>, yang disimpan bersama bukti-buktinya dan kasus uji tanda tangan. <1>Rancangan federasi</1> mencakup transpor.',
   'In development. No cookies or tracking on this site. <0>Site source</0>':
     'Dalam pengembangan. Tidak ada kuki atau pelacakan di situs ini. <0>Kode sumber situs</0>',
   'Halaqa is an interoperability protocol for AI agents: authenticated knowledge, chains of narration, fixed shared standards, delegation and permission. In development.':

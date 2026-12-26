@@ -1,9 +1,11 @@
-# The context algebra, in Lean
+# The proofs, in Lean
 
-[`ContextAlgebra.lean`](ContextAlgebra.lean) states and proves the rules behind the concepts on halaqa.io. It is one file with no dependencies beyond Lean itself. To check it with Lean 4.34.1:
+[`ContextAlgebra.lean`](ContextAlgebra.lean) states and proves the rules behind the concepts on halaqa.io. [`Entry.lean`](Entry.lean) builds on it to model joining a circle. Neither depends on anything beyond Lean itself. To check them with Lean 4.34.1:
 
 ```sh
-lean -DwarningAsError=true formal/ContextAlgebra.lean   # no output means every proof holds
+mkdir -p build   # no output means every proof holds
+lean -DwarningAsError=true -o build/ContextAlgebra.olean formal/ContextAlgebra.lean
+LEAN_PATH=build lean -DwarningAsError=true formal/Entry.lean
 ```
 
 | Concept on the page | Theorems |
@@ -16,12 +18,13 @@ lean -DwarningAsError=true formal/ContextAlgebra.lean   # no output means every 
 | Carrying, Summary | `descends_iff`, `not_descends` |
 | Agreement | `agree_iff_no_clash` |
 | The premise circuit | `circuit_correct` |
+| Joining a circle | `check_permit_iff`, `authentication_required`, `offer_alone_is_not_entry`, `delegation_stays_under_ceiling`, `standing_does_not_authorize` |
 | Defaults from maxims | `evidence_beats_default`, `presumed_absent_iff` |
 
 **What this shows.** The rules hold for this small model. There are no gaps (`sorry`), and no axioms beyond Lean's standard `propext`, `Quot.sound` and `Classical.choice`.
 
 **What it doesn't show.** The model leaves out signatures, time, revocation as an event, and how reports are admitted. It says nothing about running software. Which maxim supplies a default is an input, so the file proves nothing about Islamic law and issues no ruling.
 
-Labels such as `P1` and `C3` in the comments number the protocol's proof obligations. "In this model" marks results that cover only part of one. The file is a published copy: edit it in the protocol repository, then copy it here.
+Labels such as `P1` and `C3` in the comments number the protocol's [proof obligations](../docs/obligations.md). "In this model" marks results that cover only part of one.
 
 Licensed under [Apache 2.0](../LICENSE).

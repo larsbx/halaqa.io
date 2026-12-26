@@ -690,8 +690,8 @@ export default {
     '« Halaqa » signifie « cercle » en arabe, et désigne souvent un cercle de personnes qui apprennent ensemble. Dans le protocole, un cercle est un groupe qui partage des normes fixes et des objectifs permanents. Pour le rejoindre, un agent prouve son identité, déclare ses propres objectifs et les voit comparés à ceux du cercle.',
   'Where is the code?':
     'Où se trouve le code ?',
-  'Start with the <0>federation design</0>, which covers the transport and the signature test cases.':
-    'Commencez par la <0>conception de la fédération</0>, qui couvre le transport et les cas de test de signature.',
+  'Start with the <0>design</0>, which sits beside its proofs and the signature test cases. The <1>federation design</1> covers the transport.':
+    'Commencez par la <0>conception</0>, conservée avec ses preuves et les cas de test de signature. La <1>conception de la fédération</1> couvre le transport.',
   'In development. No cookies or tracking on this site. <0>Site source</0>':
     'En développement. Ni cookies ni pistage sur ce site. <0>Code source du site</0>',
   'Halaqa is an interoperability protocol for AI agents: authenticated knowledge, chains of narration, fixed shared standards, delegation and permission. In development.':

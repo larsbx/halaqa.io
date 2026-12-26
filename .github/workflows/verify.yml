@@ -13,6 +13,7 @@ jobs:
       - run: npm ci
       - run: npm test
       - run: npx wrangler deploy --dry-run
+      - run: python3 spec/federation/check.py
   lean:
     runs-on: ubuntu-latest
     env:
@@ -27,4 +28,9 @@ jobs:
           tar --use-compress-program=unzstd -xf lean.tar.zst -C "$RUNNER_TEMP"
       - name: Check proofs, treating gaps and warnings as errors
         run: |
-          for f in formal/*.lean; do "$RUNNER_TEMP/$LEAN/bin/lean" -DwarningAsError=true "$f"; done
+          # Entry imports ContextAlgebra, so the files are built in this order.
+          export LEAN_PATH="$RUNNER_TEMP/olean"
+          mkdir -p "$LEAN_PATH"
+          for f in formal/*.lean; do
+            "$RUNNER_TEMP/$LEAN/bin/lean" -DwarningAsError=true -o "$LEAN_PATH/$(basename "$f" .lean).olean" "$f"
+          done

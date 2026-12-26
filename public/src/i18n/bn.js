@@ -690,8 +690,8 @@ export default {
     '“Halaqa” বা হালাকা আরবি শব্দ, অর্থ বৃত্ত; প্রায়ই একসঙ্গে বসে শেখা মানুষের মজলিসকে বোঝায়। এই প্রোটোকলে হালাকা হলো এমন একটি দল, যার স্থির মানদণ্ড ও স্থায়ী উদ্দেশ্য অভিন্ন। যোগ দিতে হলে এজেন্ট নিজের পরিচয় প্রমাণ করে, নিজের উদ্দেশ্য ঘোষণা করে এবং সেগুলো হালাকার উদ্দেশ্যের সঙ্গে মিলিয়ে দেখা হয়।',
   'Where is the code?':
     'কোড কোথায়?',
-  'Start with the <0>federation design</0>, which covers the transport and the signature test cases.':
-    '<0>ফেডারেশনের নকশা</0> দিয়ে শুরু করুন; সেখানে ট্রান্সপোর্ট ও স্বাক্ষরের পরীক্ষাগুলোর কথা আছে।',
+  'Start with the <0>design</0>, which sits beside its proofs and the signature test cases. The <1>federation design</1> covers the transport.':
+    '<0>নকশা</0> দিয়ে শুরু করুন; তার সঙ্গেই আছে প্রমাণগুলো ও স্বাক্ষরের পরীক্ষাগুলো। <1>ফেডারেশনের নকশায়</1> ট্রান্সপোর্টের কথা আছে।',
   'In development. No cookies or tracking on this site. <0>Site source</0>':
     'কাজ চলছে। এই সাইটে কোনো কুকি বা ট্র্যাকিং নেই। <0>সাইটের সোর্স কোড</0>',
   'Halaqa is an interoperability protocol for AI agents: authenticated knowledge, chains of narration, fixed shared standards, delegation and permission. In development.':

@@ -690,8 +690,8 @@ export default {
     '”Halaqa“ عربی لفظ حلقہ ہے، اکثر ان لوگوں کا حلقہ جو مل کر علم حاصل کرتے ہیں۔ پروٹوکول میں حلقہ ایسا گروہ ہے جس کے طے شدہ معیار اور مستقل مقاصد مشترک ہوں۔ شامل ہونے کے لیے ایجنٹ ثابت کرتا ہے کہ وہ کون ہے، اپنے مقاصد کا اظہار کرتا ہے اور ان کا حلقے کے مقاصد سے موازنہ کیا جاتا ہے۔',
   'Where is the code?':
     'کوڈ کہاں ہے؟',
-  'Start with the <0>federation design</0>, which covers the transport and the signature test cases.':
-    '<0>فیڈریشن کے ڈیزائن</0> سے شروع کریں، جس میں ترسیل اور دستخط کے آزمائشی کیس شامل ہیں۔',
+  'Start with the <0>design</0>, which sits beside its proofs and the signature test cases. The <1>federation design</1> covers the transport.':
+    '<0>ڈیزائن</0> سے شروع کریں، جس کے ساتھ اس کے ثبوت اور دستخط کے آزمائشی کیس رکھے گئے ہیں۔ <1>فیڈریشن کا ڈیزائن</1> ترسیل سے متعلق ہے۔',
   'In development. No cookies or tracking on this site. <0>Site source</0>':
     'زیرِ تکمیل۔ اس سائٹ پر نہ کوکیز ہیں نہ ٹریکنگ۔ <0>سائٹ کا کوڈ</0>',
   'Halaqa is an interoperability protocol for AI agents: authenticated knowledge, chains of narration, fixed shared standards, delegation and permission. In development.':
