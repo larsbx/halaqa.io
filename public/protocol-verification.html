@@ -17,6 +17,7 @@
     <a class="chip" href="#abstractions">Abstractions</a>
     <a class="chip" href="#temporal-action">Action</a>
     <a class="chip" href="#methods">Methods</a>
+    <a class="chip" href="#case">Pilot</a>
   </nav>
 </header>
 <main id="main" tabindex="-1">
@@ -83,7 +84,25 @@
     <h2 id="case">Follow one report across two circles</h2>
     <p>Circle A sends a report to Circle B. B verifies its origin and admits the premises its own standard supports. A reviewer owes a disposition and has authority to share a summary. The full report is outside the reviewer's disclosure grant.</p>
     <p>Now Circle B admits a qualifier restricting disclosure before the reviewer acts. A context check asks whether the old evidence view is still current. A deontic check asks whether the duty has changed and how it can be discharged. An authority check asks what may be sent. A temporal check explores both orders of the restriction and commitment. A receipt preserves the grounds for an earlier effect.</p>
-    <p>Scholarly review asks whether those distinctions preserve the roles of application, corroboration, duty, and discharge in the cited traditions. The Lean and Quint pilot follows one report and two destination contexts. Its checks cover scoped authority, discharge, referral, and receipt history in that model. General correspondence with real agents remains open. <a href="https://github.com/larsbx/halaqa.io/blob/main/formal/interop/README.md">Pilot and verification evidence</a> · <a href="https://github.com/larsbx/halaqa.io/blob/main/docs/obligations.md">Open proof obligations</a></p>
+    <p>Scholarly review asks whether those distinctions preserve the roles of application, corroboration, duty, and discharge in the cited traditions. <a href="https://github.com/larsbx/halaqa.io/blob/main/docs/obligations.md">Open proof obligations</a></p>
+  </section>
+
+  <section class="intake-comparison theory-map" aria-labelledby="pilot-evidence">
+    <div class="intake-prose">
+      <h2 id="pilot-evidence">What the pilot establishes</h2>
+      <p>The draft model follows one report, one reviewer, and two successive destination contexts.</p>
+    </div>
+    <div class="window">
+      <table>
+        <caption class="sr">Cross-circle pilot results and their scope</caption>
+        <thead><tr><th scope="col">Evidence</th><th scope="col">Result and scope</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Model replay</th><td data-label="Result and scope">Lean and Quint agreed on all 110 attempted steps across nine synthetic traces. The comparisons include refusals, current authority, and receipt history. <a href="https://github.com/larsbx/halaqa.io/blob/a950223051dccbb0e9041495b53f3fd9dc97208c/formal/interop/README.md#verification-record">Replay record</a></td></tr>
+          <tr><th scope="row">Progress</th><td data-label="Result and scope">Lean proves that a pending review eventually reaches discharge or referral if a review turn that remains enabled is eventually taken. Referral records a disposition and leaves fulfillment separate. TLC checked the finite model under the same fairness assumption and found an execution that stalls when fairness is removed. <a href="https://github.com/larsbx/halaqa.io/blob/a950223051dccbb0e9041495b53f3fd9dc97208c/formal/interop/README.md#progress-under-fair-service">Proof and checker record</a></td></tr>
+          <tr><th scope="row">Host comparison</th><td data-label="Result and scope">The single-circle MCP relay matched five observations shared with the cross-circle fixtures. This repository's verification record leaves the full cross-circle host replay and host refinement open. <a href="https://github.com/larsbx/halaqa.io/blob/a950223051dccbb0e9041495b53f3fd9dc97208c/formal/interop/README.md#host-replay-and-correspondence">Host replay record</a></td></tr>
+        </tbody>
+      </table>
+    </div>
   </section>
 
   <section class="intake-prose" aria-labelledby="sources">
