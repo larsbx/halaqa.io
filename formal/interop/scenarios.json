@@ -1,0 +1,69 @@
+[
+  {
+    "name": "receiveAdmitCommitAndReplay",
+    "events": ["AdmitFor", "Receive", "Receive", "Align", "Authenticate", "Align", "OpenReview",
+               "AdmitFor", "AdmitFor", "OpenReview", "GrantSummary", "PrepareSummary",
+               "Commit", "Commit", "Receive"],
+    "refused": [1, 4, 7, 14],
+    "final": {"status": "holds", "duty": "Discharged", "receiptEpochs": ["First"]}
+  },
+  {
+    "name": "rejectUnauthorizedFullReport",
+    "events": ["Receive", "Authenticate", "Align", "AdmitFor", "OpenReview", "GrantSummary",
+               "PrepareFull", "Commit", "Refer", "PrepareSummary", "Commit"],
+    "refused": [8, 9],
+    "final": {"duty": "Discharged", "summaryAuth": "permit", "fullAuth": "deny",
+              "receiptEpochs": ["First"]}
+  },
+  {
+    "name": "revokeBeforeCommitAndRefer",
+    "events": ["Receive", "Authenticate", "Align", "AdmitFor", "OpenReview", "GrantSummary",
+               "PrepareSummary", "RevokeSummary", "Commit", "Refer", "GrantSummary", "Commit"],
+    "refused": [9, 12],
+    "final": {"duty": "Referred", "summaryAuth": "permit", "receiptEpochs": []}
+  },
+  {
+    "name": "laterRestrictionPreservesPendingDuty",
+    "events": ["Receive", "Authenticate", "Align", "AdmitFor", "OpenReview", "GrantSummary",
+               "PrepareSummary", "RestrictSummary", "Commit"],
+    "refused": [9],
+    "final": {"duty": "Pending", "summaryAuth": "deny", "receiptEpochs": []}
+  },
+  {
+    "name": "opposeAndPreserveDisagreement",
+    "events": ["Receive", "Authenticate", "Align", "AdmitFor", "OpenReview", "GrantSummary",
+               "PrepareSummary", "AdmitAgainst", "Receive", "AdmitFor", "Commit"],
+    "refused": [11],
+    "final": {"duty": "Pending", "status": "contested", "summaryAuth": "conflict", "receiptEpochs": []}
+  },
+  {
+    "name": "rotateAndRefuseOldPlan",
+    "events": ["Receive", "Authenticate", "Align", "AdmitFor", "OpenReview", "GrantSummary",
+               "PrepareSummary", "Rotate", "AdmitFor", "Commit", "Align", "OpenReview",
+               "AdmitFor", "OpenReview", "GrantSummary", "Commit", "PrepareSummary", "Commit"],
+    "refused": [9, 10, 12, 16],
+    "final": {"duty": "Discharged", "priorDuty": "Referred", "receiptEpochs": ["Next"]}
+  },
+  {
+    "name": "retainReceiptAfterRotation",
+    "events": ["Receive", "Authenticate", "Align", "AdmitFor", "OpenReview", "GrantSummary",
+               "PrepareSummary", "Commit", "Rotate", "Receive", "Rotate"],
+    "refused": [11],
+    "final": {"duty": "NoDuty", "priorDuty": "Discharged", "status": "outOfScope",
+              "receiptEpochs": ["First"]}
+  },
+  {
+    "name": "dischargeOnceInEachEpoch",
+    "events": ["Receive", "Authenticate", "Align", "AdmitFor", "OpenReview", "GrantSummary",
+               "PrepareSummary", "Commit", "Rotate", "Align", "AdmitFor", "OpenReview",
+               "GrantSummary", "PrepareSummary", "Commit", "Commit"],
+    "refused": [16],
+    "final": {"duty": "Discharged", "priorDuty": "Discharged", "receiptEpochs": ["First", "Next"]}
+  },
+  {
+    "name": "unresolvedAndAdmittedOpposition",
+    "events": ["Receive", "Authenticate", "Align", "GrantSummary", "Commit", "AdmitAgainst", "OpenReview"],
+    "refused": [5, 7],
+    "final": {"duty": "NoDuty", "status": "fails", "summaryAuth": "deny", "receiptEpochs": []}
+  }
+]

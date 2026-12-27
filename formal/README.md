@@ -34,4 +34,8 @@ contains the School Ops and wuḍūʾ fixtures. The [intake draft](../public/sta
 names the theorem for each guarantee. The [replay instructions](../spec/intake/README.md)
 check that the reference processor and Lean agree on the three fixture rule projections.
 
+The [cross-circle pilot](interop/README.md) pairs `CrossCircle.lean` with
+an executable Quint model. It records which properties have Lean proofs,
+which behaviors TLC and Apalache checked, and what the shared replay compares.
+
 Licensed under [Apache 2.0](../LICENSE).

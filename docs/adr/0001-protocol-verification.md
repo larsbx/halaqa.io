@@ -68,3 +68,11 @@ Evaluate the scenario families in the
 [protocol chapter](../../spec/verification.md#scenarios-and-the-evidence-they-need).
 Retain the [existing claim rule](../obligations.md). The backend choice and
 implementation verification remain open.
+
+## Cross-circle pilot
+
+The [pilot record](../../formal/interop/README.md) identifies the authority,
+evidence, and duty transitions exercised by the Lean and Quint versions.
+It gives the two checkers' scopes and the replay boundary between the models.
+Use it as evidence for the evaluation above. More participants, progress
+under approved fairness assumptions, and host refinement remain open.
