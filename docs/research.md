@@ -3,6 +3,12 @@
 Where the design comes from, and the theories it is compared with. Nothing here
 is adopted.
 
+The [protocol verification exposition](../public/protocol-verification.html)
+compares the functions of context, deontic judgment, temporal action, and
+evidence with Islamic legal and textual reasoning. The
+[protocol chapter](../spec/verification.md) states the candidate model, and
+[ADR 0001](adr/0001-protocol-verification.md) compares ways to verify it.
+
 ## Sources
 
 File paths are in the *uṣūl* repository, `usul-al-fiqh-deontic-circuits`, at the revision

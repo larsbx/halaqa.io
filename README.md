@@ -18,6 +18,7 @@ npm start                                             # http://localhost:8787
 | `public/index.html` | Home page copy, in English |
 | [`public/objective-intake.html`](public/objective-intake.html) | The objective-intake exposition and comparison of theories |
 | [`public/mathematics-and-fiqh.html`](public/mathematics-and-fiqh.html) | Draft exposition comparing formal theories with terms and practices in Islamic legal scholarship |
+| [`public/protocol-verification.html`](public/protocol-verification.html) | Research exposition on context, temporal action, and deontic obligations in agent interoperability |
 | `public/src/i18n.js` | Languages and how the page is translated |
 | `public/src/i18n/` | One catalogue per language, keyed by the English text |
 | `public/src/prefs.js` | Applies the saved theme and language before first paint |
@@ -34,9 +35,11 @@ npm start                                             # http://localhost:8787
 | [`formal/`](formal/README.md) | The context algebra and circle entry in Lean, with a guide to their theorems |
 | [`spec/`](spec/principles.md) | The design: [principles](spec/principles.md), [reports](spec/report.md), [entry](spec/entry.md), [delegation](spec/delegation.md), [resolution](spec/resolution.md), [terms](spec/terms.md) |
 | [Objective intake](spec/intake/README.md) | Draft standard, reference processor, and synthetic School Ops and wuḍūʾ cases |
+| [Interoperability verification](spec/verification.md) | Draft model, Islamic-sciences comparisons, scenario families, and verification claims |
 | `spec/federation/` | Draft contracts for exchange over Iroh, [unsigned](spec/federation/draft-0.md) and [signed](spec/federation/signed-draft-2.md), with test vectors and reference decoders |
 | [`docs/obligations.md`](docs/obligations.md) | What must be proved, what is, and the order of work |
 | [`docs/decisions.md`](docs/decisions.md) | What is settled, what is open and who decides, and where the page differs from the design |
+| [ADR 0001](docs/adr/0001-protocol-verification.md) | Proposed verification toolchain, alternatives, trade-offs, and evaluation criteria |
 | [`docs/research.md`](docs/research.md), [`docs/gate-audit.md`](docs/gate-audit.md) | Sources and theories compared; findings on the gate in biz-kit |
 
 `public/src/report.js` illustrates the proposed report design. It isn't the protocol: isnāds,

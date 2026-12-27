@@ -2,6 +2,7 @@
 export default {
   'Objective Intake Draft': 'مقاصد درج کرنے کا مسودہ',
   'Mathematics and Fiqh': 'ریاضی اور فقہ',
+  'Protocol Verification': 'پروٹوکول کی تصدیق',
   'Skip to main content':
     'مرکزی مواد پر جائیں',
   'Verify':

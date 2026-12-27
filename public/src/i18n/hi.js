@@ -2,6 +2,7 @@
 export default {
   'Objective Intake Draft': 'उद्देश्य दर्ज करने का मसौदा',
   'Mathematics and Fiqh': 'गणित और फ़िक़्ह',
+  'Protocol Verification': 'प्रोटोकॉल का सत्यापन',
   'Skip to main content':
     'सीधे मुख्य सामग्री पर जाएँ',
   'Verify':

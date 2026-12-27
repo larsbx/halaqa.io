@@ -2,6 +2,7 @@
 export default {
   'Objective Intake Draft': 'উদ্দেশ্য নথিভুক্তির খসড়া',
   'Mathematics and Fiqh': 'গণিত ও ফিকহ',
+  'Protocol Verification': 'প্রোটোকল যাচাই',
   'Skip to main content':
     'মূল অংশে যান',
   'Verify':

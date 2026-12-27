@@ -2,6 +2,7 @@
 export default {
   'Objective Intake Draft': 'مسودة تحديد الأهداف',
   'Mathematics and Fiqh': 'الرياضيات والفقه',
+  'Protocol Verification': 'التحقق من البروتوكول',
   'Skip to main content':
     'انتقل إلى المحتوى الرئيسي',
   'Verify':

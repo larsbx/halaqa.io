@@ -107,3 +107,25 @@ test('the mathematics and fiqh draft connects the research and intake pages to i
     assert.ok(document.getElementById(anchor), anchor);
   }
 });
+
+test('the interoperability draft is reachable and links its abstractions and methods to their sources', () => {
+  const path = '/protocol-verification.html';
+  for (const source of ['index', 'objective-intake', 'mathematics-and-fiqh']) {
+    const { document } = parseHTML(read(`public/${source}.html`));
+    assert.ok(document.querySelector(`a[href="${path}"]`), source);
+  }
+
+  const { document } = parseHTML(read(`public${path}`));
+  assert.match(document.querySelector('h1').parentElement.textContent, /Research draft/i);
+  assert.ok(document.querySelector('[aria-labelledby=abstractions] tbody tr'));
+  assert.ok(document.querySelector('[aria-labelledby=methods] tbody tr'));
+  for (const file of ['spec/verification.md', 'docs/adr/0001-protocol-verification.md']) {
+    assert.ok(document.querySelector(`a[href="https://github.com/larsbx/halaqa.io/blob/main/${file}"]`));
+  }
+  for (const link of document.querySelectorAll('a[href*="#"]')) {
+    const [page, anchor] = link.getAttribute('href').split('#');
+    if (page.includes('://')) continue;
+    const linked = page ? parseHTML(read(`public${page}`)).document : document;
+    assert.ok(linked.getElementById(anchor), link.getAttribute('href'));
+  }
+});

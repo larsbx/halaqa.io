@@ -46,6 +46,7 @@ charter empowers; *Sharīʿah authority* is a qualified, authorized scholar;
 | Q16 | How do grades enter a decision, and which acts need more than an accepted report? | Sharīʿah authority |
 | Q17 | Who may vouch for whose key it is? | Governance |
 | Q18 | Which sources, values and tests are a circle's standards? | Governance and Sharīʿah authority |
+| Q19 | Which behavioral specification and verification toolchain should Halaqa adopt after the comparative evaluation? | Owner, after reviewing [ADR 0001](adr/0001-protocol-verification.md) |
 
 ### Normative topics
 

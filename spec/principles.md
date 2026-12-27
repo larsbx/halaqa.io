@@ -6,6 +6,11 @@ they are told, hold it to fixed shared standards and act within their authority.
 Everything in `spec/` is a proposal. It adopts no rule, grants no authority and
 supplies no ruling.
 
+The [interoperability verification chapter](verification.md) describes how
+these judgments can participate in a multi-agent behavioral model. It compares
+the functions of the abstractions with reasoning practices in Islamic sciences
+and records the scope of each proposed check.
+
 ## What the design holds to
 
 | # | Principle | Where |

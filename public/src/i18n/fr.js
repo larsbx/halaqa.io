@@ -2,6 +2,7 @@
 export default {
   'Objective Intake Draft': 'Projet de norme de recueil des objectifs',
   'Mathematics and Fiqh': 'Mathématiques et fiqh',
+  'Protocol Verification': 'Vérification du protocole',
   'Skip to main content':
     'Aller au contenu principal',
   'Verify':
