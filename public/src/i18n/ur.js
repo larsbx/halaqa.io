@@ -1,5 +1,6 @@
 // Urdu. Draft, awaiting review by a native speaker. Format: ../i18n.js
 export default {
+  'Objective Intake Draft': 'مقاصد درج کرنے کا مسودہ',
   'Skip to main content':
     'مرکزی مواد پر جائیں',
   'Verify':

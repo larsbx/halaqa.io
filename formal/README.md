@@ -27,4 +27,11 @@ LEAN_PATH=build lean -DwarningAsError=true formal/Entry.lean
 
 Labels such as `P1` and `C3` in the comments number the protocol's [proof obligations](../docs/obligations.md). "In this model" marks results that cover only part of one.
 
+[`ObjectiveIntake.lean`](ObjectiveIntake.lean) adds the typed proposal model and
+the laws for scoped links, substitution, fresh admission, exact reuse, point
+agreement, and satisfaction under renaming. [`ObjectiveIntakeCases.lean`](ObjectiveIntakeCases.lean)
+contains the School Ops and wuḍūʾ fixtures. The [intake draft](../public/standards/objective-intake-0.1.md#5-state-the-guarantee-for-reuse)
+names the theorem for each guarantee. The [replay instructions](../spec/intake/README.md)
+check that the reference processor and Lean agree on the three fixture rule projections.
+
 Licensed under [Apache 2.0](../LICENSE).

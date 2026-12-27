@@ -1,7 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
 import { existsSync, globSync, readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
+import { parseHTML } from 'linkedom';
 
 const root = join(import.meta.dirname, '..');
 const read = path => readFileSync(join(root, path), 'utf8');
@@ -56,4 +58,27 @@ test('obligation and decision ids are unique', () => {
     assert.ok(ids.length);
     assert.equal(new Set(ids).size, ids.length, path);
   }
+});
+
+test('objective intake exposition links from research and serves the exact draft', () => {
+  const landing = parseHTML(read('public/index.html')).document;
+  assert.ok(landing.querySelector('#research a[href="/objective-intake.html"]'));
+  const { document } = parseHTML(read('public/objective-intake.html'));
+  const theories = [...document.querySelectorAll('table tbody th[scope=row]')].map(el => el.textContent);
+  assert.deepEqual(theories, [
+    'Taxonomy', 'Classification', 'Type theory', 'Deontic logic', 'Context theory',
+    'Category theory', 'Sheaf theory', 'Institution theory',
+  ]);
+  const draft = document.querySelector('a[download]').getAttribute('href');
+  const standard = read(`public${draft}`);
+  assert.match(standard, /halaqa\.objective-intake\/0\.1/);
+  const digestFile = document.querySelector('a[href$=".sha256"]').getAttribute('href');
+  assert.equal(read(`public${digestFile}`), `${createHash('sha256').update(standard).digest('hex')}  ${draft.split('/').at(-1)}\n`);
+  const proofSection = standard.split('\n## 5. State the guarantee for reuse\n')[1].split('\n## 6.')[0];
+  const guarantees = proofSection.split('\n').filter(line => line.startsWith('|'));
+  const declared = guarantees.slice(2).flatMap(line => names(line.split('|').at(-2)));
+  assert.ok(declared.length >= 10);
+  const lean = read('formal/ObjectiveIntake.lean') + read('formal/ObjectiveIntakeCases.lean');
+  const definitions = new Set(all(lean, /^(?:@\[simp\] )?(?:def|inductive|theorem) ([\w.]+)/gm));
+  for (const name of declared) assert.ok(definitions.has(name), name);
 });
