@@ -86,6 +86,10 @@ them.
 | Translation and scope | Vary the destination standard, the translated proposition, and the availability of admission evidence independently. | Accept a justified translation or report the relevant mismatch. Verify reuse only for a summary that preserves the answer. Check P5 and P10. |
 | Duty with restricted means | Trigger a review duty, then make its ordinary way of responding unavailable. Vary the adopted rule for escalation or suspension. | Keep the duty, the allowed means, and the consequence of nondischarge distinct. Check F1 and F2. |
 
+The [cross-circle pilot](../formal/interop/README.md) exercises a single
+report and reviewer across two destination contexts. Its verification
+record states the bounds and the assumptions for that slice.
+
 For each check retain the exact model and property, the tool and version, the
 finite scope and depth if applicable, the assumptions, the result, and any
 counterexample or conformance trace. Use a witness that reaches the triggering
