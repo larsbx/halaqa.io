@@ -78,16 +78,27 @@ def test_source(scenarios, checkpoints):
     return "\n".join([*definitions, "}", ""])
 
 
-def main():
-    scenarios = json.loads((HERE / "scenarios.json").read_text(encoding="utf-8"))
+def lean_result(*args, given=None):
     lean = os.environ.get("LEAN", "lean")
-    quint = os.environ.get("QUINT", "quint")
     result = subprocess.run(
-        [lean, "-DwarningAsError=true", "--run", str(ROOT / "formal/CrossCircleCases.lean")],
-        cwd=ROOT, input=json.dumps([s["events"] for s in scenarios]),
-        text=True, stdout=subprocess.PIPE, check=True
+        [lean, "-DwarningAsError=true", "--run", str(ROOT / "formal/CrossCircleCases.lean"), *args],
+        cwd=ROOT, input=given, text=True, stdout=subprocess.PIPE, check=True
     )
-    checkpoints = json.loads(result.stdout)
+    return json.loads(result.stdout)
+
+
+def load_scenarios():
+    return json.loads((HERE / "scenarios.json").read_text(encoding="utf-8"))
+
+
+def lean_checkpoints(scenarios):
+    return lean_result(given=json.dumps([s["events"] for s in scenarios]))
+
+
+def main():
+    scenarios = load_scenarios()
+    quint = os.environ.get("QUINT", "quint")
+    checkpoints = lean_checkpoints(scenarios)
     with TemporaryDirectory(prefix="halaqa-replay-") as directory:
         target = Path(directory)
         shutil.copyfile(HERE / "cross_circle.qnt", target / "cross_circle.qnt")

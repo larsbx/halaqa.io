@@ -94,8 +94,12 @@ def fromInput (input : String) : Except String Json := do
 
 end Halaqa.CrossCircle.Cases
 
-def main : IO Unit := do
-  let input ← (← IO.getStdin).readToEnd
-  match Halaqa.CrossCircle.Cases.fromInput input with
-  | .ok result => IO.println result.compress
-  | .error reason => throw (IO.userError reason)
+def main (args : List String) : IO Unit := do
+  match args with
+  | ["--initial"] => IO.println (Halaqa.CrossCircle.Cases.stateJson Halaqa.CrossCircle.initial).compress
+  | [] =>
+      let input ← (← IO.getStdin).readToEnd
+      match Halaqa.CrossCircle.Cases.fromInput input with
+      | .ok result => IO.println result.compress
+      | .error reason => throw (IO.userError reason)
+  | _ => throw (IO.userError "Usage: CrossCircleCases [--initial]")

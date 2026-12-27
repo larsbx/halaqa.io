@@ -37,5 +37,7 @@ check that the reference processor and Lean agree on the three fixture rule proj
 The [cross-circle pilot](interop/README.md) pairs `CrossCircle.lean` with
 an executable Quint model. It records which properties have Lean proofs,
 which behaviors TLC and Apalache checked, and what the shared replay compares.
+`CrossCircleProgress.lean` proves eventual disposition under the pilot's
+explicit service schedule assumption.
 
 Licensed under [Apache 2.0](../LICENSE).
