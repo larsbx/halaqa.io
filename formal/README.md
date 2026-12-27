@@ -40,4 +40,10 @@ which behaviors TLC and Apalache checked, and what the shared replay compares.
 `CrossCircleProgress.lean` proves eventual disposition under the pilot's
 explicit service schedule assumption.
 
+[PassiveBarrierReview.lean](PassiveBarrierReview.lean) replays a disputed
+source combination and checks what changes when a summary forgets the
+barrier in a synthetic wuḍūʾ fixture. The [source note and replay
+instructions](../spec/intake/hanbali-passive-barrier.md) pin the attributed
+readings and the open review question.
+
 Licensed under [Apache 2.0](../LICENSE).
