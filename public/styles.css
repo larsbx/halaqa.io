@@ -241,6 +241,7 @@ footer{padding:var(--gutter);background:light-dark(#16201f,#0b100f);color:#fefef
 .intake-cases .columns p{font-size:18px}
 .theory-map .window{font-size:17px}
 .theory-map tbody th{width:26%;white-space:normal}
+.theory-detail>.window{margin:8px 10px 12px 4px}
 .theory-sources{display:grid;gap:12px;padding-inline-start:1.2em;max-width:75ch}
 @media(max-width:600px){
   .intake-comparison tbody th{font-size:19px}

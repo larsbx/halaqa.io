@@ -92,9 +92,16 @@ test('the mathematics and fiqh draft connects the research and intake pages to i
 
   const { document } = parseHTML(read(`public${path}`));
   assert.match(document.querySelector('h1').parentElement.textContent, /Research draft/i);
-  const rows = [...document.querySelectorAll('tbody th[scope=row] a')];
+  const rows = [...document.querySelectorAll('[aria-labelledby=map] tbody th[scope=row] a')];
   assert.deepEqual(rows.map(link => link.getAttribute('href')),
     ['#types', '#categories', '#sheaves', '#institutions']);
+  const extensions = [...document.querySelectorAll('[aria-labelledby=expanded-map] details')];
+  assert.deepEqual(extensions.map(section => section.id),
+    ['extended-sheaves', 'extended-categories', 'extended-types', 'extended-context', 'extended-decisions']);
+  for (const section of extensions) {
+    assert.ok(section.querySelector('summary').textContent.trim(), section.id);
+    assert.ok(section.querySelector('tbody th[scope=row]'), section.id);
+  }
   for (const link of document.querySelectorAll('a[href^="#"]')) {
     const anchor = link.getAttribute('href').slice(1);
     assert.ok(document.getElementById(anchor), anchor);
