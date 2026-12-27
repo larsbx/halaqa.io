@@ -2,6 +2,7 @@
 export default {
   'Objective Intake Draft': 'Hedefleri Kayda Alma Taslağı',
   'Mathematics and Fiqh': 'Matematik ve Fıkıh',
+  'Protocol Verification': 'Protokol Doğrulama',
   'Skip to main content':
     'Ana içeriğe geç',
   'Verify':

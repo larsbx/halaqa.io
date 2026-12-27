@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en" data-reference-language="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Protocol Verification · Halaqa</title>
+<meta name="description" content="A Halaqa research draft on context, deontic obligations, and temporal action in agent interoperability, with comparisons to Islamic legal and textual reasoning.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/styles.css">
+<script src="/src/prefs.js"></script>
+</head>
+<body class="intake-page">
+<a class="skip" href="#main">Skip to main content</a>
+<header class="intake-header">
+  <a class="chip" href="/">Halaqa</a>
+  <nav aria-label="On this page">
+    <a class="chip" href="#abstractions">Abstractions</a>
+    <a class="chip" href="#temporal-action">Action</a>
+    <a class="chip" href="#methods">Methods</a>
+  </nav>
+</header>
+<main id="main" tabindex="-1">
+  <section class="intake-intro">
+    <p>Research draft for specialist review</p>
+    <h1>Verifying agent protocols</h1>
+    <p class="intake-lede">An agent may have a duty to respond, authority to send a summary, and no authority to forward the report. How do those judgments change as events unfold?</p>
+    <p>Halaqa studies the functions that context, evidence, and deontic judgments perform in agent interoperability. These comparisons examine related functions in uṣūl al-fiqh, ḥadīth criticism, and tafsīr. Verification tools then help state those functions precisely and check how they interact.</p>
+    <p><a href="https://github.com/larsbx/halaqa.io/blob/main/spec/verification.md">Protocol chapter</a> · <a href="https://github.com/larsbx/halaqa.io/blob/main/docs/adr/0001-protocol-verification.md">Architecture decision record</a> · <a href="/mathematics-and-fiqh.html">Mathematics and fiqh</a></p>
+  </section>
+
+  <section class="intake-comparison theory-map" aria-labelledby="abstractions">
+    <div class="intake-prose">
+      <h2 id="abstractions">What does each abstraction do?</h2>
+      <p>Some functions already have explicit names in the Islamic sciences, such as an impediment or the discharge of a duty. A formal model can also make implicit distinctions explicit, such as the difference between a change of addressee and a change in the scope of a rule. <a href="/mathematics-and-fiqh.html#expanded-map">Classical terminology and sources</a></p>
+    </div>
+    <div class="window">
+      <table>
+        <caption class="sr">Formal operations and their counterparts in Islamic legal and textual reasoning</caption>
+        <thead><tr><th scope="col">Abstraction</th><th scope="col">Function in the model</th><th scope="col">Compare with</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Typed judgment and guard</th><td data-label="Function">State what kind of question is being asked and what must hold for a proposed judgment to apply.</td><td data-label="Compare with"><em>Sabab</em>, <em>sharṭ</em>, and <em>māniʿ</em> distinguish a cause, condition, and impediment. The model needs an interpretation of each before it can apply a rule. <a href="/mathematics-and-fiqh.html#types">Type theory</a></td></tr>
+          <tr><th scope="row">Context and transport</th><td data-label="Function">Track the facts and standards a judgment depends on. Check whether its grounds apply after changing the case or circle.</td><td data-label="Compare with"><em>Taḥqīq al-manāṭ</em> examines a rule's applicability in a case. <em>Qiyās</em> needs its own argument that the relevant effective cause applies to the new case. <a href="/mathematics-and-fiqh.html#categories">Maps and composition</a></td></tr>
+          <tr><th scope="row">Scope and local agreement</th><td data-label="Function">Restrict data to a smaller scope. When local assignments agree on the overlap, ask whether they combine uniquely.</td><td data-label="Compare with"><em>Takhṣīṣ</em> and <em>taqyīd</em> concern the reach of wording. <em>Jamʿ wa-tawfīq</em> can require choosing compatible interpretations before a gluing question is well posed. <a href="/mathematics-and-fiqh.html#sheaves">Restriction and gluing</a></td></tr>
+          <tr><th scope="row">Satisfaction under translation</th><td data-label="Function">Compare evaluating a translated claim with evaluating its original in the target model read back in the original vocabulary.</td><td data-label="Compare with">Comparing two schools or readings can expose a difference in interpretation. A preservation law applies to the particular translation and semantics specified. <a href="/mathematics-and-fiqh.html#institutions">Institution theory</a></td></tr>
+          <tr><th scope="row">Temporal action and discharge</th><td data-label="Function">Say which transition opens a duty, what counts as its fulfillment, and which later outcomes an execution guarantees.</td><td data-label="Compare with"><em>Farḍ ʿayn</em> and <em>farḍ kifāya</em> raise different questions about who bears a duty and whose performance suffices. <a href="#source-communal-duty">Al-Zarkashī on sufficient performance</a></td></tr>
+          <tr><th scope="row">Provenance and revision</th><td data-label="Function">Distinguish a new route of receipt from new independent evidence. Preserve which grounds supported an earlier judgment.</td><td data-label="Compare with"><em>Isnād</em> and <em>iʿtibār</em> concern transmission and corroboration. <em>Tarjīḥ</em> requires reasons for preferring evidence. <em>Istiṣḥāb</em> concerns continuity subject to a recognized defeater. <a href="/mathematics-and-fiqh.html#expanded-map">Transmission and defeasible reasoning</a></td></tr>
+          <tr><th scope="row">Occasion and discourse frame</th><td data-label="Function">Record historical occasion, interpretive scope, and speaker or addressee separately.</td><td data-label="Compare with"><em>Asbāb al-nuzūl</em> concern occasions of revelation. <em>ʿUmūm al-lafẓ</em> concerns the reach of general wording. <em>Iltifāt</em> can shift the active address. <a href="/mathematics-and-fiqh.html#source-zarkashi">Occasion and wording</a> · <a href="/mathematics-and-fiqh.html#source-iltifat">Rhetorical shifts</a></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="intake-prose" aria-labelledby="temporal-action">
+    <h2 id="temporal-action">A duty can persist through a change of state</h2>
+    <p>In a temporal model, an action relates the state before a step to the state after it. Receiving a report can add a record to the recipient's view. Admitting it as evidence is a separate step. A safety property can require every commitment step to have authority in its own pre-state. A progress property asks what eventually happens across the resulting sequence.</p>
+    <p>Imagine a circle that adopts a duty to review a report. It could assign a particular reviewer or define what counts as enough eligible reviewers acting. A temporal model distinguishes the event that triggers the duty, the acts that can discharge it, and any new duty triggered by a missed deadline. Al-Zarkashī’s discussion of <em>farḍ kifāya</em> raises a related question about when enough has been done to discharge an obligation shared by a group. The circle's adopted rule determines the modeled discharge conditions. <a href="#source-communal-duty">Source on communal discharge</a></p>
+    <p>A duty to review is a normative judgment about the current situation. A progress claim such as “every accepted review eventually reaches a disposition” describes executions of the modeled system. It can fail when reviewers have no opportunity to act. A progress proof therefore names whose availability, scheduling, and message delivery it assumes. The model can record a breach and apply a remedy when its adopted rule calls for one.</p>
+    <p>Temporal order has several meanings. An agent receiving a report later learns something at a later point in its own history. The report may describe an earlier event. Establishing the chronology and grounds for <em>naskh</em> in a source interpretation is a further evidentiary question. The model needs distinct events for receipt, admission, and any recognized change of what applies. <a href="#source-chronology">Source on chronology</a></p>
+  </section>
+
+  <section class="intake-comparison theory-map" aria-labelledby="methods">
+    <div class="intake-prose">
+      <h2 id="methods">What can each method establish?</h2>
+      <p>The same abstractions can be studied through proof, explored as a transition system, and compared against running agents. Each method gives a different kind of assurance. <a href="https://github.com/larsbx/halaqa.io/blob/main/docs/adr/0001-protocol-verification.md#options-and-trade-offs">Full toolchain comparison and trade-offs</a></p>
+    </div>
+    <div class="window">
+      <table>
+        <caption class="sr">Verification methods, strengths, and limits for interoperability</caption>
+        <thead><tr><th scope="col">Method</th><th scope="col">What it adds</th><th scope="col">Where the result stops</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Lean and mathlib</th><td data-label="Adds">Parameterized proofs of laws for authority, contextual transport, and gluing. Mathlib provides reusable mathematical constructions.</td><td data-label="Limits">A proof applies to its stated definitions and assumptions. A sheaf model needs an actual cover and a gluing proof.</td></tr>
+          <tr><th scope="row">Quint or TLA+</th><td data-label="Adds">A reusable behavioral description of agents and transitions. Agent choices, revocations, retries, and new evidence can be exercised in different orders.</td><td data-label="Limits">Halaqa supplies the meanings of its own duties, maps, and judgments. Separate behavioral and semantic descriptions need a correspondence.</td></tr>
+          <tr><th scope="row">TLC</th><td data-label="Adds">Reachable-state exploration for a fixed finite configuration, including progress checks and counterexample traces.</td><td data-label="Limits">The claim is scoped to the configuration and stated fairness assumptions. More participants and local histories can make exploration expensive.</td></tr>
+          <tr><th scope="row">Apalache</th><td data-label="Adds">Symbolic search through a specified step bound. Separate checks can test whether a supplied invariant starts true and is preserved by every step.</td><td data-label="Limits">The two checks have different claims. Bounded search covers its declared depth. Inductiveness can support arbitrary run length under the encoded assumptions.</td></tr>
+          <tr><th scope="row">Veil in Lean</th><td data-label="Adds">An alternative for exploring an executable protocol and doing automated and interactive proof within Lean.</td><td data-label="Limits">Its fit depends on whether it can express the scoped records and progress claims Halaqa needs.</td></tr>
+          <tr><th scope="row">Trace replay and refinement</th><td data-label="Adds">Replay compares actual agents or hosts with selected executions. A refinement proof relates concrete host behavior to the abstract protocol.</td><td data-label="Limits">Replay covers the cases exercised. Refinement depends on the model of the host and its environment.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="intake-prose" aria-labelledby="case">
+    <h2 id="case">Follow one report across two circles</h2>
+    <p>Circle A sends a report to Circle B. B verifies its origin and admits the premises its own standard supports. A reviewer owes a disposition and has authority to share a summary. The full report is outside the reviewer's disclosure grant.</p>
+    <p>Now a new qualifier arrives before the reviewer acts. A context check asks whether the old evidence view is still current. A deontic check asks whether the duty has changed and how it can be discharged. An authority check asks what may be sent. A temporal check explores both orders of arrival and commitment. A receipt preserves the grounds for an earlier effect.</p>
+    <p>Scholarly review asks whether those distinctions preserve the roles of application, corroboration, duty, and discharge in the cited traditions. Protocol verification asks whether the modeled events preserve the chosen distinctions under different schedules. Halaqa’s existing Lean results cover scoped evidence binding and satisfaction under guard renaming. The cross-circle behavior and its correspondence with real agents remain open. <a href="https://github.com/larsbx/halaqa.io/blob/main/formal/README.md">Existing Lean results</a> · <a href="https://github.com/larsbx/halaqa.io/blob/main/docs/obligations.md">Open proof obligations</a></p>
+  </section>
+
+  <section class="intake-prose" aria-labelledby="sources">
+    <h2 id="sources">Sources and further reading</h2>
+    <ul class="theory-sources">
+      <li id="source-communal-duty">Al-Zarkashī, <cite>al-Baḥr al-muḥīṭ</cite>, on when sufficient performance discharges a communal duty. <a href="https://www.islamweb.org/ar/library/content/35/143/%D8%A7%D9%84%D9%85%D8%B3%D8%A3%D9%84%D8%A9-%D8%A7%D9%84%D8%B3%D8%A7%D8%AF%D8%B3%D8%A9-%D9%8A%D8%B3%D9%82%D8%B7-%D9%81%D8%B1%D8%B6-%D8%A7%D9%84%D9%83%D9%81%D8%A7%D9%8A%D8%A9-%D8%A8%D9%85%D9%86-%D9%81%D8%B9%D9%84%D9%87-%D8%A3%D9%88%D9%84%D8%A7">Arabic text</a></li>
+      <li id="source-chronology">Al-Zarkashī, <cite>al-Burhān fī ʿulūm al-Qurʾān</cite>, on knowing the chronology of the abrogating and abrogated passages, quoting al-Bāqillānī. <a href="https://www.islamweb.net/ar/library/content/67/66/index.php?ID=67&amp;bk_no=67&amp;idfrom=56&amp;idto=56&amp;page=bookcontents_ver3">Arabic text</a></li>
+      <li>Classical sources for context, transmission, and interpretation, with the mathematical definitions used in the comparisons. <a href="/mathematics-and-fiqh.html#sources">Mathematics and fiqh bibliography</a></li>
+      <li>Specification, checking, and proof. <a href="https://lamport.azurewebsites.net/tla/tools.html">TLA+ tools</a> · <a href="https://quint.sh/docs/model-checkers">Quint backends</a> · <a href="https://apalache-mc.org/docs/apalache/running.html">Apalache checking modes</a> · <a href="https://lean-lang.org/use-cases/veil/">Veil in Lean</a></li>
+    </ul>
+  </section>
+</main>
+</body>
+</html>

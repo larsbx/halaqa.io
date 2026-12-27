@@ -2,6 +2,7 @@
 export default {
   'Objective Intake Draft': 'Draf Pencatatan Tujuan',
   'Mathematics and Fiqh': 'Matematika dan Fikih',
+  'Protocol Verification': 'Verifikasi Protokol',
   'Skip to main content':
     'Lompat ke isi utama',
   'Verify':
