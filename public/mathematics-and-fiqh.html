@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en" data-reference-language="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mathematics and Fiqh · Halaqa</title>
+<meta name="description" content="A Halaqa research draft comparing type theory, category theory, sheaves, and institutions with practices in Islamic legal scholarship.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/styles.css">
+<script src="/src/prefs.js"></script>
+</head>
+<body class="intake-page">
+<a class="skip" href="#main">Skip to main content</a>
+<header class="intake-header">
+  <a class="chip" href="/">Halaqa</a>
+  <nav aria-label="On this page">
+    <a class="chip" href="#map">Term map</a>
+    <a class="chip" href="#case">Wuḍūʾ case</a>
+    <a class="chip" href="#sources">Sources</a>
+  </nav>
+</header>
+<main id="main" tabindex="-1">
+  <section class="intake-intro">
+    <p>Research draft for specialist review</p>
+    <h1>Mathematics and fiqh</h1>
+    <p class="intake-lede">When can a judgment travel to a new case, when can local accounts be combined, and when does a translation preserve meaning?</p>
+    <p>Fiqh concerns practical rulings. <em>Uṣūl al-fiqh</em> studies how legal evidence supports those rulings. Halaqa uses four formal theories to compare the steps scholars take to apply a rule, relate accounts, or interpret evidence. Each comparison is a proposed model for review.</p>
+    <p><a href="/objective-intake.html">Read the objective intake draft</a></p>
+  </section>
+
+  <section class="intake-prose" aria-labelledby="case">
+    <h2 id="case">One touch, four questions</h2>
+    <p>Suppose a witness reports direct skin contact in a case about <em>wuḍūʾ</em> (ablution). A second report records intent. Which facts would a reviewer still need? In <cite>al-Mughnī</cite>, Ibn Qudāma describes the well-known view attributed to Aḥmad using the qualification <em>li-shahwa</em> (<span lang="ar" dir="rtl">لشهوة</span>, with desire) and discusses other views. Halaqa’s synthetic fixture records intent, felt pleasure, and <em>shahwa</em> at contact in separate fields. Its mixed cases stay in review when the last field is unrecorded. The fixture gives reviewers a way to ask whether those observations support the source’s qualification. <a href="https://babelmadina.com/livre/s_fmughni/172"><cite>Al-Mughnī</cite>, the discussion of contact with desire</a> · <a href="/objective-intake.html#cases">Halaqa’s fixtures</a></p>
+    <p>Type theory asks what kind of claim each report makes. Category theory asks what survives moving that claim to a specified case or vocabulary. Sheaf theory asks whether accounts of overlapping sets of cases fit together. Institution theory asks whether a claim holds under equivalent presentations of the same facts.</p>
+  </section>
+
+  <section class="intake-comparison theory-map" aria-labelledby="map">
+    <div class="intake-prose">
+      <h2 id="map">Which terms and practices line up?</h2>
+      <p>Start on either side of the table. The last column names the condition that makes each comparison useful in Halaqa.</p>
+    </div>
+    <div class="window">
+      <table>
+        <caption class="sr">Candidate correspondences between formal theories and Islamic legal scholarship</caption>
+        <thead><tr><th scope="col">Formal term</th><th scope="col">Islamic term or practice</th><th scope="col">What the model must account for</th></tr></thead>
+        <tbody>
+          <tr><th scope="row"><a href="#types">Type theory · judgment, dependent type</a></th><td data-label="Fiqh and uṣūl"><em>Ḥukm</em> (<span lang="ar" dir="rtl">حكم</span>, ruling) and <em>dalīl</em> (<span lang="ar" dir="rtl">دليل</span>, evidence or proof). Separate judgments about validity, normative rulings, and an agent’s authority in Halaqa.</td><td data-label="Model requirement">Make the premises a derivation needs explicit. A proof inside the model inherits the interpretation of those premises.</td></tr>
+          <tr><th scope="row"><a href="#categories">Category theory · object, map, composition</a></th><td data-label="Fiqh and uṣūl"><em>Taḥqīq al-manāṭ</em> (<span lang="ar" dir="rtl">تحقيق المناط</span>, determining whether an established rule applies in the case). Compare with <em>qiyās</em> (<span lang="ar" dir="rtl">قياس</span>, legal analogy).</td><td data-label="Model requirement">Specify admissible maps and what they preserve. Applying a rule in a case can require fresh evidence about that case.</td></tr>
+          <tr><th scope="row"><a href="#sheaves">Sheaf theory · restriction, overlap, gluing</a></th><td data-label="Fiqh and uṣūl"><em>Takhṣīṣ al-ʿāmm</em> (<span lang="ar" dir="rtl">تخصيص العام</span>, specifying the scope of general wording). Compare local accounts of a ruling while tracking <em>ikhtilāf</em> (<span lang="ar" dir="rtl">اختلاف</span>, scholarly disagreement).</td><td data-label="Model requirement">Define a common scope and what counts as a cover. Two local assignments must agree on each shared case before they can be combined into a single assignment.</td></tr>
+          <tr><th scope="row"><a href="#institutions">Institution theory · signature, model, satisfaction</a></th><td data-label="Fiqh and uṣūl">Compare how two presentations describe a case and its applicable evidence. School-specific readings of a <em>dalīl</em> can supply different interpretations.</td><td data-label="Model requirement">Translate the claim and read back the target interpretation in the source vocabulary. Both routes must give the same truth value. This is a proposed modeling practice without a single classical counterpart.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="intake-prose" aria-labelledby="types">
+    <h2 id="types">Type theory asks what can be claimed</h2>
+    <p>“The contact occurred” is an observation. “The contact meets this rule’s conditions” is a judgment under a profile. “This act is permissible” is a normative claim. A type records which sort of judgment is being made. A dependent type can also tie the claim to the particular case, as in “evidence of direct contact in this case,” so a witness for another case cannot fill that slot.</p>
+    <p>Halaqa’s Lean model indexes proposals by authorization, normative ruling, or validity. It uses separate result types. The uṣūl distinction between <em>ḥukm taklīfī</em> (<span lang="ar" dir="rtl">حكم تكليفي</span>, a ruling concerning conduct) and <em>ḥukm waḍʿī</em> (<span lang="ar" dir="rtl">حكم وضعي</span>, which includes such relations as cause, condition, and impediment) helps explain why the formal questions should be distinct. Agent authorization is a Halaqa protocol judgment of its own. <a href="#source-lean-types">Lean on dependent types</a> · <a href="#source-wadi">Source on <em>ḥukm waḍʿī</em></a></p>
+  </section>
+
+  <section class="intake-prose" aria-labelledby="categories">
+    <h2 id="categories">Category theory asks what survives a move</h2>
+    <p>Take vocabularies as objects and maps from old premise names to new names as arrows. Every vocabulary has an identity map. Renaming once and then again has the same effect as renaming by the composed map. Halaqa proves this for guards. It also proves that evaluating the renamed guard on target inputs gives the same result as evaluating the original on inputs pulled back by that map. If a map merges a condition and an impediment, the raw evaluation result still has its transport law, but validity of the renamed guard needs a separate check. <a href="#source-category">Category theory reference</a> · <a href="#source-halaqa">Lean model</a></p>
+    <p>Al-Shāṭibī’s treatment of <em>taḥqīq al-manāṭ</em> starts with a rule established by its proof and asks where it applies. This gives a concrete discipline for a proposed move from a general rule to a particular case. In <em>qiyās</em>, the jurist argues from an original case (<em>aṣl</em>, <span lang="ar" dir="rtl">أصل</span>) to a new one (<em>farʿ</em>, <span lang="ar" dir="rtl">فرع</span>) using a relevant effective cause (<em>ʿilla</em>, <span lang="ar" dir="rtl">علة</span>). A proposed composition of two such steps would need its own justification that the relevant ground survives and the destination meets the applicable conditions. The identity and composition laws for premise names establish a much narrower result. <a href="#source-shatibi">Al-Shāṭibī</a> · <a href="#source-qiyas">Source on <em>qiyās</em></a></p>
+    <p>In ḥadīth criticism, an <em>isnād</em> (<span lang="ar" dir="rtl">إسناد</span>, chain of transmission) suggests another model of a composable path. A path can record who transmits from whom. Ibn al-Ṣalāḥ’s criteria for a sound report go beyond continuity of that chain to include scrutiny of narrators and of the report itself. Concatenating recorded links supplies only the path. <a href="#source-hadith">Ibn al-Ṣalāḥ’s criteria</a></p>
+  </section>
+
+  <section class="intake-prose" aria-labelledby="sheaves">
+    <h2 id="sheaves">Sheaf theory asks whether accounts fit together</h2>
+    <p>Fix a profile and revision. A cover is a collection of sets of cases whose union is the scope being reviewed. A local assignment gives one result to each case in one of those sets. Restriction keeps only the results for a smaller set. A set-valued sheaf requires every family of local assignments that agrees on each overlap to have exactly one combined assignment on the covered scope. Restriction alone gives the starting structure, a presheaf, once restriction in stages agrees with restriction in one step. <a href="#source-sheaves">Stacks Project, sheaves</a></p>
+    <p>Suppose two reviewers report proposed validity results for overlapping sets of <em>wuḍūʾ</em> scenarios. If their assignments agree on every shared scenario, the combined table can use the value supplied by any reviewer covering each scenario. If they give opposite results for the same aligned scenario, a single-valued table extending both cannot exist. If the reports use different school profiles, keep the profile in the case key until there is a justified alignment. Scholarly disagreement can be represented explicitly by keeping each position and its source. <a href="#source-halaqa">Halaqa’s point-claim result</a></p>
+    <p><em>Takhṣīṣ</em> gives a point of comparison for scope. Ibn Qudāma discusses how particular evidence can delimit the reach of general wording. Mathematical restriction takes a smaller scope as given. Juristic specification supplies an argument for which scope the wording should have. Gluing a table of aligned results also leaves the admission of reports and the authority of a ruling to their own procedures. <a href="#source-takhsis">Ibn Qudāma on specification</a></p>
+  </section>
+
+  <section class="intake-prose" aria-labelledby="institutions">
+    <h2 id="institutions">Institution theory asks what a translation preserves</h2>
+    <p>A signature supplies symbols such as “direct contact.” A sentence uses those symbols. A model interprets them, and satisfaction says whether the sentence holds in the model. Under a signature map, translate sentences forward and read models back in the source vocabulary. The satisfaction condition says that the translated sentence holds in the target model exactly when the original holds in that model read back. <a href="#source-institutions">Goguen and Burstall on institutions</a></p>
+    <p>Consider renaming the atom for “direct skin contact” and evaluating it against the same observations under its new name. Lean verifies the satisfaction law for such Boolean guard translations. Substituting “touch with intent” for <em>li-shahwa</em> would demand a different justification. An unchanged sentence can also have different support under different school profiles, even when the profiles share its vocabulary. A translation of symbols leaves each profile’s accepted premises and rules of interpretation to be checked. <a href="#source-halaqa">Halaqa’s satisfaction theorem</a></p>
+  </section>
+
+  <section class="intake-prose" aria-labelledby="relationships">
+    <h2 id="relationships">What do the four accounts share?</h2>
+    <p>Category theory supplies a language for composing changes. The same vocabulary map can move a guard forward and read inputs back. Sheaves add a cover and a local-to-global law. Institutions add sentences, models, and a satisfaction law. Dependent types can express the judgments and state all of these laws in Lean. Expressing a law in a type leaves the proof of that law as its own task.</p>
+    <p>There is one exact correspondence in the simpler vocabulary question. A taxonomy ordered by specialization can be written as a category with one arrow from each narrower kind to each broader comparable kind. Those arrows encode the same order. Classifying a real event still requires deciding which kinds apply to it. The context record keeps track of which profile, revision, actor, action, and purpose the conclusion depends on. Reusing a decision on a shorter summary requires equal summaries to give equal decisions, as the intake draft’s School Ops fixture illustrates with consent at scheduling and consent at delivery. <a href="/objective-intake.html#guarantees">Intake guarantees</a> · <a href="/objective-intake.html#cases">School Ops fixture</a></p>
+  </section>
+
+  <section class="intake-prose" aria-labelledby="sources">
+    <h2 id="sources">Sources and formal results</h2>
+    <ul class="theory-sources">
+      <li id="source-shatibi">Al-Shāṭibī, <cite>al-Muwāfaqāt</cite>, Book of Ijtihād, first question, on determining the application of an established ruling. <a href="https://www.islamarchive.cc/ketab_content/915/p-2715">Arabic edition and contents</a> · <a href="https://maknoon.org/ai/view.php?bk=01_59225&amp;p=49">Definition quoted and discussed</a></li>
+      <li id="source-takhsis">Ibn Qudāma, <cite>Rawḍat al-nāẓir</cite>, discussion of particular evidence specifying general wording. <a href="https://islamicbook.ws/asol/rwdht-alnadhr-.pdf#page=106">Arabic text</a></li>
+      <li id="source-qiyas">The roles of original case, new case, and effective cause in legal analogy. <a href="https://www.cambridge.org/core/journals/journal-of-law-and-religion/article/islamic-normative-legal-theory-framework-and-applications/2FD4C0E512D8AABA4FD73EB15B8B4192"><cite>Islamic Normative Legal Theory</cite>, Journal of Law and Religion</a></li>
+      <li id="source-wadi">Egyptian Ministry of Awqaf, on cause, condition, and impediment. <a href="https://awkafonline.gov.eg/content-sections/111/2832/%D8%A7%D9%84%D8%AD%D9%83%D9%85-%D8%A7%D9%84%D9%88%D8%B6%D8%B9%D9%8A%D9%91"><cite lang="ar" dir="rtl">الحكم الوضعيّ</cite></a></li>
+      <li id="source-hadith">Ibn al-Ṣalāḥ’s definition of a sound report, quoted and commented on by al-ʿIrāqī. <a href="https://www.islamweb.net/ar/library/content/312/8/%D8%A7%D9%84%D9%86%D9%88%D8%B9-%D8%A7%D9%84%D8%A3%D9%88%D9%84-%D9%85%D9%86-%D8%A3%D9%86%D9%88%D8%A7%D8%B9-%D8%B9%D9%84%D9%88%D9%85-%D8%A7%D9%84%D8%AD%D8%AF%D9%8A%D8%AB-%D9%85%D8%B9%D8%B1%D9%81%D8%A9-%D8%A7%D9%84%D8%B5%D8%AD%D9%8A%D8%AD-%D9%85%D9%86-%D8%A7%D9%84%D8%AD%D8%AF%D9%8A%D8%AB"><cite>Al-Taqyīd wa-l-īḍāḥ</cite></a></li>
+      <li id="source-lean-types"><cite>Theorem Proving in Lean 4</cite>, <a href="https://lean-lang.org/theorem_proving_in_lean4/Dependent-Type-Theory/">Dependent Type Theory</a> and <a href="https://lean-lang.org/theorem_proving_in_lean4/Propositions-and-Proofs/">Propositions and Proofs</a>.</li>
+      <li id="source-category">Emily Riehl, <a href="https://math.jhu.edu/~eriehl/context/"><cite>Category Theory in Context</cite></a>, chapter 1.</li>
+      <li id="source-sheaves">The Stacks Project, <a href="https://stacks.math.columbia.edu/tag/006S">Sheaves on a space</a> and <a href="https://stacks.math.columbia.edu/tag/00VM">Sheaves on a site</a>.</li>
+      <li id="source-institutions">Joseph Goguen and Rod Burstall, <a href="https://www.lfcs.inf.ed.ac.uk/reports/90/ECS-LFCS-90-106/"><cite>Institutions: Abstract Model Theory for Specification and Programming</cite></a>.</li>
+      <li id="source-halaqa"><a href="https://github.com/larsbx/halaqa.io/blob/421bb13bba39d7f6f01b6b66d4fdf7dd7a1b3141/formal/ObjectiveIntake.lean">Halaqa’s Lean model</a>. See <code>Guard.rename_comp</code>, <code>Guard.resolve_rename</code>, <code>Guard.satisfaction_rename</code>, <code>point_claims_glue_iff</code>, and <code>point_glue_unique_on_coverage</code>. The last result gives uniqueness on the covered cases. Evidence-bearing receipts remain a separate proof obligation.</li>
+    </ul>
+  </section>
+</main>
+</body>
+</html>

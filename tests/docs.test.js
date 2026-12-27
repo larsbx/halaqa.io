@@ -82,3 +82,21 @@ test('objective intake exposition links from research and serves the exact draft
   const definitions = new Set(all(lean, /^(?:@\[simp\] )?(?:def|inductive|theorem) ([\w.]+)/gm));
   for (const name of declared) assert.ok(definitions.has(name), name);
 });
+
+test('the mathematics and fiqh draft connects the research and intake pages to its four comparisons', () => {
+  const path = '/mathematics-and-fiqh.html';
+  const landing = parseHTML(read('public/index.html')).document;
+  const intake = parseHTML(read('public/objective-intake.html')).document;
+  assert.ok(landing.querySelector(`#research a[href="${path}"]`));
+  assert.ok(intake.querySelector(`a[href="${path}"]`));
+
+  const { document } = parseHTML(read(`public${path}`));
+  assert.match(document.querySelector('h1').parentElement.textContent, /Research draft/i);
+  const rows = [...document.querySelectorAll('tbody th[scope=row] a')];
+  assert.deepEqual(rows.map(link => link.getAttribute('href')),
+    ['#types', '#categories', '#sheaves', '#institutions']);
+  for (const link of document.querySelectorAll('a[href^="#"]')) {
+    const anchor = link.getAttribute('href').slice(1);
+    assert.ok(document.getElementById(anchor), anchor);
+  }
+});

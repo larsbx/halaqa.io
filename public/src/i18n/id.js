@@ -1,6 +1,7 @@
 // Indonesian. Draft, awaiting review by a native speaker. Format: ../i18n.js
 export default {
   'Objective Intake Draft': 'Draf Pencatatan Tujuan',
+  'Mathematics and Fiqh': 'Matematika dan Fikih',
   'Skip to main content':
     'Lompat ke isi utama',
   'Verify':

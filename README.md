@@ -17,6 +17,7 @@ npm start                                             # http://localhost:8787
 | --- | --- |
 | `public/index.html` | Home page copy, in English |
 | [`public/objective-intake.html`](public/objective-intake.html) | The objective-intake exposition and comparison of theories |
+| [`public/mathematics-and-fiqh.html`](public/mathematics-and-fiqh.html) | Draft exposition comparing formal theories with terms and practices in Islamic legal scholarship |
 | `public/src/i18n.js` | Languages and how the page is translated |
 | `public/src/i18n/` | One catalogue per language, keyed by the English text |
 | `public/src/prefs.js` | Applies the saved theme and language before first paint |
@@ -58,7 +59,7 @@ Keep them in step, and don't publish details from private repositories here.
 
 Settings in the header switches the theme (device, light or dark) and the language: English, Arabic, Bengali, French, Hindi, Indonesian, Turkish or Urdu. Both choices stay in the browser's `localStorage`. `/?lang=ar` links to a language directly. Signup replies, the confirmation email and the confirm page follow it.
 
-English is the source. **When you change English copy on the home page, update that entry in every catalogue**: the English text is the key, and `npm test` lists what is missing or stale. `translate="no"` marks what stays as it is, such as code samples. `data-context` tells apart an English word that needs two translations. The objective-intake reference page is in English.
+English is the source. **When you change English copy on the home page, update that entry in every catalogue**: the English text is the key, and `npm test` lists what is missing or stale. `translate="no"` marks what stays as it is, such as code samples. `data-context` tells apart an English word that needs two translations. The reference pages are written in English and retain the browser’s saved theme.
 
 The translations are drafts, and the site says so. They need review by native speakers who know the fiqh and hadith terms.
 
