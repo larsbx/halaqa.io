@@ -1,6 +1,7 @@
 // French. Draft, awaiting review by a native speaker. Format: ../i18n.js
 export default {
   'Objective Intake Draft': 'Projet de norme de recueil des objectifs',
+  'Mathematics and Fiqh': 'Mathématiques et fiqh',
   'Skip to main content':
     'Aller au contenu principal',
   'Verify':

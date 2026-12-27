@@ -1,6 +1,7 @@
 // Turkish. Draft, awaiting review by a native speaker. Format: ../i18n.js
 export default {
   'Objective Intake Draft': 'Hedefleri Kayda Alma Taslağı',
+  'Mathematics and Fiqh': 'Matematik ve Fıkıh',
   'Skip to main content':
     'Ana içeriğe geç',
   'Verify':
