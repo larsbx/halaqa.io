@@ -64,8 +64,12 @@ than the one bearer represented here.
 | Lean 4.34.1 | The model compiled with warnings treated as errors. Axiom inspection of the core authority, rotation binding, and receipt endpoints reported only standard Lean axioms. |
 | Shared replay | Lean and Quint agreed on all 110 attempted steps across nine fixtures. |
 | TLC safety and temporal receipt presence | Complete reachable-state search. TLC generated 4,047 states, found 504 distinct states, and reported search depth 19 with an empty queue. All five invariants and `receiptsPersist` passed. |
+| Apalache 0.62.4 | Bounded symbolic check passed all five named invariants through eight transitions, including the initial state. The complete TLC run and the fixture that discharges in both epochs cover longer behavior. |
 | TLC reachability | Reached a discharge in each epoch with both receipts, referral without any effect, and a pending duty with contested evidence. |
 | TLC fault controls | Found counterexamples for stale commitment, commitment without authority, and discharge without a receipt. It also found a stuttering counterexample to unconditional progress. |
+
+The checks above used the Quint model with SHA-256
+`719a8cc3b2639ba6239f094277a7c18ea21071634d8ffe4a0287949fea00bae6`.
 
 The evidence in this pilot concerns the model and the fixture projections.
 Q19 remains open. F1, P6, P7, P9, and P10 have model evidence for the stated
