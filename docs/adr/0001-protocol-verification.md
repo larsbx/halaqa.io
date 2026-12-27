@@ -74,5 +74,9 @@ implementation verification remain open.
 The [pilot record](../../formal/interop/README.md) identifies the authority,
 evidence, and duty transitions exercised by the Lean and Quint versions.
 It gives the two checkers' scopes and the replay boundary between the models.
-Use it as evidence for the evaluation above. More participants, progress
-under approved fairness assumptions, and host refinement remain open.
+Use it as evidence for the evaluation above. The
+[scheduled pilot](../../formal/interop/README.md#progress-under-fair-service)
+proves disposition under weak fairness of an explicit review turn.
+Supporting that turn on a running host and extending it to more participants
+remain open. The [host replay note](../../formal/interop/README.md#host-replay-and-correspondence)
+records the verified overlap and the missing cross-circle interface.

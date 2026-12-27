@@ -71,11 +71,90 @@ than the one bearer represented here.
 The checks above used the Quint model with SHA-256
 `719a8cc3b2639ba6239f094277a7c18ea21071634d8ffe4a0287949fea00bae6`.
 
-The evidence in this pilot concerns the model and the fixture projections.
 Q19 remains open. F1, P6, P7, P9, and P10 have model evidence for the stated
-slice. F2 needs justified progress assumptions. F3 needs a general
-correspondence proof and a host adapter. See the
+slice. The progress theorem below addresses F2 under model-level scheduling
+assumptions. F3 still needs host correspondence. See the
 [proof obligations](../../docs/obligations.md).
+
+## Progress under fair service
+
+A review turn checks the **current** state when it is scheduled. When the
+summary is permitted it prepares that summary and commits it, with no
+interleaving between those two modeled events. When the summary is unavailable
+it takes the existing referral step. The turn takes one or two original
+model transitions, as `service_refines_events` proves. A host that yields
+between preparation and commitment would need its own scheduling model or
+transaction argument.
+
+Weak fairness here means that if the review turn stays enabled from a
+position onward, the scheduler eventually takes it. The model keeps a
+pending duty eligible for service even when its authority or evidence changes,
+because its next turn can choose referral. A destination rotation can also
+refer a pending first-epoch duty. The theorem
+`Schedule.eventual_disposition` proves that every pending duty of either
+epoch eventually becomes discharged or referred on a fair execution.
+Referral is a disposition for this liveness claim and remains distinct from
+fulfillment. Fair service supplies no real-time deadline or host guarantee.
+
+The [scheduled Quint model](cross_circle_progress.qnt) adds the same service
+turn to the original transitions. TLC checked progress under weak fairness,
+receipt presence, and six safety invariants over **504 distinct states**
+(4,207 generated, reported depth 17, empty queue). Examining the same model
+without fairness yielded a stuttering counterexample. The Lean theorem and
+the service bound compiled with warnings as errors. The axiom audit
+reported only standard Lean axioms.
+
+~~~sh
+lean -DwarningAsError=true -o "$LEAN_PATH/CrossCircleProgress.olean" formal/CrossCircleProgress.lean
+progress=formal/interop/cross_circle_progress.qnt
+quint verify "$progress" --backend=tlc --apalache-version=0.62.4 --step=scheduledStep \
+  --invariants admittedInContext authorityAtCommit freshAtCommit oneReceiptPerContext \
+    dutyMatchesReceipt serviceEnabledWhenPending --temporal=progressUnderFairService,receiptsPersist
+quint verify "$progress" --backend=tlc --apalache-version=0.62.4 --step=scheduledStep \
+  --no-invariant --temporal=eventualDisposition
+~~~
+
+The last command should report a temporal counterexample. The scheduled Quint
+model checked above has SHA-256
+`fa02cae759a6506d474e2c077ae42bc2bd7d715a053583d68a37fa43eeed54f7`.
+
+## Host replay and correspondence
+
+The available runtime exercised two actual MCP subprocesses with a
+disposable database and the synthetic single-circle relay. Five shared
+observables agreed with the cross-circle fixtures after projection: grant-backed
+permission, unresolved evidence, conflicting evidence, refusal after
+withdrawal, and preservation of one recorded effect on replay. An existing
+receipt returned by a retry was counted as an acknowledgement of the prior
+effect. The simulated inbox count provided the separate effect observation.
+
+The deployed viewer exposes replay results. The available single-circle MCP
+runtime supplies no independent cross-circle alignment, epoch rotation,
+summary-versus-full authorization, or discharge/referral observation. The
+nine full cross-circle traces therefore remain pending on a host that exposes
+those operations and their observed state. Neither the five shared
+comparisons nor the scheduler proof shows that a running host implements the
+full protocol or meets the fair-service assumption.
+
+[The capture checker](check_host_replay.py) compares a complete, independently
+collected host projection with the same Lean fixture evaluator. Supply a JSON
+object with `format: "halaqa.cross-circle.capture/1"`, a nonempty
+`hostRevision`, and `scenarios` in fixture order. Each scenario contains its
+`name`, its observed `initial` state, and `steps`. Each step contains its
+`event`, observed `accepted` and `state`, and observed `status`,
+`summaryAuth`, and `fullAuth`. The state projection matches
+[the Lean exporter](../CrossCircleCases.lean). Collect it from actual
+host observations under an identified adapter and revision.
+
+~~~sh
+python3 formal/interop/check_host_replay.py /path/to/observed-host-capture.json
+~~~
+
+A successful comparison checks finite trace correspondence for the captured
+cases. It requires the entire ordered suite, including refusals, initial
+state, and receipt history. General refinement still requires a mapping from
+concrete host steps and effects to model transitions, along with evidence
+that the host's scheduler implements the required service.
 
 ## Replay
 
