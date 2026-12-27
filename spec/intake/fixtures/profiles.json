@@ -1,0 +1,23 @@
+{
+  "profiles": [
+    {
+      "id": "school-ops",
+      "revision": "1",
+      "premises": [
+        "scheduled",
+        "grant-recorded",
+        "withdrawal-in-force"
+      ]
+    },
+    {
+      "id": "touch-study",
+      "revision": "1",
+      "premises": [
+        "touch",
+        "intent",
+        "felt-pleasure",
+        "concurrent-shahwa"
+      ]
+    }
+  ]
+}

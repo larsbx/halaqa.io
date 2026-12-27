@@ -15,7 +15,8 @@ npm start                                             # http://localhost:8787
 
 | Path | What it holds |
 | --- | --- |
-| `public/index.html` | All page copy, in English |
+| `public/index.html` | Home page copy, in English |
+| [`public/objective-intake.html`](public/objective-intake.html) | The objective-intake exposition and comparison of theories |
 | `public/src/i18n.js` | Languages and how the page is translated |
 | `public/src/i18n/` | One catalogue per language, keyed by the English text |
 | `public/src/prefs.js` | Applies the saved theme and language before first paint |
@@ -31,6 +32,7 @@ npm start                                             # http://localhost:8787
 | `migrations/` | Database schema |
 | [`formal/`](formal/README.md) | The context algebra and circle entry in Lean, with a guide to their theorems |
 | [`spec/`](spec/principles.md) | The design: [principles](spec/principles.md), [reports](spec/report.md), [entry](spec/entry.md), [delegation](spec/delegation.md), [resolution](spec/resolution.md), [terms](spec/terms.md) |
+| [Objective intake](spec/intake/README.md) | Draft standard, reference processor, and synthetic School Ops and wuḍūʾ cases |
 | `spec/federation/` | Draft contracts for exchange over Iroh, [unsigned](spec/federation/draft-0.md) and [signed](spec/federation/signed-draft-2.md), with test vectors and reference decoders |
 | [`docs/obligations.md`](docs/obligations.md) | What must be proved, what is, and the order of work |
 | [`docs/decisions.md`](docs/decisions.md) | What is settled, what is open and who decides, and where the page differs from the design |
@@ -56,7 +58,7 @@ Keep them in step, and don't publish details from private repositories here.
 
 Settings in the header switches the theme (device, light or dark) and the language: English, Arabic, Bengali, French, Hindi, Indonesian, Turkish or Urdu. Both choices stay in the browser's `localStorage`. `/?lang=ar` links to a language directly. Signup replies, the confirmation email and the confirm page follow it.
 
-English is the source. **When you change English copy, update that entry in every catalogue**: the English text is the key, and `npm test` lists what is missing or stale. `translate="no"` marks what stays as it is, such as code samples. `data-context` tells apart an English word that needs two translations.
+English is the source. **When you change English copy on the home page, update that entry in every catalogue**: the English text is the key, and `npm test` lists what is missing or stale. `translate="no"` marks what stays as it is, such as code samples. `data-context` tells apart an English word that needs two translations. The objective-intake reference page is in English.
 
 The translations are drafts, and the site says so. They need review by native speakers who know the fiqh and hadith terms.
 

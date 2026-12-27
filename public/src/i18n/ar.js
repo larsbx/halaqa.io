@@ -1,5 +1,6 @@
 // Arabic. Draft, awaiting review by a native speaker. Format: ../i18n.js
 export default {
+  'Objective Intake Draft': 'مسودة تحديد الأهداف',
   'Skip to main content':
     'انتقل إلى المحتوى الرئيسي',
   'Verify':

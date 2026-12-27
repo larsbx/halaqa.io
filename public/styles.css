@@ -222,3 +222,24 @@ footer{padding:var(--gutter);background:light-dark(#16201f,#0b100f);color:#fefef
   td[data-label]::before{content:attr(data-label) " "}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* Objective intake reference page */
+.intake-header{position:relative;align-items:center;height:auto;padding:8px var(--gutter);border-bottom:1px solid var(--ink);background:var(--paper)}
+.intake-header nav{width:auto;gap:4px}
+.intake-page main{display:grid;gap:clamp(48px,7vw,88px);padding-bottom:clamp(48px,7vw,88px)}
+.intake-intro{display:grid;justify-items:start;gap:18px;padding:clamp(40px,8vw,100px) var(--gutter);background:var(--field)}
+.intake-intro h1{font-size:clamp(46px,8vw,112px)}
+.intake-lede{max-width:35em;font-size:clamp(21px,2.4vw,32px)}
+.intake-prose,.intake-comparison{display:grid;gap:18px;width:min(100% - 2 * var(--gutter),1100px);margin-inline:auto}
+.intake-comparison .intake-prose{width:auto;margin:0}
+.intake-prose h2{font-size:clamp(32px,5vw,66px);text-wrap:pretty}
+.intake-prose p{max-width:70ch}
+.intake-comparison .window{font-family:var(--text)}
+.intake-comparison tbody th{font-weight:600}
+.intake-cases .columns{gap:24px}
+.intake-cases .columns>div>h3{margin-bottom:8px}
+.intake-cases .columns p{font-size:18px}
+@media(max-width:600px){
+  .intake-comparison tbody th{font-size:19px}
+  .intake-comparison td[data-label]::before{content:attr(data-label) " · ";font-weight:600}
+}

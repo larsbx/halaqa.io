@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en" data-reference-language="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Objective Intake · Halaqa</title>
+<meta name="description" content="Halaqa’s draft standard for turning documented instructions into typed objectives, concerns, and scoped rule proposals.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/styles.css">
+<script src="/src/prefs.js"></script>
+</head>
+<body class="intake-page">
+<a class="skip" href="#main">Skip to main content</a>
+<header class="intake-header">
+  <a class="chip" href="/">Halaqa</a>
+  <nav aria-label="On this page">
+    <a class="chip" href="#theories">Theories</a>
+    <a class="chip" href="#guarantees">Guarantees</a>
+    <a class="chip" href="#cases">Cases</a>
+  </nav>
+</header>
+<main id="main" tabindex="-1">
+  <section class="intake-intro">
+    <h1>Objective intake</h1>
+    <p class="intake-lede">Turn documented instructions into reviewable objectives, concerns, and rules scoped to a specific actor, action, and context.</p>
+    <p>The output is a candidate. The circle’s competent authority adopts rules separately.</p>
+    <p><a href="/standards/objective-intake-0.1.md" download>Download the draft standard, version 0.1</a> · <a href="/standards/objective-intake-0.1.sha256">SHA-256 digest</a></p>
+  </section>
+
+  <section class="intake-prose" aria-labelledby="input">
+    <h2 id="input">From clause to candidate</h2>
+    <p>Give each source clause an address and a proposed mapping. An objective records the intended outcome and a criterion. A concern records who is affected, what can go wrong, and which objectives are at risk. A rule links those concerns to conditions and impediments in a named scope. Every mapping retains its source reference. Unresolved clauses stay in a review queue.</p>
+    <p>In a reminder policy, learner follow-through is an objective. Missing support is a concern that informs the choice among authorized actions. Contact after consent is withdrawn is a guard. The rule gives that guard operational force by requiring current consent at delivery.</p>
+  </section>
+
+  <section class="intake-comparison" aria-labelledby="theories">
+    <div class="intake-prose">
+      <h2 id="theories">Which theory answers which question?</h2>
+      <p>Halaqa’s context theory ties these questions together. The intake standard gives each one its own record, operation, or proof obligation.</p>
+    </div>
+    <div class="window">
+      <table>
+        <caption class="sr">Theories and their roles in Halaqa</caption>
+        <thead><tr><th scope="col">Theory</th><th scope="col">Question</th><th scope="col">Role in Halaqa</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Taxonomy</th><td>What kinds can we name, and how are they related?</td><td data-label="In Halaqa">Act kinds, verdict vocabulary, and concern roles.</td></tr>
+          <tr><th scope="row">Classification</th><td>Which descriptions apply to this occurrence?</td><td data-label="In Halaqa">A proposed label or an evidence-supported classification under a profile.</td></tr>
+          <tr><th scope="row">Type theory</th><td>Which records and judgments are well formed?</td><td data-label="In Halaqa">Lean gives authorization, normative rulings, and validity distinct proposal types.</td></tr>
+          <tr><th scope="row">Deontic logic</th><td>What follows about obligation, permission, or prohibition?</td><td data-label="In Halaqa">Rules supply normative constraints and an explicit authorization gate for the scoped act.</td></tr>
+          <tr><th scope="row">Context theory</th><td>What does a result depend on, and what survives a change?</td><td data-label="In Halaqa">The inquiry binds scope and evidence. The factorization test checks whether a summary retains enough detail.</td></tr>
+          <tr><th scope="row">Category theory</th><td>Which maps compose, and what do they preserve?</td><td data-label="In Halaqa">Typed substitutions compose. Reindexing a guard and pulling back its inputs give the same result.</td></tr>
+          <tr><th scope="row">Sheaf theory</th><td>Can local views agree and combine over a cover?</td><td data-label="In Halaqa">Aligned point verdicts can combine when they agree on shared situations. Gluing evidence-bearing receipts remains open.</td></tr>
+          <tr><th scope="row">Institution theory</th><td>Does satisfaction survive a translation of vocabulary?</td><td data-label="In Halaqa">Lean checks this for Boolean guard renaming. A profile migration needs its own interpretation and admission proofs.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="intake-prose" aria-labelledby="guarantees">
+    <h2 id="guarantees">Which guarantees travel with a rule?</h2>
+    <p>A taxonomy ordered by specialization has the same order data as a category with one arrow for each comparable pair, directed from the narrower kind to the broader kind. The occurrence-to-kind judgment adds something new. Likewise, a presheaf of typed descriptions and its category of elements encode the same substitution data in different forms.</p>
+    <p>Other boundaries have their own tests. Substitution preserves a guard’s evaluation when its inputs are transported with it. Fresh admission checks whether the evidence view is current at the destination. Exact reuse tests whether equal summaries always give equal answers. Gluing tests overlap agreement. Satisfaction tests whether a translated sentence holds in the target model exactly when the original holds in its reduct.</p>
+    <p>At one scope and guard, the processor intersects the proposals’ answer sets across the whole group. Three proposals can agree in pairs and still have an empty common intersection. The review item keeps every contributing source. This check applies to identical guards. Overlap between different guards depends on the profile’s semantics.</p>
+    <p><a href="https://github.com/larsbx/halaqa.io/blob/main/formal/ObjectiveIntake.lean">Lean model and theorems</a> · <a href="https://stacks.math.columbia.edu/tag/00VM">Sheaves</a> · <a href="https://www.lfcs.inf.ed.ac.uk/reports/90/ECS-LFCS-90-106/">Institutions</a></p>
+  </section>
+
+  <section class="intake-prose intake-cases" aria-labelledby="cases">
+    <h2 id="cases">What the two fixtures check</h2>
+    <div class="columns">
+      <div class="wide">
+        <h3>School Ops</h3>
+        <p>Two reminders can have identical consent histories at scheduling and different decisions at delivery. A later withdrawal denies the synthetic delivery rule. An old evidence view is refused. Missing and contested evidence have different results.</p>
+      </div>
+      <div class="wide">
+        <h3>Wuḍūʾ</h3>
+        <p>The validity fixture records intent, felt pleasure, and concurrent <em>shahwa</em> separately. It leaves two mixed cases for review when the concurrent observation is missing. Differing verdicts on an aligned situation yield a gluing obstruction. These are synthetic tests of the intake model.</p>
+      </div>
+    </div>
+    <p>The Lean proofs cover the stated model. The reference processor checks annotated JSON. Source interpretation, adoption, and live authorization remain with the circle and its host.</p>
+  </section>
+</main>
+</body>
+</html>

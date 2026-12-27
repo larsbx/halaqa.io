@@ -1,5 +1,6 @@
 // Hindi. Draft, awaiting review by a native speaker. Format: ../i18n.js
 export default {
+  'Objective Intake Draft': 'उद्देश्य दर्ज करने का मसौदा',
   'Skip to main content':
     'सीधे मुख्य सामग्री पर जाएँ',
   'Verify':

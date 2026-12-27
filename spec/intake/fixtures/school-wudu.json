@@ -1,0 +1,262 @@
+{
+  "standard": "halaqa.objective-intake/0.1",
+  "documents": [
+    {
+      "id": "school",
+      "revision": "1",
+      "clauses": [
+        {
+          "id": "school-delivery",
+          "text": "The school-ops fixture applies at delivery.",
+          "kind": "context",
+          "mapping": {
+            "circle": "school-fixture",
+            "charter": "charter-1",
+            "profile": "school-ops",
+            "profile_revision": "1",
+            "actor": "tutor",
+            "action": "send-reminder",
+            "object": "check-in",
+            "purpose": "learner-support",
+            "phase": "delivery"
+          }
+        },
+        {
+          "id": "follow-through",
+          "text": "Help the learner follow through on the agreed check-in.",
+          "kind": "objective",
+          "mapping": {
+            "context": "school-delivery",
+            "aim": "Help the learner follow through",
+            "criterion": "Observe whether the agreed check-in is completed"
+          }
+        },
+        {
+          "id": "control-contact",
+          "text": "The learner controls whether the tutor may contact them.",
+          "kind": "objective",
+          "mapping": {
+            "context": "school-delivery",
+            "aim": "Respect control over contact",
+            "criterion": "Consent is current at delivery"
+          }
+        },
+        {
+          "id": "missed-support",
+          "text": "Omitting planned support can leave the learner without a reminder.",
+          "kind": "concern",
+          "mapping": {
+            "context": "school-delivery",
+            "affected": "learner",
+            "risk": "The learner misses planned support",
+            "exposure": "omission",
+            "objectives": [
+              "follow-through"
+            ],
+            "role": "informs"
+          }
+        },
+        {
+          "id": "contact-after-withdrawal",
+          "text": "Contact after withdrawal overrides the learner’s choice.",
+          "kind": "concern",
+          "mapping": {
+            "context": "school-delivery",
+            "affected": "learner",
+            "risk": "Contact overrides a withdrawal",
+            "exposure": "action",
+            "objectives": [
+              "control-contact"
+            ],
+            "role": "guards"
+          }
+        },
+        {
+          "id": "send-reminder",
+          "text": "Require current consent at delivery",
+          "kind": "rule",
+          "mapping": {
+            "context": "school-delivery",
+            "objectives": [
+              "follow-through",
+              "control-contact"
+            ],
+            "links": [
+              {
+                "concern": "missed-support",
+                "role": "informs"
+              },
+              {
+                "concern": "contact-after-withdrawal",
+                "role": "guards"
+              }
+            ],
+            "principle": "Require current consent at delivery",
+            "authority_refs": [
+              "synthetic-consent-policy"
+            ],
+            "deontic": {
+              "plane": "authorization",
+              "conditions": [
+                "scheduled",
+                "grant-recorded"
+              ],
+              "impediments": [
+                "withdrawal-in-force"
+              ]
+            }
+          }
+        },
+        {
+          "id": "school-live-authority",
+          "text": "The live authority and event ordering require review.",
+          "kind": "unresolved",
+          "mapping": {
+            "question": "Which School Ops record supplies current consent, and how are withdrawals ordered against delivery?"
+          }
+        }
+      ]
+    },
+    {
+      "id": "wudu",
+      "revision": "1",
+      "clauses": [
+        {
+          "id": "wudu-assessment",
+          "text": "The touch-study fixture applies at assessment.",
+          "kind": "context",
+          "mapping": {
+            "circle": "wudu-fixture",
+            "charter": "charter-1",
+            "profile": "touch-study",
+            "profile_revision": "1",
+            "actor": "reviewer",
+            "action": "assess-touch",
+            "object": "wudu",
+            "purpose": "source-review",
+            "phase": "assessment"
+          }
+        },
+        {
+          "id": "assess-touch",
+          "text": "Record whether touch affects existing wuḍūʾ in the fixture.",
+          "kind": "objective",
+          "mapping": {
+            "context": "wudu-assessment",
+            "aim": "Record the result under the fixture profile",
+            "criterion": "Record a validity finding when the scoped conditions are established"
+          }
+        },
+        {
+          "id": "keep-observations-distinct",
+          "text": "Record intent, pleasure and concurrent desire separately.",
+          "kind": "objective",
+          "mapping": {
+            "context": "wudu-assessment",
+            "aim": "Record intent, pleasure and concurrent desire separately",
+            "criterion": "Check that the three observations have distinct premise IDs"
+          }
+        },
+        {
+          "id": "conflation",
+          "text": "Intent or pleasure could be mistaken for concurrent desire.",
+          "kind": "concern",
+          "mapping": {
+            "context": "wudu-assessment",
+            "affected": "source-reviewer",
+            "risk": "Intent or pleasure could be mistaken for concurrent desire",
+            "exposure": "action",
+            "objectives": [
+              "assess-touch",
+              "keep-observations-distinct"
+            ],
+            "role": "guards"
+          }
+        },
+        {
+          "id": "touch-with-shahwa",
+          "text": "For this fixture, established concurrent desire triggers the nullifies branch.",
+          "kind": "rule",
+          "mapping": {
+            "context": "wudu-assessment",
+            "objectives": [
+              "assess-touch",
+              "keep-observations-distinct"
+            ],
+            "links": [
+              {
+                "concern": "conflation",
+                "role": "guards"
+              }
+            ],
+            "principle": "For this fixture, established concurrent desire triggers the nullifies branch.",
+            "authority_refs": [
+              "synthetic-touch-profile"
+            ],
+            "deontic": {
+              "plane": "validity",
+              "conditions": [
+                "touch",
+                "concurrent-shahwa"
+              ],
+              "impediments": [],
+              "verdicts": [
+                "nullifies"
+              ]
+            }
+          }
+        },
+        {
+          "id": "touch-without-shahwa",
+          "text": "For this fixture, established absence of concurrent desire selects the preserves branch.",
+          "kind": "rule",
+          "mapping": {
+            "context": "wudu-assessment",
+            "objectives": [
+              "assess-touch",
+              "keep-observations-distinct"
+            ],
+            "links": [
+              {
+                "concern": "conflation",
+                "role": "guards"
+              }
+            ],
+            "principle": "For this fixture, established absence of concurrent desire selects the preserves branch.",
+            "authority_refs": [
+              "synthetic-touch-profile"
+            ],
+            "deontic": {
+              "plane": "validity",
+              "conditions": [
+                "touch"
+              ],
+              "impediments": [
+                "concurrent-shahwa"
+              ],
+              "verdicts": [
+                "preserves"
+              ]
+            }
+          }
+        },
+        {
+          "id": "intent-without-pleasure",
+          "text": "Intent is present, pleasure is absent, and concurrent desire is unrecorded.",
+          "kind": "unresolved",
+          "mapping": {
+            "question": "What evidence, if any, establishes concurrent desire for this description?"
+          }
+        },
+        {
+          "id": "pleasure-without-intent",
+          "text": "Pleasure is present, intent is absent, and concurrent desire is unrecorded.",
+          "kind": "unresolved",
+          "mapping": {
+            "question": "What evidence, if any, establishes concurrent desire for this description?"
+          }
+        }
+      ]
+    }
+  ]
+}
