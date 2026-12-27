@@ -123,9 +123,15 @@ test('the interoperability draft is reachable and links its abstractions and met
     assert.ok(document.querySelector(`a[href="https://github.com/larsbx/halaqa.io/blob/main/${file}"]`));
   }
   for (const link of document.querySelectorAll('a[href*="#"]')) {
-    const [page, anchor] = link.getAttribute('href').split('#');
+    const href = link.getAttribute('href');
+    const [page, anchor] = href.split('#');
+    const repoDoc = page.match(/^https:\/\/github\.com\/larsbx\/halaqa\.io\/blob\/(?:main|[a-f0-9]{40})\/(.+\.md)$/);
+    if (repoDoc) {
+      assert.ok(anchors(repoDoc[1]).includes(anchor), href);
+      continue;
+    }
     if (page.includes('://')) continue;
     const linked = page ? parseHTML(read(`public${page}`)).document : document;
-    assert.ok(linked.getElementById(anchor), link.getAttribute('href'));
+    assert.ok(linked.getElementById(anchor), href);
   }
 });
