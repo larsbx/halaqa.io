@@ -17,6 +17,19 @@ def transport {Γ : C.Ctx} {A B : C.Hukm Γ} (eq : A = B)
     (term : C.Dalil Γ A) : C.Dalil Γ B :=
   cast (congrArg (C.Dalil Γ) eq) term
 
+/-- Transport changes the judgment index of a derivation. -/
+theorem transport_heq {Γ : C.Ctx} {A B : C.Hukm Γ} (eq : A = B)
+    (t : C.Dalil Γ A) : transport eq t ≍ t := by
+  cases eq
+  rfl
+
+/-- Iterated and composed term substitutions, with their respective indices. -/
+theorem substDalil_comp_heq {Θ Δ Γ : C.Ctx} {A : C.Hukm Γ}
+    (t : C.Dalil Γ A) (τ : C.Subst Δ Γ) (γ : C.Subst Θ Δ) :
+    C.substDalil (C.substDalil t τ) γ ≍ C.substDalil t (C.comp τ γ) :=
+  (heq_of_eq (C.substDalil_comp t τ γ).symm).trans
+    (transport_heq (C.substHukm_comp A τ γ) (C.substDalil t (C.comp τ γ)))
+
 private theorem transport_symm_cancel {Γ : C.Ctx} {A B : C.Hukm Γ}
     (eq : A = B) (term : C.Dalil Γ B) :
     transport eq (transport eq.symm term) = term := by
@@ -48,6 +61,18 @@ theorem p_liftSubst {Δ Γ : C.Ctx} {A : C.Hukm Γ} (γ : C.Subst Δ Γ) :
     C.comp (C.p (A := A)) (C.liftSubst (A := A) γ) =
       C.comp γ (C.p (A := C.substHukm A γ)) :=
   C.p_comp_extSubst (A := A) _ _
+
+/-- Pulling the generic witness along a lifted substitution recovers the
+generic witness in the refined extension. -/
+theorem q_liftSubst_heq {Δ Γ : C.Ctx} {A : C.Hukm Γ} (γ : C.Subst Δ Γ) :
+    C.substDalil (C.q (A := A)) (C.liftSubst (A := A) γ) ≍
+      C.q (A := C.substHukm A γ) := by
+  let p := C.p (A := C.substHukm A γ)
+  let q := C.q (A := C.substHukm A γ)
+  let eq := (C.substHukm_comp A γ p).symm
+  have beta := C.q_subst_extSubst (A := A) (C.comp γ p) (transport eq q)
+  exact ((transport_heq (C := C) _ _).symm.trans (heq_of_eq beta)).trans
+    (transport_heq eq q)
 
 def singleSubst (C : Halaqa.HanbaliCwF) {Γ : C.Ctx} {A : C.Hukm Γ} (a : C.Dalil Γ A) :
     C.Subst Γ (C.ext Γ A) :=
