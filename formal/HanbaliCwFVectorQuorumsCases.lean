@@ -34,7 +34,7 @@ def committee (n : Nat) : SufficiencyCriterion model terminal :=
   nAgentQuorumCriterion sums units membershipSums people n equalAgent distinctAgent
 
 def solo : Term terminal (committee 1).Qualified :=
-  ⟨fun _ => ⟨⟨2, ()⟩, ⟨(), ()⟩⟩, fun _ _ => ⟨⟨True.intro, True.intro⟩, ⟨True.intro, True.intro⟩⟩⟩
+  ⟨fun _ => ⟨⟨(2 : Fin 5), ()⟩, ⟨(), ()⟩⟩, fun _ _ => ⟨⟨True.intro, True.intro⟩, ⟨True.intro, True.intro⟩⟩⟩
 
 def repeated : Term terminal (AgentVec sums units people 2) :=
   AgentVec.cons sums units (n := 1) (person 0)
@@ -68,11 +68,11 @@ def fourQualified : Term terminal (committee 4).Qualified :=
         ⟨⟨True.intro, ⟨True.intro, True.intro⟩⟩,
           ⟨⟨True.intro, True.intro⟩, ⟨True.intro, True.intro⟩⟩⟩⟩⟩⟩
 
-def fourth_is_member : (committee 4).Member.Witness ⟨⟨(), fourQualified.val ()⟩, 3⟩ :=
+def fourth_is_member : (committee 4).Member.Witness ⟨⟨(), fourQualified.val ()⟩, (3 : Fin 5)⟩ :=
   .inr (.inr (.inr (.inl ⟨rfl⟩)))
 
 theorem unlisted_agent_has_no_membership
-    (membership : (committee 4).Member.Witness ⟨⟨(), fourQualified.val ()⟩, 4⟩) : False := by
+    (membership : (committee 4).Member.Witness ⟨⟨(), fourQualified.val ()⟩, (4 : Fin 5)⟩) : False := by
   change Sum (PLift ((4 : Fin 5) = 0)) (Sum (PLift ((4 : Fin 5) = 1))
     (Sum (PLift ((4 : Fin 5) = 2)) (Sum (PLift ((4 : Fin 5) = 3)) Empty))) at membership
   rcases membership with h | h | h | h | empty
