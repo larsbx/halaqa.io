@@ -34,6 +34,12 @@ def Duty.EvidenceType {Γ : C.Ctx} (D : Duty C Γ) (P : HanbaliPi C)
   | .fardAyn => P.pi D.Qualified D.Discharge
   | .fardKifayah => S.sigma D.Qualified D.Discharge
 
+theorem Duty.evidenceType_of_communal {Γ : C.Ctx} (D : Duty C Γ)
+    (P : HanbaliPi C) (S : HanbaliSigma C) (mode : D.mode = .fardKifayah) :
+    D.EvidenceType P S = S.sigma D.Qualified D.Discharge := by
+  unfold Duty.EvidenceType
+  rw [mode]
+
 abbrev Duty.Discharged {Γ : C.Ctx} (D : Duty C Γ) (P : HanbaliPi C)
     (S : HanbaliSigma C) := C.Dalil Γ (D.EvidenceType P S)
 
@@ -69,7 +75,7 @@ def fullDischargeReleasesAll {Γ : C.Ctx} {D : Duty C Γ} {rule : ReleaseRule D}
     exact .byDirect own.val own.property (P.app f own.val)
   | fardKifayah =>
     have d : C.Dalil Γ (S.sigma D.Qualified D.Discharge) :=
-      transport (by simp only [Duty.EvidenceType, mode]) ev
+      transport (D.evidenceType_of_communal P S mode) ev
     exact .byCommunal mode (coverage.communal mode x) d
 
 theorem individual_release_has_direct_evidence {Γ : C.Ctx} {D : Duty C Γ}
@@ -148,14 +154,14 @@ def Taayyun.communalToPromotedAyn {Γ : C.Ctx} {D : Duty C Γ}
     (P : HanbaliPi C) (S : HanbaliSigma C) (d : D.Discharged P S) :
     r.promoted.Discharged P S := by
   have ev : C.Dalil Γ (S.sigma D.Qualified D.Discharge) :=
-    transport (by simp only [Duty.EvidenceType, r.communal]) d
+    transport (D.evidenceType_of_communal P S r.communal) d
   exact communalToIndividualOfGeneric P S r.witness.unit r.witness.generic ev
 
 def Taayyun.promotedAynToCommunal {Γ : C.Ctx} {D : Duty C Γ}
     {adopted : {Δ : C.Ctx} → Duty C Δ → Prop} (r : Taayyun D adopted)
     (P : HanbaliPi C) (S : HanbaliSigma C) (f : r.promoted.Discharged P S) :
     D.Discharged P S :=
-  transport (by simp only [Duty.EvidenceType, r.communal])
+  transport (D.evidenceType_of_communal P S r.communal).symm
     (individualToCommunal P S r.witness.unit f)
 
 /-- Performance and uniqueness reindex structurally. Promotion at the new
