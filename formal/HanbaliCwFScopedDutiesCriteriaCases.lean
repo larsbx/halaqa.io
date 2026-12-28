@@ -85,7 +85,9 @@ def threshold : Judgment (extend terminal candidates) :=
   ⟨fun x => PLift (x.2 = (true, true)), fun _ _ => True⟩
 
 def participates : Judgment (extend (extend terminal candidates) (pull residents model.p)) :=
-  ⟨fun x => PLift ((if (x.2 : Bool) = true then x.1.2.2 else x.1.2.1) = true), fun _ _ => True⟩
+  ⟨fun x => PLift ((match (x.2 : Bool) with
+    | false => (x.1.2.1 : Bool)
+    | true => (x.1.2.2 : Bool)) = true), fun _ _ => True⟩
 
 def coalition : SufficiencyCriterion model terminal :=
   coalitionQuorumCriterion sums residents candidates threshold participates
