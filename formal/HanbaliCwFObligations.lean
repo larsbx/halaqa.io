@@ -23,6 +23,20 @@ private theorem transport_symm_cancel {Γ : C.Ctx} {A B : C.Hukm Γ}
   cases eq
   rfl
 
+private theorem transport_trans {Γ : C.Ctx} {A B D : C.Hukm Γ}
+    (ab : A = B) (bd : B = D) (t : C.Dalil Γ A) :
+    transport (ab.trans bd) t = transport bd (transport ab t) := by
+  cases ab
+  cases bd
+  rfl
+
+private theorem transport_substDalil {Δ Γ : C.Ctx} {A : C.Hukm Γ}
+    (a : C.Dalil Γ A) {γ δ : C.Subst Δ Γ} (eq : γ = δ) :
+    transport (congrArg (fun ρ => C.substHukm A ρ) eq) (C.substDalil a γ) =
+      C.substDalil a δ := by
+  cases eq
+  rfl
+
 def liftSubst (C : Halaqa.HanbaliCwF) {Δ Γ : C.Ctx} {A : C.Hukm Γ} (γ : C.Subst Δ Γ) :
     C.Subst (C.ext Δ (C.substHukm A γ)) (C.ext Γ A) :=
   C.extSubst (A := A) (C.comp γ (C.p (A := C.substHukm A γ)))
@@ -54,6 +68,20 @@ structure HanbaliPi (C : Halaqa.HanbaliCwF) where
     (b : C.Dalil (C.ext Γ A) B),
     transport (pi_subst γ A B) (C.substDalil (lam b) γ) =
       lam (C.substDalil b (C.liftSubst (A := A) γ))
+
+/-- Evaluation inherits substitution stability from abstraction and its inverse laws. -/
+theorem HanbaliPi.eval_subst (P : HanbaliPi C) {Δ Γ : C.Ctx}
+    (γ : C.Subst Δ Γ) {A : C.Hukm Γ} {B : C.Hukm (C.ext Γ A)}
+    (f : C.Dalil Γ (P.pi A B)) :
+    P.eval (transport (P.pi_subst γ A B) (C.substDalil f γ)) =
+      C.substDalil (P.eval f) (C.liftSubst (A := A) γ) := by
+  calc
+    _ = P.eval (transport (P.pi_subst γ A B) (C.substDalil (P.lam (P.eval f)) γ)) :=
+      congrArg (fun t => P.eval (transport (P.pi_subst γ A B) (C.substDalil t γ)))
+        (P.eta f).symm
+    _ = P.eval (P.lam (C.substDalil (P.eval f) (C.liftSubst (A := A) γ))) :=
+      congrArg (fun t => P.eval t) (P.lam_subst γ (P.eval f))
+    _ = _ := P.beta _
 
 def HanbaliPi.app (P : HanbaliPi C) {Γ : C.Ctx} {A : C.Hukm Γ}
     {B : C.Hukm (C.ext Γ A)} (f : C.Dalil Γ (P.pi A B)) (a : C.Dalil Γ A) :
@@ -100,6 +128,29 @@ def StableUnique {Γ : C.Ctx} {A : C.Hukm Γ} (a : C.Dalil Γ A) : Prop :=
   ∀ {Δ : C.Ctx} (γ : C.Subst Δ Γ) (t : C.Dalil Δ (C.substHukm A γ)),
     t = C.substDalil a γ
 
+/-- Testing the generic witness suffices for uniqueness after every refinement. -/
+theorem stableUnique_iff_generic {Γ : C.Ctx} {A : C.Hukm Γ} (a : C.Dalil Γ A) :
+    StableUnique a ↔ C.q (A := A) = C.substDalil a C.p := by
+  constructor
+  · intro unique
+    exact unique C.p C.q
+  · intro generic Δ γ t
+    let s := C.extSubst (A := A) γ t
+    have hp : C.comp C.p s = γ := C.p_comp_extSubst (A := A) γ t
+    have hcomp := C.substHukm_comp A C.p s
+    let eq := hcomp.symm.trans (congrArg (fun ρ => C.substHukm A ρ) hp)
+    have reindex : transport hcomp (C.substDalil a (C.comp C.p s)) =
+        C.substDalil (C.substDalil a C.p) s :=
+      C.substDalil_comp a C.p s
+    calc
+      t = transport eq (C.substDalil C.q s) := (C.q_subst_extSubst (A := A) γ t).symm
+      _ = transport eq (C.substDalil (C.substDalil a C.p) s) :=
+        congrArg (fun b => transport eq (C.substDalil b s)) generic
+      _ = C.substDalil a γ := by
+        dsimp only [eq]
+        rw [transport_trans, ← reindex, transport_symm_cancel]
+        exact transport_substDalil a hp
+
 private theorem factor_of_stableUnique {Γ Δ : C.Ctx} {A : C.Hukm Γ}
     {a : C.Dalil Γ A} (unique : StableUnique a) (s : C.Subst Δ (C.ext Γ A)) :
     s = C.extSubst (A := A) (C.comp C.p s) (C.substDalil a (C.comp C.p s)) := by
@@ -116,6 +167,11 @@ theorem single_comp_p_of_stableUnique {Γ : C.Ctx} {A : C.Hukm Γ}
   exact (factor_of_stableUnique unique _).trans
     ((congrArg (fun γ => C.extSubst (A := A) γ (C.substDalil a γ)) h).trans
       (factor_of_stableUnique unique _).symm)
+
+theorem single_comp_p_of_generic {Γ : C.Ctx} {A : C.Hukm Γ}
+    {a : C.Dalil Γ A} (generic : C.q (A := A) = C.substDalil a C.p) :
+    C.comp (C.singleSubst a) C.p = C.id (C.ext Γ A) :=
+  single_comp_p_of_stableUnique ((stableUnique_iff_generic a).mpr generic)
 
 theorem witness_eq_of_stableUnique {Γ : C.Ctx} {A : C.Hukm Γ}
     {a : C.Dalil Γ A} (unique : StableUnique a) (t : C.Dalil Γ A) : t = a := by
@@ -141,6 +197,13 @@ def communalToIndividual (P : HanbaliPi C) (S : HanbaliSigma C)
       ((congrArg (fun γ => C.substHukm B γ) (single_comp_p_of_stableUnique unique)).trans
         (C.substHukm_id B))
   exact P.lam (transport eq (C.substDalil b p))
+
+/-- The generic equation supplies the full uniqueness premise of discharge. -/
+def communalToIndividualOfGeneric (P : HanbaliPi C) (S : HanbaliSigma C)
+    {Γ : C.Ctx} {A : C.Hukm Γ} {B : C.Hukm (C.ext Γ A)}
+    (a : C.Dalil Γ A) (generic : C.q (A := A) = C.substDalil a C.p)
+    (witness : C.Dalil Γ (S.sigma A B)) : C.Dalil Γ (P.pi A B) :=
+  communalToIndividual P S a ((stableUnique_iff_generic a).mpr generic) witness
 
 def individualToCommunal (P : HanbaliPi C) (S : HanbaliSigma C)
     {Γ : C.Ctx} {A : C.Hukm Γ} {B : C.Hukm (C.ext Γ A)}
