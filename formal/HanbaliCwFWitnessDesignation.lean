@@ -95,7 +95,7 @@ def Designation.performanceOfActive {Γ : C.Ctx} {D : Duty C Γ} (seat : Designa
   have index : C.substHukm (C.substHukm B projection) s = B :=
     (C.substHukm_comp B projection s).symm.trans
       ((congrArg (C.substHukm B) (p_singleSubst (U.tt (Γ := Γ)))).trans (C.substHukm_id B))
-  exact transport index (P.app (A := U.unit) (B := C.substHukm B q) f U.tt)
+  exact transport index (P.app (A := U.unit) (B := C.substHukm B projection) f U.tt)
 
 def RulingBasis.activeToCommunal {Γ : C.Ctx} {D : Duty C Γ} (basis : RulingBasis D)
     (U : UnitStructure C) (P : HanbaliPi C) (S : HanbaliSigma C)
