@@ -44,8 +44,7 @@ def model : Halaqa.HanbaliCwF where
   asl := terminal
   toAsl := fun _ => ⟨fun _ => (), fun _ _ => True.intro⟩
   toAsl_uniq := fun f => Subtype.ext (funext fun x => by
-    change (f.val x : Unit) = ()
-    exact Subsingleton.elim _ _)
+    exact @Subsingleton.elim Unit inferInstance (f.val x) ())
   Hukm := Judgment
   Dalil := Term
   substHukm := pull
