@@ -46,7 +46,7 @@ def coverage : FullReleaseCoverage release where
 
 def directEvidence :
     (unit : issued.activeDuty.Unit) ×
-      { e : issued.activeDuty.Performance unit // release.direct sole unit } :=
+      { _e : issued.activeDuty.Performance unit // release.direct sole unit } :=
   issued.extractDirectDischarge (fullDischargeReleasesAll products sums coverage promotedDischarge sole)
 
 theorem wrong_issuer_lacks_standing
