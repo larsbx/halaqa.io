@@ -141,18 +141,17 @@ def TaayyunWitness.subst {Δ Γ : C.Ctx} {A : C.Hukm Γ} (w : TaayyunWitness C A
     let pPull := C.p (A := C.substHukm A γ)
     let lift := C.liftSubst (A := A) γ
     have project : C.comp p lift = C.comp γ pPull := p_liftSubst γ
-    apply eq_of_heq
-    calc
-      C.q (A := C.substHukm A γ) ≍ C.substDalil (C.q (A := A)) lift :=
-        (q_liftSubst_heq (A := A) γ).symm
-      C.substDalil (C.q (A := A)) lift ≍ C.substDalil (C.substDalil w.unit p) lift :=
-        heq_of_eq (congrArg (fun t => C.substDalil t lift) w.generic)
-      C.substDalil (C.substDalil w.unit p) lift ≍ C.substDalil w.unit (C.comp p lift) :=
-        substDalil_comp_heq w.unit p lift
-      C.substDalil w.unit (C.comp p lift) ≍ C.substDalil w.unit (C.comp γ pPull) := by
-        rw [project]
-      C.substDalil w.unit (C.comp γ pPull) ≍ C.substDalil (C.substDalil w.unit γ) pPull :=
-        (substDalil_comp_heq w.unit γ pPull).symm
+    have lifted : C.substDalil (C.q (A := A)) lift ≍
+        C.substDalil (C.substDalil w.unit p) lift :=
+      heq_of_eq (congrArg (fun t => C.substDalil t lift) w.generic)
+    have reindex {ρ τ : C.Subst (C.ext Δ (C.substHukm A γ)) Γ} (eq : ρ = τ) :
+        C.substDalil w.unit ρ ≍ C.substDalil w.unit τ := by
+      cases eq
+      rfl
+    have throughLift := (q_liftSubst_heq (A := A) γ).symm.trans lifted
+    have alongProjection := (substDalil_comp_heq w.unit p lift).trans (reindex project)
+    exact eq_of_heq
+      (throughLift.trans (alongProjection.trans (substDalil_comp_heq w.unit γ pPull).symm))
 
 /-- A governing rule approves a promotion for the particular duty and context. -/
 structure Taayyun {Γ : C.Ctx} (D : Duty C Γ)
