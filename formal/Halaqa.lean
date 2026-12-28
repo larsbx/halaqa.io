@@ -547,7 +547,7 @@ theorem unresolved_authority_stays_pending (effect : Effect) :
 end HanbaliCwF
 end Halaqa
 
--- Source formal/HanbaliCwFObligations.lean at 8153a00cacd49726535fe3b063ad3cfcf8d2ba7f
+-- Source formal/HanbaliCwFObligations.lean at 171c02d4afdb74a1419a0b8b2cae78ae7e2b8e5d
 
 /-!
 # Dependent discharge evidence
@@ -934,7 +934,7 @@ theorem base_uniqueness_insufficient :
 
 end Halaqa.HanbaliCwF.DischargeCases
 
--- Source formal/HanbaliCwFScopedDuties.lean at 8153a00cacd49726535fe3b063ad3cfcf8d2ba7f
+-- Source formal/HanbaliCwFScopedDuties.lean at 171c02d4afdb74a1419a0b8b2cae78ae7e2b8e5d
 
 /-!
 # Scoped duties above CwF performance evidence
@@ -1431,7 +1431,7 @@ theorem swapping_pair_changes_witness : firstThenSecond ≠ secondThenFirst := b
 
 end Halaqa.HanbaliCwF.CharterScopeCases
 
--- Source formal/HanbaliCwFScopedRulings.lean at 035d4d5eeaf27aeb4447df7e29189b861dd48bca
+-- Source formal/HanbaliCwFScopedRulings.lean at 171c02d4afdb74a1419a0b8b2cae78ae7e2b8e5d
 
 /-!
 # Scoped authority rulings
@@ -1521,7 +1521,7 @@ theorem no_refinement_through_refuted_condition {Δ Γ : C.Ctx} {Cond : C.Hukm �
 
 end Halaqa.HanbaliCwF
 
--- Source formal/HanbaliCwFScopedRulingsCases.lean at 035d4d5eeaf27aeb4447df7e29189b861dd48bca
+-- Source formal/HanbaliCwFScopedRulingsCases.lean at 171c02d4afdb74a1419a0b8b2cae78ae7e2b8e5d
 
 namespace Halaqa.HanbaliCwF.AuthorityRulingCases
 
@@ -1531,23 +1531,23 @@ open CharterScopeCases
     outside outsideRefinement outside_approval_refused)
 
 /-- In this fixture, only the named issuer holds standing, and the charter's
-approval predicate checks the particular duty and destination. -/
+approval predicate checks the particular duty and destination independently. -/
 def policy : AuthorityPolicy model where
   Issuer := Bool
   Standing := fun issuer _ => ⟨fun _ => PLift (issuer = true), fun _ _ => True⟩
-  approved := fun issuer duty => issuer = true ∧ CharterScopeCases.approved duty
+  approved := fun _ duty => CharterScopeCases.approved duty
 
 def issued : AuthorityRuling policy terminal where
   issuer := true
   duty := original
   standing := ⟨fun _ => ⟨rfl⟩, fun _ _ => True.intro⟩
-  promotion := ⟨originalRuling.communal, originalRuling.witness, ⟨rfl, originalRuling.approved⟩⟩
+  promotion := originalRuling
 
 def governingCharter (issuer : policy.Issuer) : AuthorityCharter policy issuer where
   approval := {
     inScope := fun duty γ => CharterScopeCases.charter.inScope duty γ
     preserves := fun duty γ root scope =>
-      ⟨root.1, CharterScopeCases.charter.preserves duty γ root.2 scope⟩ }
+      CharterScopeCases.charter.preserves duty γ root scope }
   standing_subst := by intros; rfl
 
 def carried : AuthorityRuling policy within :=
@@ -1575,6 +1575,17 @@ theorem wrong_issuer_lacks_standing
     (evidence : model.Dalil terminal (policy.Standing false original)) : False :=
   Bool.noConfusion (evidence.val ()).down
 
+theorem approval_for_unqualified_issuer : policy.approved false original :=
+  originalRuling.approved
+
+/-- An approved duty still requires standing from its named issuer. -/
+theorem approval_without_standing_cannot_activate
+    (r : AuthorityRuling policy terminal) (issuer : r.issuer = false)
+    (sameDuty : r.duty = original) : False := by
+  apply wrong_issuer_lacks_standing
+  rw [← issuer, ← sameDuty]
+  exact r.standing
+
 theorem outside_refinement_retains_evidence :
     Nonempty (model.Dalil outside (policy.Standing issued.issuer (issued.duty.subst outsideRefinement))) ∧
     Nonempty (TaayyunWitness model (issued.duty.subst outsideRefinement).Qualified) :=
@@ -1584,7 +1595,7 @@ theorem outside_refinement_retains_evidence :
 theorem outside_refinement_cannot_activate_duty
     (r : AuthorityRuling policy outside) (sameDuty : r.duty = original.subst outsideRefinement) :
     False := by
-  have accepted : CharterScopeCases.approved r.duty := r.promotion.approved.2
+  have accepted : CharterScopeCases.approved r.duty := r.promotion.approved
   exact outside_approval_refused (sameDuty ▸ accepted)
 
 def emergencyCondition : Judgment terminal := ⟨fun _ => Empty, fun _ _ => True⟩
@@ -1600,5 +1611,6 @@ end Halaqa.HanbaliCwF.AuthorityRulingCases
 #print axioms Halaqa.HanbaliCwF.TaayyunWitness.subst
 #print axioms Halaqa.HanbaliCwF.AuthorityRuling.activeDuty_carry
 #print axioms Halaqa.HanbaliCwF.AuthorityRuling.extractDirectDischarge
+#print axioms Halaqa.HanbaliCwF.AuthorityRulingCases.approval_without_standing_cannot_activate
 #print axioms Halaqa.HanbaliCwF.AuthorityRulingCases.outside_refinement_cannot_activate_duty
 #print axioms Halaqa.HanbaliCwF.AuthorityRulingCases.refuted_emergency_blocks_refinement
