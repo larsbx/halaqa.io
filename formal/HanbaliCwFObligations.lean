@@ -42,6 +42,13 @@ def liftSubst (C : Halaqa.HanbaliCwF) {Δ Γ : C.Ctx} {A : C.Hukm Γ} (γ : C.Su
   C.extSubst (A := A) (C.comp γ (C.p (A := C.substHukm A γ)))
     (transport (C.substHukm_comp A γ C.p).symm C.q)
 
+/-- The projection of a lifted substitution is the original substitution
+after forgetting the reindexed witness. -/
+theorem p_liftSubst {Δ Γ : C.Ctx} {A : C.Hukm Γ} (γ : C.Subst Δ Γ) :
+    C.comp (C.p (A := A)) (C.liftSubst (A := A) γ) =
+      C.comp γ (C.p (A := C.substHukm A γ)) :=
+  C.p_comp_extSubst (A := A) _ _
+
 def singleSubst (C : Halaqa.HanbaliCwF) {Γ : C.Ctx} {A : C.Hukm Γ} (a : C.Dalil Γ A) :
     C.Subst Γ (C.ext Γ A) :=
   C.extSubst (A := A) (C.id Γ) (transport (C.substHukm_id A).symm a)
