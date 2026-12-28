@@ -43,7 +43,9 @@ def model : Halaqa.HanbaliCwF where
   comp_assoc := fun _ _ _ => rfl
   asl := terminal
   toAsl := fun _ => ⟨fun _ => (), fun _ _ => True.intro⟩
-  toAsl_uniq := fun f => Subtype.ext (funext fun x => Subsingleton.elim (f.val x) ())
+  toAsl_uniq := fun f => Subtype.ext (funext fun x => by
+    change (f.val x : Unit) = ()
+    exact Subsingleton.elim _ _)
   Hukm := Judgment
   Dalil := Term
   substHukm := pull
@@ -59,7 +61,9 @@ def model : Halaqa.HanbaliCwF where
     fun x h => ⟨γ.property x h, t.property x h⟩⟩
   p_comp_extSubst := fun _ _ => rfl
   q_subst_extSubst := fun _ _ => rfl
-  extSubst_uniq := fun s => Subtype.ext (funext fun x => by cases s.val x <;> rfl)
+  extSubst_uniq := fun s => Subtype.ext (funext fun x => by
+    change s.val x = ⟨(s.val x).1, (s.val x).2⟩
+    cases s.val x <;> rfl)
 
 def products : HanbaliPi model where
   pi := fun A B => ⟨fun x => (a : A.Witness x) → B.Witness ⟨x, a⟩,
@@ -71,7 +75,7 @@ def products : HanbaliPi model where
   beta := fun b => Subtype.ext (funext fun xa => by cases xa <;> rfl)
   eta := fun _ => rfl
   pi_subst := fun _ _ _ => rfl
-  lam_subst := fun _ _ => rfl
+  lam_subst := by intros; rfl
 
 def sums : HanbaliSigma model where
   sigma := fun A B => ⟨fun x => (a : A.Witness x) × B.Witness ⟨x, a⟩,
@@ -84,8 +88,8 @@ def sums : HanbaliSigma model where
   beta_snd := fun _ _ => rfl
   eta := fun s => Subtype.ext (funext fun x => by cases s.val x <;> rfl)
   sigma_subst := fun _ _ _ => rfl
-  fst_subst := fun _ _ => rfl
-  snd_subst := fun _ _ => HEq.rfl
+  fst_subst := by intros; rfl
+  snd_subst := by intros; rfl
 
 /-- At the terminal context, only false defines a term. At the generic
 extension, the local witness true is also present. -/
