@@ -145,11 +145,13 @@ def TaayyunWitness.subst {Δ Γ : C.Ctx} {A : C.Hukm Γ} (w : TaayyunWitness C A
     calc
       C.q (A := C.substHukm A γ) ≍ C.substDalil (C.q (A := A)) lift :=
         (q_liftSubst_heq (A := A) γ).symm
-      _ ≍ C.substDalil (C.substDalil w.unit p) lift :=
+      C.substDalil (C.q (A := A)) lift ≍ C.substDalil (C.substDalil w.unit p) lift :=
         heq_of_eq (congrArg (fun t => C.substDalil t lift) w.generic)
-      _ ≍ C.substDalil w.unit (C.comp p lift) := substDalil_comp_heq w.unit p lift
-      _ ≍ C.substDalil w.unit (C.comp γ pPull) := by rw [project]
-      _ ≍ C.substDalil (C.substDalil w.unit γ) pPull :=
+      C.substDalil (C.substDalil w.unit p) lift ≍ C.substDalil w.unit (C.comp p lift) :=
+        substDalil_comp_heq w.unit p lift
+      C.substDalil w.unit (C.comp p lift) ≍ C.substDalil w.unit (C.comp γ pPull) := by
+        rw [project]
+      C.substDalil w.unit (C.comp γ pPull) ≍ C.substDalil (C.substDalil w.unit γ) pPull :=
         (substDalil_comp_heq w.unit γ pPull).symm
 
 /-- A governing rule approves a promotion for the particular duty and context. -/
