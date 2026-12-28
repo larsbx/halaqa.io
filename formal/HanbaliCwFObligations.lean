@@ -147,10 +147,13 @@ theorem stableUnique_iff_generic {Γ : C.Ctx} {A : C.Hukm Γ} (a : C.Dalil Γ A)
       _ = transport eq (C.substDalil (C.substDalil a C.p) s) :=
         congrArg (fun b => transport eq (C.substDalil b s)) generic
       _ = C.substDalil a γ := by
-        change transport (hcomp.symm.trans (congrArg (fun ρ => C.substHukm A ρ) hp))
-          (C.substDalil (C.substDalil a C.p) s) = C.substDalil a γ
-        rw [transport_trans, ← reindex, transport_symm_cancel]
-        exact transport_substDalil a hp
+        let baseEq := congrArg (fun ρ => C.substHukm A ρ) hp
+        have uncompose : transport hcomp.symm (C.substDalil (C.substDalil a C.p) s) =
+            C.substDalil a (C.comp C.p s) :=
+          (congrArg (transport hcomp.symm) reindex.symm).trans
+            (transport_symm_cancel hcomp.symm _)
+        exact (transport_trans hcomp.symm baseEq _).trans
+          ((congrArg (transport baseEq) uncompose).trans (transport_substDalil a hp))
 
 private theorem factor_of_stableUnique {Γ Δ : C.Ctx} {A : C.Hukm Γ}
     {a : C.Dalil Γ A} (unique : StableUnique a) (s : C.Subst Δ (C.ext Γ A)) :
