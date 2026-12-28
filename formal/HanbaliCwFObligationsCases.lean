@@ -117,6 +117,10 @@ theorem uniqueness_is_not_stable : ¬ StableUnique (C := model) onlyGlobal := by
     (fun t : Term (extend terminal qualification) (pull qualification model.p) =>
       t.val ⟨(), true⟩) h)
 
+theorem generic_equation_fails :
+    model.q (A := qualification) ≠ model.substDalil onlyGlobal model.p :=
+  fun generic => uniqueness_is_not_stable ((stableUnique_iff_generic (C := model) onlyGlobal).mpr generic)
+
 /-- All three facts hold in one instance of the abstract CwF interfaces. -/
 theorem base_uniqueness_insufficient :
     (∀ a : Term terminal qualification, a = onlyGlobal) ∧
