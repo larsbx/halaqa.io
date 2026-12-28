@@ -147,7 +147,8 @@ theorem stableUnique_iff_generic {Γ : C.Ctx} {A : C.Hukm Γ} (a : C.Dalil Γ A)
       _ = transport eq (C.substDalil (C.substDalil a C.p) s) :=
         congrArg (fun b => transport eq (C.substDalil b s)) generic
       _ = C.substDalil a γ := by
-        dsimp only [eq]
+        change transport (hcomp.symm.trans (congrArg (fun ρ => C.substHukm A ρ) hp))
+          (C.substDalil (C.substDalil a C.p) s) = C.substDalil a γ
         rw [transport_trans, ← reindex, transport_symm_cancel]
         exact transport_substDalil a hp
 
