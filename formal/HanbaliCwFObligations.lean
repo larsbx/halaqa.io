@@ -70,8 +70,13 @@ theorem q_liftSubst_heq {Δ Γ : C.Ctx} {A : C.Hukm Γ} (γ : C.Subst Δ Γ) :
   let p := C.p (A := C.substHukm A γ)
   let q := C.q (A := C.substHukm A γ)
   let eq := (C.substHukm_comp A γ p).symm
-  have beta := C.q_subst_extSubst (A := A) (C.comp γ p) (transport eq q)
-  exact ((transport_heq (C := C) _ _).symm.trans (heq_of_eq beta)).trans
+  let lift := C.liftSubst (A := A) γ
+  let raw := C.substDalil (C.q (A := A)) lift
+  let indexEq := (C.substHukm_comp A C.p lift).symm.trans
+    (congrArg (fun δ => C.substHukm A δ) (p_liftSubst (A := A) γ))
+  have beta : transport indexEq raw = transport eq q :=
+    C.q_subst_extSubst (A := A) (C.comp γ p) (transport eq q)
+  exact ((transport_heq indexEq raw).symm.trans (heq_of_eq beta)).trans
     (transport_heq eq q)
 
 def singleSubst (C : Halaqa.HanbaliCwF) {Γ : C.Ctx} {A : C.Hukm Γ} (a : C.Dalil Γ A) :
