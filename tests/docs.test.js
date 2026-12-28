@@ -64,7 +64,7 @@ test('objective intake exposition links from research and serves the exact draft
   const landing = parseHTML(read('public/index.html')).document;
   assert.ok(landing.querySelector('#research a[href="/objective-intake.html"]'));
   const { document } = parseHTML(read('public/objective-intake.html'));
-  const theories = [...document.querySelectorAll('table tbody th[scope=row]')].map(el => el.textContent);
+  const theories = [...document.querySelectorAll('[aria-labelledby=theories] tbody th[scope=row]')].map(el => el.textContent);
   assert.deepEqual(theories, [
     'Taxonomy', 'Classification', 'Type theory', 'Deontic logic', 'Context theory',
     'Category theory', 'Sheaf theory', 'Institution theory',
