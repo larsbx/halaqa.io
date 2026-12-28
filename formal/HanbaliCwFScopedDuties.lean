@@ -134,9 +134,24 @@ theorem stableUnique_subst {Δ Γ : C.Ctx} {A : C.Hukm Γ} {a : C.Dalil Γ A}
     _ = C.substDalil (C.substDalil a γ) δ := C.substDalil_comp a γ δ
 
 def TaayyunWitness.subst {Δ Γ : C.Ctx} {A : C.Hukm Γ} (w : TaayyunWitness C A)
-    (γ : C.Subst Δ Γ) : TaayyunWitness C (C.substHukm A γ) :=
-  ⟨C.substDalil w.unit γ, (stableUnique_iff_generic _).mp
-    (stableUnique_subst ((stableUnique_iff_generic w.unit).mpr w.generic) γ)⟩
+    (γ : C.Subst Δ Γ) : TaayyunWitness C (C.substHukm A γ) where
+  unit := C.substDalil w.unit γ
+  generic := by
+    let p := C.p (A := A)
+    let pPull := C.p (A := C.substHukm A γ)
+    let lift := C.liftSubst (A := A) γ
+    have project : C.comp p lift = C.comp γ pPull := p_liftSubst γ
+    have lifted : C.substDalil (C.q (A := A)) lift ≍
+        C.substDalil (C.substDalil w.unit p) lift :=
+      heq_of_eq (congrArg (fun t => C.substDalil t lift) w.generic)
+    have reindex {ρ τ : C.Subst (C.ext Δ (C.substHukm A γ)) Γ} (eq : ρ = τ) :
+        C.substDalil w.unit ρ ≍ C.substDalil w.unit τ := by
+      cases eq
+      rfl
+    have throughLift := (q_liftSubst_heq (A := A) γ).symm.trans lifted
+    have alongProjection := (substDalil_comp_heq w.unit p lift).trans (reindex project)
+    exact eq_of_heq
+      (throughLift.trans (alongProjection.trans (substDalil_comp_heq w.unit γ pPull).symm))
 
 /-- A governing rule approves a promotion for the particular duty and context. -/
 structure Taayyun {Γ : C.Ctx} (D : Duty C Γ)
