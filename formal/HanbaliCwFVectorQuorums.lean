@@ -42,16 +42,10 @@ def prodSnd (S : HanbaliSigma C) {Γ : C.Ctx} {A B : C.Hukm Γ}
 theorem prod_subst (S : HanbaliSigma C) {Δ Γ : C.Ctx} (γ : C.Subst Δ Γ)
     (A B : C.Hukm Γ) :
     C.substHukm (prod S A B) γ = prod S (C.substHukm A γ) (C.substHukm B γ) := by
-  let pA := C.p (A := A)
-  let pPull := C.p (A := C.substHukm A γ)
-  let lift := C.liftSubst (A := A) γ
-  have base : C.comp pA lift = C.comp γ pPull := C.p_comp_extSubst _ _
-  have weakened : C.substHukm (C.substHukm B pA) lift =
-      C.substHukm (C.substHukm B γ) pPull :=
-    (C.substHukm_comp B pA lift).symm.trans
-      ((congrArg (C.substHukm B) base).trans (C.substHukm_comp B γ pPull))
-  exact (S.sigma_subst γ A (C.substHukm B pA)).trans
-    (congrArg (S.sigma (C.substHukm A γ)) weakened)
+  unfold prod
+  rw [S.sigma_subst]
+  congr 1
+  rw [← C.substHukm_comp, p_liftSubst, C.substHukm_comp]
 
 def AgentVec (S : HanbaliSigma C) (U : UnitStructure C) {Γ : C.Ctx}
     (A : C.Hukm Γ) : Nat → C.Hukm Γ
@@ -63,9 +57,7 @@ theorem AgentVec.subst (S : HanbaliSigma C) (U : UnitStructure C) {Δ Γ : C.Ctx
     C.substHukm (AgentVec S U A n) γ = AgentVec S U (C.substHukm A γ) n := by
   induction n with
   | zero => exact U.unit_subst γ
-  | succ n ih =>
-    exact (prod_subst S γ A (AgentVec S U A n)).trans
-      (congrArg (prod S (C.substHukm A γ)) ih)
+  | succ n ih => simp only [AgentVec, prod_subst, ih]
 
 def AgentVec.nil (S : HanbaliSigma C) (U : UnitStructure C) {Γ : C.Ctx}
     (A : C.Hukm Γ) : C.Dalil Γ (AgentVec S U A 0) :=
