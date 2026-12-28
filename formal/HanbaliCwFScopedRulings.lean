@@ -39,7 +39,7 @@ def AuthorityRuling.transferDischarge {Γ : C.Ctx} {policy : AuthorityPolicy C}
 def AuthorityRuling.extractDirectDischarge {Γ : C.Ctx} {policy : AuthorityPolicy C}
     (r : AuthorityRuling policy Γ) {S : HanbaliSigma C} {rule : ReleaseRule r.activeDuty}
     {x : r.activeDuty.Bearer} (rel : Released rule S x) :
-    (unit : r.activeDuty.Unit) × { e : r.activeDuty.Performance unit // rule.direct x unit } :=
+    (unit : r.activeDuty.Unit) × { _e : r.activeDuty.Performance unit // rule.direct x unit } :=
   match rel with
   | .byDirect unit own e => ⟨unit, ⟨e, own⟩⟩
   | .byCommunal mode _ _ => nomatch mode
