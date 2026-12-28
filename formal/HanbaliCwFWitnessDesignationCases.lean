@@ -35,7 +35,8 @@ def executive (who : Bool) : ScopedRuling policy executiveApproval terminal wher
 
 theorem executive_designation_does_not_require_uniqueness
     (unique : TaayyunWitness model duty.Qualified) : False := by
-  have stable := (stableUnique_iff_generic (C := model) unique.unit).mpr unique.generic
+  have stable : StableUnique (C := model) unique.unit :=
+    (stableUnique_iff_generic (C := model) unique.unit).mpr unique.generic
   have equal := (witness_eq_of_stableUnique stable (agent false)).trans
     (witness_eq_of_stableUnique stable (agent true)).symm
   exact Bool.noConfusion (congrArg (fun term : Term terminal qualified => term.val ()) equal)
@@ -58,7 +59,7 @@ def designated_performance_discharges_community : duty.Discharged products sums 
   (executive true).activeToCommunal units products sums designatedSecondDischarge
 
 def factual : ScopedRuling policy executiveApproval terminal :=
-  AuthorityRulingCases.issued.ofFactual executiveApproval
+  ScopedRuling.ofFactual AuthorityRulingCases.issued executiveApproval
 
 theorem factual_transfers_both_ways :
     Nonempty (factual.duty.Discharged products sums) ↔
