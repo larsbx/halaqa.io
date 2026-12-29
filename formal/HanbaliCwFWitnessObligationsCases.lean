@@ -16,7 +16,7 @@ def onlyTeam : teamDuty.Unit := fun _ => ()
 theorem uniqueTeam : StableUnique onlyTeam := by
   apply (stableUnique_iff_generic (C := SetCwF) (A := teamDuty.Qualified) onlyTeam).mpr
   funext point
-  exact Subsingleton.elim (point.2 : Unit) ()
+  exact @Subsingleton.elim Unit inferInstance (point.2 : Unit) ()
 
 def teamRules : PersonalPolicy policy teamDuty where
   live := True
@@ -49,15 +49,15 @@ def rules : PersonalPolicy policy multiAgentDuty where
   feasible := fun unit => unit () ≠ (2 : Fin 3)
   needsContribution := fun bearer unit =>
     bearer () = (0 : Fin 3) ∨
-      (bearer () = 1 ∧ unit () = 0) ∨
-      (bearer () = 2 ∧ unit () = 1)
+      (bearer () = (1 : Fin 3) ∧ unit () = (0 : Fin 3)) ∨
+      (bearer () = (2 : Fin 3) ∧ unit () = (1 : Fin 3))
   approvesFactual := fun _ bearer => bearer () = (0 : Fin 3)
   approvesAct := fun _ seat act =>
     match act with
     | .performPersonally => seat.bearer () = seat.unit ()
-    | .ensurePerformance => seat.bearer () = 1 ∧ seat.unit () = 0
+    | .ensurePerformance => seat.bearer () = (1 : Fin 3) ∧ seat.unit () = (0 : Fin 3)
   ownPerformance := fun bearer designated _ =>
-    PLift (bearer () = (0 : Fin 3) ∧ ∀ unit, designated = some unit → unit () = 0)
+    PLift (bearer () = (0 : Fin 3) ∧ ∀ unit, designated = some unit → unit () = (0 : Fin 3))
   assurance := fun seat _ => PLift (seat.bearer () = (1 : Fin 3) ∧ seat.unit () = 0)
   alternativeRelease := fun _ _ => Empty
 
@@ -100,9 +100,11 @@ theorem community_released_while_personal_order_remains :
       ¬ PersonalReleased rules () (.executive personalSeat .performPersonally) := by
   refine ⟨⟨otherAgentsReleased.1⟩, personalOrder, ?_⟩
   intro released
-  rcases released.2 with ⟨receipt⟩ | ⟨receipt⟩
-  · exact (by decide : (1 : Fin 3) ≠ 0) (receipt ()).down.1
-  · exact (receipt () : Empty).elim
+  rcases released.2 with direct | alternative
+  · obtain ⟨receipt⟩ := direct
+    exact (by decide : (1 : Fin 3) ≠ 0) (receipt ()).down.1
+  · obtain ⟨receipt⟩ := alternative
+    exact (receipt () : Empty).elim
 
 theorem assurance_releases_named_bearer :
     PersonalReleased rules () (.executive assuranceSeat .ensurePerformance) :=
