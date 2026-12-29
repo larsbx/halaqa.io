@@ -39,6 +39,7 @@ npm start                                             # http://localhost:8787
 | [Objective intake](spec/intake/README.md) | Draft standard, reference processor, and synthetic School Ops and wuḍūʾ cases |
 | [Interoperability verification](spec/verification.md) | Draft model, Islamic-sciences comparisons, scenario families, and verification claims |
 | `spec/federation/` | Draft contracts for exchange over Iroh, [unsigned](spec/federation/draft-0.md) and [signed](spec/federation/signed-draft-2.md), with test vectors and reference decoders |
+| [`map/`](map/CONTEXT.md) | Every concept, what exists for it and where the missing parts go, plus its flows as staged scaffolds |
 | [`docs/obligations.md`](docs/obligations.md) | What must be proved, what is, and the order of work |
 | [`docs/decisions.md`](docs/decisions.md) | What is settled, what is open and who decides, and where the page differs from the design |
 | [ADR 0001](docs/adr/0001-protocol-verification.md) | Proposed verification toolchain, alternatives, trade-offs, and evaluation criteria |

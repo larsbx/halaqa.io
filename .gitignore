@@ -3,3 +3,8 @@ node_modules/
 .dev.vars
 build/
 __pycache__/
+# Runs of the flows. This repository is public.
+map/flows/**
+!map/flows/**/
+!map/flows/**/CONTEXT.md
+!map/flows/**/.gitkeep
