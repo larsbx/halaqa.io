@@ -22,10 +22,14 @@ binds.
 | E1 Entry check | `check` permits iff who is declaring is established and the declaration is signed and fits the charter | `check_permit_iff` | proved for the model |
 | E2 Entry is local | A declaration for another circle, charter or epoch is `OutOfScope` | `other_place_out_of_scope` | proved for the model |
 | E3 Entry diagnosis | There are no objections iff `check` permits | `no_objections_iff` | proved for the model |
-| E4, E5 Acceptance | No entry without the circle accepting that exact declaration | `offer_alone_is_not_entry`, `changed_terms_are_not_entry` | proved for the model; who may accept is not represented |
+| E4, E5 Acceptance | No entry without the circle accepting that exact declaration | `offer_alone_is_not_entry`, `changed_terms_are_not_entry` | proved for the model |
 | E6 Standing is a ceiling | Authority under an entry stays within the charter and the declaration | `delegation_stays_under_ceiling` | proved for the model |
 | E7 Standing is not authority | An act with another requirement that does not hold is not permitted by standing | `standing_does_not_authorize` | proved for the model |
 | E8 Authentication required | `check` permits only with an authenticated session and a vouched-for key | `authentication_required` | proved for the model; the handshake is not represented |
+| E9 Standing | `standing` permits iff the declaration passes `check`, the acceptance names it and is signed by someone empowered, and no ending stands | `standing_iff` | proved for the model; who is empowered is an input |
+| E10 Acceptance is exact | An acceptance of another declaration is `OutOfScope` | `other_acceptance_out_of_scope` | proved for the model |
+| E11 Endings last | Once an ending is admitted, no later report or default restores standing under that acceptance | `ended_stays_ended` | proved for the model; who may end standing is an input |
+| E12 No silent standing | With no report about an ending, standing needs a cited default | `unreported_ending_needs_default` | proved for the model |
 | P9 Question separation | No `NormResult` alone yields `permit`; no `AuthResult` alone yields a ruling | question-indexed `Answer` type | not represented |
 | P10 Context transport | A result reused in a new context has re-admitted premises there | ACT-05 admission, bounded fragment | not represented |
 | C1 Circuit agreement | The circuit in [resolution](../spec/resolution.md#circuit-form) equals `resolve` for every nonempty finite `Req` | `circuit_correct` | proved for the model |
@@ -79,7 +83,7 @@ an obligation.
    boundary.
 7. Add `Q_norm`, C2, C3, M4, P9 and P10 only after the open [decisions](decisions.md).
 
-**Claim rule.** Until P1 to P6, D1 to D3, E1 to E8 and M1 to M5 hold for the implementation in use,
+**Claim rule.** Until P1 to P6, D1 to D3, E1 to E12 and M1 to M5 hold for the implementation in use,
 describe the concepts as a *design* and the theories as *candidates under
 comparison*. Do not say the protocol "implements" or "is verified by" any of
 them. The same rule covers the Islamic terms: say "counterpart" or "compare

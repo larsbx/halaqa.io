@@ -2,7 +2,8 @@
 
 An agent enters by authenticating, then offering a signed declaration against the
 circle's charter.
-The model is [`Entry.lean`](../formal/Entry.lean), built on the algebra. Both
+The model is [`Entry.lean`](../formal/Entry.lean), built on the algebra, and
+[`Standing.lean`](../formal/Standing.lean) for what follows acceptance. All the
 records are proposed **shapes**. What a charter says is
 open: see [decisions](../docs/decisions.md) Q6.
 
@@ -10,6 +11,7 @@ open: see [decisions](../docs/decisions.md) Q6.
 Charter     = (place, allows, requires, max_pass_on)
 Declaration = (session, author, place, asks, undertakes, may_pass_on, sig_author)
 place       = (circle, charter digest, epoch)
+Acceptance  = (signer, declaration digest, sig_signer)
 ```
 
 | Step | By | Result |
@@ -18,7 +20,7 @@ place       = (circle, charter digest, epoch)
 | Authenticate | Both | A `session` in which each has shown control of its key |
 | Offer a declaration | Agent | Signed data naming that `session` |
 | `check` | Circle | One of the five outcomes, with `objections` naming each term that stands in the way |
-| Accept | Circle | `Entered`, for that exact declaration only |
+| Accept | Whoever the circle empowers | A signed `Acceptance` of that exact declaration |
 
 | Term | `holds` when | Otherwise |
 |---|---|---|
@@ -53,6 +55,31 @@ Design consequences:
 - **A declaration is a promise.** The check shows that the terms fit and, given
   a valid signature, which key offered them. It does not show that the agent
   will keep them.
+
+## Standing
+
+An agent has standing while its declaration passes `check` and each of these
+holds. `standing` gives one of the five outcomes (E9).
+
+| Term | `holds` when | Otherwise |
+|---|---|---|
+| Accepts | The acceptance names this declaration | `out_of_scope` (E10) |
+| Signature | Support is `(1,0)` | By its support |
+| Empowered | Support that the signer may accept for the circle is `(1,0)` | By its support |
+| Not ended | Support for an ending is `(0,1)`, or there is no report and a cited default presumes none | By its support, read as an impediment |
+
+- **Silence about an ending rests on a cited default** (E12). The
+  [working default](resolution.md#circuit-form) is maxim 11, and the answer must
+  show that the ending was presumed absent, not checked.
+- **An ending is final for that acceptance.** Once admitted, no later report or
+  default restores it (E11). Whether an agent may come back, on a new declaration
+  and acceptance, is open.
+- **The acceptance names no circle or epoch of its own.** The declaration already
+  does, so a new charter puts both out of scope.
+- **Who may accept or end, and on what grounds, is not decided here:** see
+  [decisions](../docs/decisions.md) Q6. The model takes both as evidence.
+
+## Comparisons
 
 Offer and acceptance may be compared with *ījāb* and *qabūl*, and a circle's
 terms with *shurūṭ* (maxim 23, [working defaults](resolution.md#circuit-form)). These pairings are candidates

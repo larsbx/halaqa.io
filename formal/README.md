@@ -1,11 +1,12 @@
 # The proofs, in Lean
 
-[`ContextAlgebra.lean`](ContextAlgebra.lean) states and proves the rules behind the concepts on halaqa.io. [`Entry.lean`](Entry.lean) builds on it to model joining a circle. Neither depends on anything beyond Lean itself. To check them with Lean 4.34.1:
+[`ContextAlgebra.lean`](ContextAlgebra.lean) states and proves the rules behind the concepts on halaqa.io. [`Entry.lean`](Entry.lean) builds on it to model joining a circle, and [`Standing.lean`](Standing.lean) what follows once the circle accepts. None depends on anything beyond Lean itself. To check them with Lean 4.34.1:
 
 ```sh
 mkdir -p build   # no output means every proof holds
 lean -DwarningAsError=true -o build/ContextAlgebra.olean formal/ContextAlgebra.lean
-LEAN_PATH=build lean -DwarningAsError=true formal/Entry.lean
+LEAN_PATH=build lean -DwarningAsError=true -o build/Entry.olean formal/Entry.lean
+LEAN_PATH=build lean -DwarningAsError=true formal/Standing.lean
 ```
 
 | Concept on the page | Theorems |
