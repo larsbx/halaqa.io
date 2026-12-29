@@ -145,7 +145,7 @@ def otherAgentsReleased :
   ⟨fullDischargeReleasesAll SetPi SetSigma communityCoverage executiveClearsCommunal (agent 1),
     fullDischargeReleasesAll SetPi SetSigma communityCoverage executiveClearsCommunal (agent 2)⟩
 
-theorem no_factual_taayyun (w : TaayyunWitness SetCwF multiAgentDuty.Qualified) : False := by
+theorem no_stable_unique_unit (w : TaayyunWitness SetCwF multiAgentDuty.Qualified) : False := by
   have unique : StableUnique (C := SetCwF) w.unit :=
     (stableUnique_iff_generic w.unit).mpr w.generic
   have equal := (witness_eq_of_stableUnique unique (agent 0)).trans

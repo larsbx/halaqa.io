@@ -26,23 +26,14 @@ structure AuthorityRuling (policy : AuthorityPolicy C) (Γ : C.Ctx) where
   standing : C.Dalil Γ (policy.Standing issuer duty)
   promotion : Taayyun duty (policy.approved issuer)
 
-def AuthorityRuling.activeDuty {Γ : C.Ctx} {policy : AuthorityPolicy C}
-    (r : AuthorityRuling policy Γ) : Duty C Γ :=
-  r.promotion.promoted
+abbrev AuthorityRuling.evidenceType {Γ : C.Ctx} {policy : AuthorityPolicy C}
+    (r : AuthorityRuling policy Γ) (P : HanbaliPi C) : C.Hukm Γ :=
+  r.promotion.evidenceType P
 
 def AuthorityRuling.transferDischarge {Γ : C.Ctx} {policy : AuthorityPolicy C}
     (r : AuthorityRuling policy Γ) (P : HanbaliPi C) (S : HanbaliSigma C)
-    (d : r.duty.Discharged P S) : r.activeDuty.Discharged P S :=
-  r.promotion.communalToPromotedAyn P S d
-
-/-- A release names the bearer's own performing unit and its direct evidence. -/
-def AuthorityRuling.extractDirectDischarge {Γ : C.Ctx} {policy : AuthorityPolicy C}
-    (r : AuthorityRuling policy Γ) {S : HanbaliSigma C} {rule : ReleaseRule r.activeDuty}
-    {x : r.activeDuty.Bearer} (rel : Released rule S x) :
-    (unit : r.activeDuty.Unit) × { _e : r.activeDuty.Performance unit // rule.direct x unit } :=
-  match rel with
-  | .byDirect unit own e => ⟨unit, ⟨e, own⟩⟩
-  | .byCommunal mode _ _ => nomatch mode
+    (d : r.duty.Discharged P S) : C.Dalil Γ (r.evidenceType P) :=
+  r.promotion.communalToGeneric P S d
 
 /-- An issuer's charter carries both premises within the declared scope. -/
 structure AuthorityCharter (policy : AuthorityPolicy C) (issuer : policy.Issuer) where
@@ -67,11 +58,11 @@ def AuthorityRuling.carry {Δ Γ : C.Ctx} {policy : AuthorityPolicy C}
     transport (charter.standing_subst r.duty γ inScope) (C.substDalil r.standing γ),
     r.promotion.carry charter.approval γ inScope⟩
 
-theorem AuthorityRuling.activeDuty_carry {Δ Γ : C.Ctx} {policy : AuthorityPolicy C}
+theorem AuthorityRuling.evidenceType_carry {Δ Γ : C.Ctx} {policy : AuthorityPolicy C}
     (r : AuthorityRuling policy Γ) (charter : AuthorityCharter policy r.issuer)
-    (γ : C.Subst Δ Γ) (inScope : charter.approval.inScope r.duty γ) :
-    (r.carry charter γ inScope).activeDuty = r.activeDuty.subst γ :=
-  r.promotion.carried_promotion charter.approval γ inScope
+    (γ : C.Subst Δ Γ) (inScope : charter.approval.inScope r.duty γ) (P : HanbaliPi C) :
+    C.substHukm (r.evidenceType P) γ = (r.carry charter γ inScope).evidenceType P :=
+  r.promotion.carried_evidence charter.approval γ inScope P
 
 /-- A morphism into an extension supplies evidence of its condition. -/
 def conditionOfRefinement {Δ Γ : C.Ctx} {Cond : C.Hukm Γ}
