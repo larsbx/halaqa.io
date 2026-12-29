@@ -53,9 +53,10 @@ theorem within_scope : charter.inScope original withinRefinement :=
 def withinRuling : Taayyun (original.subst withinRefinement) approved :=
   originalRuling.carry charter withinRefinement within_scope
 
-theorem promotion_carries_within_scope :
-    withinRuling.promoted = originalRuling.promoted.subst withinRefinement :=
-  originalRuling.carried_promotion charter withinRefinement within_scope
+theorem evidence_carries_within_scope :
+    model.substHukm (originalRuling.evidenceType products) withinRefinement =
+      withinRuling.evidenceType products :=
+  originalRuling.carried_evidence charter withinRefinement within_scope products
 
 theorem outside_scope : ¬ charter.inScope original outsideRefinement := by
   intro scope

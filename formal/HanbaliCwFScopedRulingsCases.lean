@@ -5,7 +5,7 @@ namespace Halaqa.HanbaliCwF.AuthorityRulingCases
 
 open DischargeCases (Judgment terminal extend model products sums)
 open CharterScopeCases
-  (original originalRuling originalDischarge sole within withinRefinement within_scope
+  (original originalRuling originalDischarge within withinRefinement within_scope
     outside outsideRefinement outside_approval_refused)
 
 /-- In this fixture, only the named issuer holds standing, and the charter's
@@ -31,23 +31,13 @@ def governingCharter (issuer : policy.Issuer) : AuthorityCharter policy issuer w
 def carried : AuthorityRuling policy within :=
   issued.carry (governingCharter issued.issuer) withinRefinement within_scope
 
-theorem active_duty_carries_within_scope :
-    carried.activeDuty = issued.activeDuty.subst withinRefinement :=
-  issued.activeDuty_carry (governingCharter issued.issuer) withinRefinement within_scope
+theorem evidence_type_carries_within_scope :
+    model.substHukm (issued.evidenceType products) withinRefinement =
+      carried.evidenceType products :=
+  issued.evidenceType_carry (governingCharter issued.issuer) withinRefinement within_scope products
 
-def promotedDischarge : issued.activeDuty.Discharged products sums :=
+def genericDischarge : model.Dalil terminal (issued.evidenceType products) :=
   issued.transferDischarge products sums originalDischarge
-
-def release : ReleaseRule issued.activeDuty := ⟨fun _ _ => True, fun _ => True⟩
-
-def coverage : FullReleaseCoverage release where
-  individual := fun _ _ => ⟨sole, True.intro⟩
-  communal := fun _ _ => True.intro
-
-def directEvidence :
-    (unit : issued.activeDuty.Unit) ×
-      { _e : issued.activeDuty.Performance unit // release.direct sole unit } :=
-  issued.extractDirectDischarge (fullDischargeReleasesAll products sums coverage promotedDischarge sole)
 
 theorem wrong_issuer_lacks_standing
     (evidence : model.Dalil terminal (policy.Standing false original)) : False :=

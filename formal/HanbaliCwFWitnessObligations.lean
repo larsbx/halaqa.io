@@ -74,14 +74,34 @@ theorem ScopedRuling.executiveObligation {Γ : C.Ctx} {authority : AuthorityPoli
     simpa only [basis, RulingBasis.Approved] using r.approved
   exact .executive r.communal r.standing live (approved seatApproval)
 
+/-- An accepted receipt or alternative release criterion at this context. -/
+def PersonalFulfillment {Γ : C.Ctx} {authority : AuthorityPolicy C} {D : Duty C Γ}
+    (rule : PersonalPolicy authority D) (assignment : PersonalAssignment D) : Prop :=
+  Nonempty (C.Dalil Γ (rule.receipt assignment)) ∨
+    Nonempty (C.Dalil Γ (rule.alternativeRelease assignment))
+
 /-- A personal release cites an obligation and its own receipt judgment or
 an alternate release criterion supplied by the governing policy. -/
 def PersonalReleased {Γ : C.Ctx} {authority : AuthorityPolicy C} {D : Duty C Γ}
     (rule : PersonalPolicy authority D) (issuer : authority.Issuer)
     (assignment : PersonalAssignment D) : Prop :=
-  PersonalObligation rule issuer assignment ∧
-    (Nonempty (C.Dalil Γ (rule.receipt assignment)) ∨
-      Nonempty (C.Dalil Γ (rule.alternativeRelease assignment)))
+  PersonalObligation rule issuer assignment ∧ PersonalFulfillment rule assignment
+
+/-- For one fixed assignment and issuer, the release judgment is checked at
+its own observation context in time. Later policy versions can revoke new
+effects while preserving the historical result. -/
+def PersonalReleasedBy {Γ : C.Ctx} {authority : AuthorityPolicy C} {D : Duty C Γ}
+    (policyAt : Nat → PersonalPolicy authority D) (issuer : authority.Issuer)
+    (assignment : PersonalAssignment D) (n : Nat) : Prop :=
+  ContextAlgebra.Temporal.EstablishedBy
+    (fun m => PersonalReleased (policyAt m) issuer assignment) n
+
+theorem personal_release_history_persists {Γ : C.Ctx} {authority : AuthorityPolicy C}
+    {D : Duty C Γ} {policyAt : Nat → PersonalPolicy authority D}
+    {issuer : authority.Issuer} {assignment : PersonalAssignment D} {n k : Nat}
+    (recorded : PersonalReleased (policyAt n) issuer assignment) (later : n ≤ k) :
+    PersonalReleasedBy policyAt issuer assignment k :=
+  ⟨n, later, recorded⟩
 
 theorem no_factual_obligation_without_approval {Γ : C.Ctx}
     {authority : AuthorityPolicy C} {D : Duty C Γ} {rule : PersonalPolicy authority D}

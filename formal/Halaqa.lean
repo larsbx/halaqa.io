@@ -401,6 +401,117 @@ theorem agree_iff_no_clash {X V : Type} [DecidableEq X] (cs : List (Claim X V)) 
         h ⟨d, List.mem_of_find?_eq_some hf, c, hc, hd, hv⟩
       simp [hf, hv]
 
+
+/-! ## Temporal histories and duty transitions -/
+
+namespace Temporal
+
+abbrev Trace (State : Type) := Nat → State
+
+def Always {State : Type} (trace : Trace State) (holds : State → Prop) : Prop :=
+  ∀ n, holds (trace n)
+
+def LeadsTo {State : Type} (trace : Trace State) (starts ends : State → Prop) : Prop :=
+  ∀ n, starts (trace n) → ∃ m, n ≤ m ∧ ends (trace m)
+
+def WeakFair {State : Type} (trace : Trace State)
+    (enabled : State → Prop) (taken : State → State → Prop) : Prop :=
+  ∀ n, (∀ m, n ≤ m → enabled (trace m)) →
+    ∃ m, n ≤ m ∧ taken (trace m) (trace (m + 1))
+
+theorem leadsTo_of_fair_service {State : Type} {trace : Trace State}
+    {pending disposed : State → Prop} {service : State → State → Prop}
+    (fair : WeakFair trace pending service)
+    (continues : ∀ n, pending (trace n) → pending (trace (n + 1)) ∨ disposed (trace (n + 1)))
+    (finishes : ∀ n, service (trace n) (trace (n + 1)) → disposed (trace (n + 1))) :
+    LeadsTo trace pending disposed := by
+  classical
+  intro n opened
+  apply Classical.byContradiction
+  intro noDisposition
+  have absent : ∀ m, n ≤ m → ¬ disposed (trace m) :=
+    fun m hm done => noDisposition ⟨m, hm, done⟩
+  have stays : ∀ offset, pending (trace (n + offset)) := by
+    intro offset
+    induction offset with
+    | zero => exact opened
+    | succ offset ih =>
+      rcases continues (n + offset) ih with still | done
+      · exact still
+      · exact False.elim (absent (n + offset + 1) (by omega) done)
+  have ready : ∀ m, n ≤ m → pending (trace m) := by
+    intro m hm
+    have same : n + (m - n) = m := by omega
+    exact same ▸ stays (m - n)
+  obtain ⟨m, hm, taken⟩ := fair n ready
+  exact absent (m + 1) (by omega) (finishes m taken)
+
+/-- An earlier verified observation remains available in the history. -/
+def EstablishedBy (observed : Nat → Prop) (n : Nat) : Prop :=
+  ∃ m, m ≤ n ∧ observed m
+
+theorem establishedBy_mono {observed : Nat → Prop} {n k : Nat} (le : n ≤ k) :
+    EstablishedBy observed n → EstablishedBy observed k :=
+  fun ⟨m, hm, evidence⟩ => ⟨m, Nat.le_trans hm le, evidence⟩
+
+inductive Entry (Assignment Receipt : Type)
+  | absent
+  | pending (assignment : Assignment)
+  | completed (assignment : Assignment) (receipt : Receipt)
+  | referred (assignment : Assignment)
+  deriving DecidableEq, Repr
+
+namespace Entry
+
+variable {A R : Type}
+
+def start (a : A) : Entry A R → Entry A R
+  | .absent => .pending a
+  | entry => entry
+
+def record (receipt : R) : Entry A R → Entry A R
+  | .pending a => .completed a receipt
+  | entry => entry
+
+def refer : Entry A R → Entry A R
+  | .pending a => .referred a
+  | entry => entry
+
+def isPending : Entry A R → Bool
+  | .pending _ => true
+  | _ => false
+
+def isDisposed : Entry A R → Bool
+  | .completed _ _ | .referred _ => true
+  | _ => false
+
+inductive Advances : Entry A R → Entry A R → Prop where
+  | same (e : Entry A R) : Advances e e
+  | opened (a : A) : Advances .absent (.pending a)
+  | recorded (a : A) (r : R) : Advances (.pending a) (.completed a r)
+  | referred (a : A) : Advances (.pending a) (.referred a)
+
+theorem advances_start (a : A) (e : Entry A R) : Advances e (start a e) := by
+  cases e <;> first | exact .opened _ | exact .same _
+
+theorem advances_record (r : R) (e : Entry A R) : Advances e (record r e) := by
+  cases e <;> first | exact .recorded _ _ | exact .same _
+
+theorem advances_refer (e : Entry A R) : Advances e (refer e) := by
+  cases e <;> first | exact .referred _ | exact .same _
+
+theorem pending_continues {before after : Entry A R} (h : Advances before after)
+    (active : before.isPending = true) : after.isPending = true ∨ after.isDisposed = true := by
+  cases h <;> simp_all [isPending, isDisposed]
+
+theorem completed_persists {before after : Entry A R} {a : A} {r : R}
+    (h : Advances before after) (done : before = .completed a r) :
+    after = .completed a r := by
+  cases h <;> simp_all
+
+end Entry
+end Temporal
+
 end Halaqa.ContextAlgebra
 
 -- Source formal/HanbaliCwF.lean at 035d4d5eeaf27aeb4447df7e29189b861dd48bca
@@ -1089,28 +1200,29 @@ def TaayyunWitness.subst {Δ Γ : C.Ctx} {A : C.Hukm Γ} (w : TaayyunWitness C A
     exact eq_of_heq
       (throughLift.trans (alongProjection.trans (substDalil_comp_heq w.unit γ pPull).symm))
 
-/-- A governing rule approves a promotion for the particular duty and context. -/
+/-- A governing rule approves using stable-witness evidence in this context. -/
 structure Taayyun {Γ : C.Ctx} (D : Duty C Γ)
     (adopted : {Δ : C.Ctx} → Duty C Δ → Prop) where
   communal : D.mode = .fardKifayah
   witness : TaayyunWitness C D.Qualified
   approved : adopted D
 
-def Taayyun.promoted {Γ : C.Ctx} {D : Duty C Γ}
-    {adopted : {Δ : C.Ctx} → Duty C Δ → Prop} (_r : Taayyun D adopted) : Duty C Γ :=
-  { D with mode := .fardAyn }
+def Taayyun.evidenceType {Γ : C.Ctx} {D : Duty C Γ}
+    {adopted : {Δ : C.Ctx} → Duty C Δ → Prop} (_r : Taayyun D adopted)
+    (P : HanbaliPi C) : C.Hukm Γ :=
+  P.pi D.Qualified D.Discharge
 
-def Taayyun.communalToPromotedAyn {Γ : C.Ctx} {D : Duty C Γ}
+def Taayyun.communalToGeneric {Γ : C.Ctx} {D : Duty C Γ}
     {adopted : {Δ : C.Ctx} → Duty C Δ → Prop} (r : Taayyun D adopted)
     (P : HanbaliPi C) (S : HanbaliSigma C) (d : D.Discharged P S) :
-    r.promoted.Discharged P S := by
+    C.Dalil Γ (r.evidenceType P) := by
   have ev : C.Dalil Γ (S.sigma D.Qualified D.Discharge) :=
     transport (D.evidenceType_of_communal P S r.communal) d
   exact communalToIndividualOfGeneric P S r.witness.unit r.witness.generic ev
 
-def Taayyun.promotedAynToCommunal {Γ : C.Ctx} {D : Duty C Γ}
+def Taayyun.genericToCommunal {Γ : C.Ctx} {D : Duty C Γ}
     {adopted : {Δ : C.Ctx} → Duty C Δ → Prop} (r : Taayyun D adopted)
-    (P : HanbaliPi C) (S : HanbaliSigma C) (f : r.promoted.Discharged P S) :
+    (P : HanbaliPi C) (S : HanbaliSigma C) (f : C.Dalil Γ (r.evidenceType P)) :
     D.Discharged P S :=
   transport (D.evidenceType_of_communal P S r.communal).symm
     (individualToCommunal P S r.witness.unit f)
@@ -1123,12 +1235,11 @@ def Taayyun.subst {Δ Γ : C.Ctx} {D : Duty C Γ}
     Taayyun (D.subst γ) adopted :=
   ⟨r.communal, r.witness.subst γ, approved⟩
 
-theorem Taayyun.promoted_subst {Δ Γ : C.Ctx} {D : Duty C Γ}
+theorem Taayyun.evidenceType_subst {Δ Γ : C.Ctx} {D : Duty C Γ}
     {adopted : {Θ : C.Ctx} → Duty C Θ → Prop} (r : Taayyun D adopted)
-    (γ : C.Subst Δ Γ) (approved : adopted (D.subst γ)) :
-    (r.subst γ approved).promoted = r.promoted.subst γ := by
-  cases D
-  rfl
+    (γ : C.Subst Δ Γ) (approved : adopted (D.subst γ)) (P : HanbaliPi C) :
+    C.substHukm (r.evidenceType P) γ = (r.subst γ approved).evidenceType P :=
+  P.pi_subst γ D.Qualified D.Discharge
 
 theorem no_promotion_without_approval {Γ : C.Ctx} {D : Duty C Γ}
     {adopted : {Δ : C.Ctx} → Duty C Δ → Prop} (refused : ¬ adopted D)
@@ -1220,12 +1331,12 @@ def Taayyun.carry {Δ Γ : C.Ctx} {D : Duty C Γ}
     (inScope : charter.inScope D γ) : Taayyun (D.subst γ) adopted :=
   r.subst γ (charter.preserves D γ r.approved inScope)
 
-theorem Taayyun.carried_promotion {Δ Γ : C.Ctx} {D : Duty C Γ}
+theorem Taayyun.carried_evidence {Δ Γ : C.Ctx} {D : Duty C Γ}
     {adopted : {Θ : C.Ctx} → Duty C Θ → Prop}
     (r : Taayyun D adopted) (charter : CharterApproval C adopted) (γ : C.Subst Δ Γ)
-    (inScope : charter.inScope D γ) :
-    (r.carry charter γ inScope).promoted = r.promoted.subst γ :=
-  r.promoted_subst γ (charter.preserves D γ r.approved inScope)
+    (inScope : charter.inScope D γ) (P : HanbaliPi C) :
+    C.substHukm (r.evidenceType P) γ = (r.carry charter γ inScope).evidenceType P :=
+  r.evidenceType_subst γ (charter.preserves D γ r.approved inScope) P
 
 /-- Participation is available to clients that need it. Constructing a duty
 uses the type of sufficient units and its performance evidence. -/
@@ -1349,9 +1460,10 @@ theorem within_scope : charter.inScope original withinRefinement :=
 def withinRuling : Taayyun (original.subst withinRefinement) approved :=
   originalRuling.carry charter withinRefinement within_scope
 
-theorem promotion_carries_within_scope :
-    withinRuling.promoted = originalRuling.promoted.subst withinRefinement :=
-  originalRuling.carried_promotion charter withinRefinement within_scope
+theorem evidence_carries_within_scope :
+    model.substHukm (originalRuling.evidenceType products) withinRefinement =
+      withinRuling.evidenceType products :=
+  originalRuling.carried_evidence charter withinRefinement within_scope products
 
 theorem outside_scope : ¬ charter.inScope original outsideRefinement := by
   intro scope
@@ -1459,23 +1571,14 @@ structure AuthorityRuling (policy : AuthorityPolicy C) (Γ : C.Ctx) where
   standing : C.Dalil Γ (policy.Standing issuer duty)
   promotion : Taayyun duty (policy.approved issuer)
 
-def AuthorityRuling.activeDuty {Γ : C.Ctx} {policy : AuthorityPolicy C}
-    (r : AuthorityRuling policy Γ) : Duty C Γ :=
-  r.promotion.promoted
+abbrev AuthorityRuling.evidenceType {Γ : C.Ctx} {policy : AuthorityPolicy C}
+    (r : AuthorityRuling policy Γ) (P : HanbaliPi C) : C.Hukm Γ :=
+  r.promotion.evidenceType P
 
 def AuthorityRuling.transferDischarge {Γ : C.Ctx} {policy : AuthorityPolicy C}
     (r : AuthorityRuling policy Γ) (P : HanbaliPi C) (S : HanbaliSigma C)
-    (d : r.duty.Discharged P S) : r.activeDuty.Discharged P S :=
-  r.promotion.communalToPromotedAyn P S d
-
-/-- A release names the bearer's own performing unit and its direct evidence. -/
-def AuthorityRuling.extractDirectDischarge {Γ : C.Ctx} {policy : AuthorityPolicy C}
-    (r : AuthorityRuling policy Γ) {S : HanbaliSigma C} {rule : ReleaseRule r.activeDuty}
-    {x : r.activeDuty.Bearer} (rel : Released rule S x) :
-    (unit : r.activeDuty.Unit) × { _e : r.activeDuty.Performance unit // rule.direct x unit } :=
-  match rel with
-  | .byDirect unit own e => ⟨unit, ⟨e, own⟩⟩
-  | .byCommunal mode _ _ => nomatch mode
+    (d : r.duty.Discharged P S) : C.Dalil Γ (r.evidenceType P) :=
+  r.promotion.communalToGeneric P S d
 
 /-- An issuer's charter carries both premises within the declared scope. -/
 structure AuthorityCharter (policy : AuthorityPolicy C) (issuer : policy.Issuer) where
@@ -1500,11 +1603,11 @@ def AuthorityRuling.carry {Δ Γ : C.Ctx} {policy : AuthorityPolicy C}
     transport (charter.standing_subst r.duty γ inScope) (C.substDalil r.standing γ),
     r.promotion.carry charter.approval γ inScope⟩
 
-theorem AuthorityRuling.activeDuty_carry {Δ Γ : C.Ctx} {policy : AuthorityPolicy C}
+theorem AuthorityRuling.evidenceType_carry {Δ Γ : C.Ctx} {policy : AuthorityPolicy C}
     (r : AuthorityRuling policy Γ) (charter : AuthorityCharter policy r.issuer)
-    (γ : C.Subst Δ Γ) (inScope : charter.approval.inScope r.duty γ) :
-    (r.carry charter γ inScope).activeDuty = r.activeDuty.subst γ :=
-  r.promotion.carried_promotion charter.approval γ inScope
+    (γ : C.Subst Δ Γ) (inScope : charter.approval.inScope r.duty γ) (P : HanbaliPi C) :
+    C.substHukm (r.evidenceType P) γ = (r.carry charter γ inScope).evidenceType P :=
+  r.promotion.carried_evidence charter.approval γ inScope P
 
 /-- A morphism into an extension supplies evidence of its condition. -/
 def conditionOfRefinement {Δ Γ : C.Ctx} {Cond : C.Hukm Γ}
@@ -1527,7 +1630,7 @@ namespace Halaqa.HanbaliCwF.AuthorityRulingCases
 
 open DischargeCases (Judgment terminal extend model products sums)
 open CharterScopeCases
-  (original originalRuling originalDischarge sole within withinRefinement within_scope
+  (original originalRuling originalDischarge within withinRefinement within_scope
     outside outsideRefinement outside_approval_refused)
 
 /-- In this fixture, only the named issuer holds standing, and the charter's
@@ -1553,23 +1656,13 @@ def governingCharter (issuer : policy.Issuer) : AuthorityCharter policy issuer w
 def carried : AuthorityRuling policy within :=
   issued.carry (governingCharter issued.issuer) withinRefinement within_scope
 
-theorem active_duty_carries_within_scope :
-    carried.activeDuty = issued.activeDuty.subst withinRefinement :=
-  issued.activeDuty_carry (governingCharter issued.issuer) withinRefinement within_scope
+theorem evidence_type_carries_within_scope :
+    model.substHukm (issued.evidenceType products) withinRefinement =
+      carried.evidenceType products :=
+  issued.evidenceType_carry (governingCharter issued.issuer) withinRefinement within_scope products
 
-def promotedDischarge : issued.activeDuty.Discharged products sums :=
+def genericDischarge : model.Dalil terminal (issued.evidenceType products) :=
   issued.transferDischarge products sums originalDischarge
-
-def release : ReleaseRule issued.activeDuty := ⟨fun _ _ => True, fun _ => True⟩
-
-def coverage : FullReleaseCoverage release where
-  individual := fun _ _ => ⟨sole, True.intro⟩
-  communal := fun _ _ => True.intro
-
-def directEvidence :
-    (unit : issued.activeDuty.Unit) ×
-      { _e : issued.activeDuty.Performance unit // release.direct sole unit } :=
-  issued.extractDirectDischarge (fullDischargeReleasesAll products sums coverage promotedDischarge sole)
 
 theorem wrong_issuer_lacks_standing
     (evidence : model.Dalil terminal (policy.Standing false original)) : False :=
@@ -1609,8 +1702,7 @@ end Halaqa.HanbaliCwF.AuthorityRulingCases
 
 #print axioms Halaqa.HanbaliCwF.stableUnique_iff_generic
 #print axioms Halaqa.HanbaliCwF.TaayyunWitness.subst
-#print axioms Halaqa.HanbaliCwF.AuthorityRuling.activeDuty_carry
-#print axioms Halaqa.HanbaliCwF.AuthorityRuling.extractDirectDischarge
+#print axioms Halaqa.HanbaliCwF.AuthorityRuling.evidenceType_carry
 #print axioms Halaqa.HanbaliCwF.AuthorityRulingCases.approval_without_standing_cannot_activate
 #print axioms Halaqa.HanbaliCwF.AuthorityRulingCases.outside_refinement_cannot_activate_duty
 #print axioms Halaqa.HanbaliCwF.AuthorityRulingCases.refuted_emergency_blocks_refinement

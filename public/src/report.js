@@ -80,18 +80,21 @@ const DEFAULT = { kind: 'default', stamp: 'Open', why: 'Nobody has qualified thi
 
 const noSoundRoute = (fault, route) => {
   if (!route) return 'Nobody has said how it got here.';
-  const why = fault[route.findings[fault.id]];
-  return route.findings[fault.id] === 'refuted' ? `${why} This route fails, but the report may still be true. Look for another route.` : why;
+  const value = route.findings?.[fault.id];
+  return value === 'refuted'
+    ? `${fault.refuted} This route fails, but the report may still be true. Look for another route.`
+    : fault.unresolved;
 };
 
 // null when the report is verified, otherwise the reason to stop.
 export const verify = ({ intact, routes, findings }) => {
-  const first = value => REPORT_CONDITIONS.find(c => findings[c.id] === value);
-  const faults = routes.map(r => ROUTE_CONDITIONS.find(c => r.findings[c.id] !== 'established'));
+  const refuted = REPORT_CONDITIONS.find(c => findings?.[c.id] === 'refuted');
+  const missing = REPORT_CONDITIONS.find(c => findings?.[c.id] !== 'established');
+  const faults = routes.map(r => ROUTE_CONDITIONS.find(c => r.findings?.[c.id] !== 'established'));
   if (!intact) return rejected('These are not the author’s words. The signature does not match.');
-  if (first('refuted')) return rejected(first('refuted').refuted);
+  if (refuted) return rejected(refuted.refuted);
   if (faults.every(Boolean)) return unresolved(noSoundRoute(faults[0], routes[0]));
-  if (first('unresolved')) return unresolved(first('unresolved').unresolved);
+  if (missing) return unresolved(missing.unresolved);
   return null;
 };
 

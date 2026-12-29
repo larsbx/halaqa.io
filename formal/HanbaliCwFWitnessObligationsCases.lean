@@ -115,6 +115,20 @@ theorem assurance_releases_named_bearer :
   change PLift ((1 : Fin 3) = 1 ∧ (0 : Fin 3) = 0)
   exact ⟨⟨rfl, rfl⟩⟩
 
+def policyHistory (time : Nat) : PersonalPolicy policy multiAgentDuty :=
+  if time = 0 then rules else { rules with live := False }
+
+theorem verified_release_survives_revocation :
+    PersonalReleasedBy policyHistory () (.executive assuranceSeat .ensurePerformance) 1 ∧
+      ¬ PersonalObligation (policyHistory 1) () (.executive assuranceSeat .ensurePerformance) := by
+  refine ⟨personal_release_history_persists (policyAt := policyHistory) (n := 0)
+    assurance_releases_named_bearer (by decide), ?_⟩
+  intro obligation
+  cases obligation with
+  | executive _ _ live _ =>
+    change False at live
+    exact live
+
 #print axioms Halaqa.HanbaliCwF.stableUnique_discharge_iff
 #print axioms Halaqa.HanbaliCwF.ScopedRuling.executiveObligation
 #print axioms Halaqa.HanbaliCwF.WitnessObligationCases.stable_unique_evidence_without_personal_approval
