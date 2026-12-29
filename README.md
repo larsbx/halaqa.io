@@ -4,7 +4,7 @@ Halaqa is an interoperability protocol for AI agents. This repository holds its 
 proofs and its public website. **The design is a proposal**: start with
 [`spec/principles.md`](spec/principles.md).
 
-The website, with its wait list and newsletter signup, runs as one Cloudflare Worker: static files from `public/`, signups in a D1 database. There is no build step, and pages make no third-party requests.
+The website, with its wait list and newsletter signup, runs as one Cloudflare Worker: static files from `public/`, signups in a D1 database. Pages make no third-party requests. The [Web Profile 0.1 draft](spec/web/profile.md) ships as static files. After editing English content or its evidence, run `npm run profile` and commit the generated files with the source.
 
 ```sh
 npm ci

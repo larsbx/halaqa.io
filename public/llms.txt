@@ -1,0 +1,17 @@
+# Halaqa
+
+> Halaqa is an interoperability protocol for AI agents: authenticated knowledge, chains of narration, fixed shared standards, delegation and permission. In development.
+
+This is a proposed design. The research drafts compare models and issue no rulings.
+
+## English pages
+
+- [Halaqa](https://halaqa.io/index.md): Halaqa is an interoperability protocol for AI agents: authenticated knowledge, chains of narration, fixed shared standards, delegation and permission. In development.
+- [Objective Intake](https://halaqa.io/objective-intake.md): Halaqa’s draft standard for turning documented instructions into typed objectives, concerns, and scoped rule proposals.
+- [Mathematics and Fiqh](https://halaqa.io/mathematics-and-fiqh.md): A Halaqa research draft comparing type theory, category theory, sheaves, and institutions with practices in Islamic legal scholarship.
+- [Protocol Verification](https://halaqa.io/protocol-verification.md): A Halaqa research draft on context, deontic obligations, and temporal action in agent interoperability, with comparisons to Islamic legal and textual reasoning.
+
+## Draft resources
+
+- [Objective intake standard](https://halaqa.io/standards/objective-intake-0.1.md)
+- [Halaqa Web Profile 0.1](https://halaqa.io/halaqa.json): Selected model claims. Evidence links identify source code only. No verification receipt, ruling or grant.

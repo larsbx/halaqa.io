@@ -13,6 +13,7 @@ Who said what, when, and under whose rules?
 | Proof | `formal/Report.lean` | planned |
 | Reference code | `spec/report/report.py` | planned |
 | Vectors | `spec/report/vectors.json` | planned |
+| Web draft | [`spec/web/profile.md`](../../spec/web/profile.md) | exists |
 
 ## Open
 
