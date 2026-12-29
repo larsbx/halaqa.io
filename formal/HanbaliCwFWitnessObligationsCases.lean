@@ -14,7 +14,7 @@ def teamMember (who : Fin 3) : teamDuty.Bearer := fun _ => who
 def onlyTeam : teamDuty.Unit := fun _ => ()
 
 theorem uniqueTeam : StableUnique onlyTeam := by
-  apply (stableUnique_iff_generic onlyTeam).mpr
+  apply (stableUnique_iff_generic (C := SetCwF) (A := teamDuty.Qualified) onlyTeam).mpr
   funext point
   exact Subsingleton.elim (point.2 : Unit) ()
 
@@ -40,7 +40,7 @@ theorem unique_team_does_not_individualize_every_bearer :
 theorem stable_unique_evidence_without_personal_approval :
     Nonempty (SetCwF.Dalil Unit (SetPi.pi teamDuty.Qualified teamDuty.Discharge)) ∧
       ¬ PersonalObligation refusingRules () (.factual (teamMember 0)) := by
-  refine ⟨(stableUnique_discharge_iff SetPi SetSigma uniqueTeam).mp ?_, ?_⟩
+  refine ⟨(stableUnique_discharge_iff (D := teamDuty) SetPi SetSigma uniqueTeam).mp ?_, ?_⟩
   · exact ⟨fun _ => ⟨(), ()⟩⟩
   · exact no_factual_obligation_without_approval (fun refused => refused)
 

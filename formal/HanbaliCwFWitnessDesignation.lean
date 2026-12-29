@@ -122,11 +122,10 @@ def ScopedRuling.communalToActive_of_factual {Γ : C.Ctx} {policy : AuthorityPol
     (U : UnitStructure C) (P : HanbaliPi C) (S : HanbaliSigma C)
     (witness : TaayyunWitness C r.duty.Qualified) (factual : r.basis = .factual witness)
     (ev : r.duty.Discharged P S) : r.Evidence U P S := by
-  have evidence : C.Dalil Γ (P.pi r.duty.Qualified r.duty.Discharge) :=
-    communalToIndividualOfGeneric P S witness.unit witness.generic
-      (transport (r.duty.evidenceType_of_communal P S r.communal) ev)
-  simpa only [ScopedRuling.Evidence, RulingBasis.Evidence, factual, RulingBasis.evidenceType]
-    using evidence
+  change C.Dalil Γ (r.basis.evidenceType U P S)
+  rw [factual]
+  exact communalToIndividualOfGeneric P S witness.unit witness.generic
+    (transport (r.duty.evidenceType_of_communal P S r.communal) ev)
 
 theorem ScopedRuling.factual_discharge_iff {Γ : C.Ctx} {policy : AuthorityPolicy C}
     {designates : ExecutiveApproval policy} (r : ScopedRuling policy designates Γ)
