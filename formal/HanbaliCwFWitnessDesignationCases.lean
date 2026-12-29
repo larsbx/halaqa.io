@@ -49,10 +49,10 @@ def communalByOther : (executive false).duty.Discharged products sums :=
 
 /-- Communal discharge can exist while the individually designated duty is open. -/
 theorem other_performer_cannot_discharge_executive_order
-    (ev : ((executive false).activeDuty units).Discharged products sums) : False :=
+    (ev : (executive false).Evidence units products sums) : False :=
   Bool.noConfusion (((designated false).performanceOfActive units products sums ev).val ()).down
 
-def designatedSecondDischarge : ((executive true).activeDuty units).Discharged products sums :=
+def designatedSecondDischarge : (executive true).Evidence units products sums :=
   (designated true).activeOfPerformance units products sums secondPerformance
 
 def designated_performance_discharges_community : duty.Discharged products sums :=
@@ -63,7 +63,7 @@ def factual : ScopedRuling policy executiveApproval terminal :=
 
 theorem factual_transfers_both_ways :
     Nonempty (factual.duty.Discharged products sums) ↔
-      Nonempty ((factual.activeDuty units).Discharged products sums) :=
+      Nonempty (factual.Evidence units products sums) :=
   factual.factual_discharge_iff units products sums AuthorityRulingCases.issued.promotion.witness rfl
 
 def executiveInside : ScopedRuling policy executiveApproval within :=

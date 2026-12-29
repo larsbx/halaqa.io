@@ -51,4 +51,12 @@ readings and the open review question.
 `HanbaliCwF` modules up to scoped rulings, and leaves out the later vector quorums and witness
 designation. The modules are the source. `npm test` fails when a copy differs from its module.
 
+[Witness designation](HanbaliCwFWitnessDesignation.lean) proves when discharge
+evidence transfers between the communal and generic judgments. The
+[bearer-specific model](HanbaliCwFWitnessObligations.lean) takes the governing
+rule, the required act, and the applicable release judgments as inputs.
+[Finite-set checks](HanbaliCwFWitnessObligationsCases.lean) cover a unique
+coalition, an indispensable bearer with multiple feasible teams, and the
+difference between arranging sufficient performance and personally performing.
+
 Licensed under [Apache 2.0](../LICENSE).

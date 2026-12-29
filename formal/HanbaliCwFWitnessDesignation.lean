@@ -4,9 +4,9 @@ import HanbaliCwFVectorQuorums
 /-!
 # Factual taʿayyun and executive designation
 
-Research draft. Factual promotion depends on stable uniqueness. Executive
-designation names a bearer and performing unit under an explicit approval
-for that selection. The discharge maps concern evidence for the two duties.
+Research draft. Stable uniqueness converts discharge evidence. Executive
+designation names a bearer and a performing unit. A bearer-specific obligation
+requires the separate premises in HanbaliCwFWitnessObligations.
 -/
 
 namespace Halaqa.HanbaliCwF
@@ -70,16 +70,21 @@ def Designation.originalBearer {Γ : C.Ctx} {D : Duty C Γ} (seat : Designation 
     (U : UnitStructure C) (_activeBearer : (seat.activeDuty U).Bearer) : D.Bearer :=
   seat.bearer
 
-def RulingBasis.activeDuty {Γ : C.Ctx} {D : Duty C Γ} (basis : RulingBasis D)
-    (U : UnitStructure C) : Duty C Γ :=
+/-- The factual branch yields a judgment about evidence, with no bearer projection. -/
+def RulingBasis.evidenceType {Γ : C.Ctx} {D : Duty C Γ} (basis : RulingBasis D)
+    (U : UnitStructure C) (P : HanbaliPi C) (S : HanbaliSigma C) : C.Hukm Γ :=
   match basis with
-  | .factual _ => { D with mode := .fardAyn }
-  | .executive seat => seat.activeDuty U
+  | .factual _ => P.pi D.Qualified D.Discharge
+  | .executive seat => (seat.activeDuty U).EvidenceType P S
 
-def ScopedRuling.activeDuty {Γ : C.Ctx} {policy : AuthorityPolicy C}
+abbrev RulingBasis.Evidence {Γ : C.Ctx} {D : Duty C Γ} (basis : RulingBasis D)
+    (U : UnitStructure C) (P : HanbaliPi C) (S : HanbaliSigma C) :=
+  C.Dalil Γ (basis.evidenceType U P S)
+
+abbrev ScopedRuling.Evidence {Γ : C.Ctx} {policy : AuthorityPolicy C}
     {designates : ExecutiveApproval policy} (r : ScopedRuling policy designates Γ)
-    (U : UnitStructure C) : Duty C Γ :=
-  r.basis.activeDuty U
+    (U : UnitStructure C) (P : HanbaliPi C) (S : HanbaliSigma C) :=
+  r.basis.Evidence U P S
 
 def Designation.activeOfPerformance {Γ : C.Ctx} {D : Duty C Γ} (seat : Designation D)
     (U : UnitStructure C) (P : HanbaliPi C) (S : HanbaliSigma C)
@@ -99,7 +104,7 @@ def Designation.performanceOfActive {Γ : C.Ctx} {D : Duty C Γ} (seat : Designa
 
 def RulingBasis.activeToCommunal {Γ : C.Ctx} {D : Duty C Γ} (basis : RulingBasis D)
     (U : UnitStructure C) (P : HanbaliPi C) (S : HanbaliSigma C)
-    (communal : D.mode = .fardKifayah) (ev : (basis.activeDuty U).Discharged P S) :
+    (communal : D.mode = .fardKifayah) (ev : basis.Evidence U P S) :
     D.Discharged P S := by
   apply transport (D.evidenceType_of_communal P S communal).symm
   cases basis with
@@ -109,26 +114,35 @@ def RulingBasis.activeToCommunal {Γ : C.Ctx} {D : Duty C Γ} (basis : RulingBas
 def ScopedRuling.activeToCommunal {Γ : C.Ctx} {policy : AuthorityPolicy C}
     {designates : ExecutiveApproval policy} (r : ScopedRuling policy designates Γ)
     (U : UnitStructure C) (P : HanbaliPi C) (S : HanbaliSigma C)
-    (ev : (r.activeDuty U).Discharged P S) : r.duty.Discharged P S :=
+    (ev : r.Evidence U P S) : r.duty.Discharged P S :=
   r.basis.activeToCommunal U P S r.communal ev
 
 def ScopedRuling.communalToActive_of_factual {Γ : C.Ctx} {policy : AuthorityPolicy C}
     {designates : ExecutiveApproval policy} (r : ScopedRuling policy designates Γ)
     (U : UnitStructure C) (P : HanbaliPi C) (S : HanbaliSigma C)
     (witness : TaayyunWitness C r.duty.Qualified) (factual : r.basis = .factual witness)
-    (ev : r.duty.Discharged P S) : (r.activeDuty U).Discharged P S := by
-  unfold activeDuty RulingBasis.activeDuty
-  rw [factual]
-  exact communalToIndividualOfGeneric P S witness.unit witness.generic
-    (transport (r.duty.evidenceType_of_communal P S r.communal) ev)
+    (ev : r.duty.Discharged P S) : r.Evidence U P S := by
+  have evidence : C.Dalil Γ (P.pi r.duty.Qualified r.duty.Discharge) :=
+    communalToIndividualOfGeneric P S witness.unit witness.generic
+      (transport (r.duty.evidenceType_of_communal P S r.communal) ev)
+  simpa only [ScopedRuling.Evidence, RulingBasis.Evidence, factual, RulingBasis.evidenceType]
+    using evidence
 
 theorem ScopedRuling.factual_discharge_iff {Γ : C.Ctx} {policy : AuthorityPolicy C}
     {designates : ExecutiveApproval policy} (r : ScopedRuling policy designates Γ)
     (U : UnitStructure C) (P : HanbaliPi C) (S : HanbaliSigma C)
     (witness : TaayyunWitness C r.duty.Qualified) (factual : r.basis = .factual witness) :
-    Nonempty (r.duty.Discharged P S) ↔ Nonempty ((r.activeDuty U).Discharged P S) :=
+    Nonempty (r.duty.Discharged P S) ↔ Nonempty (r.Evidence U P S) :=
   ⟨fun ⟨ev⟩ => ⟨r.communalToActive_of_factual U P S witness factual ev⟩,
     fun ⟨ev⟩ => ⟨r.activeToCommunal U P S ev⟩⟩
+
+/-- Stable uniqueness supplies both evidence maps without an authority premise. -/
+theorem stableUnique_discharge_iff {Γ : C.Ctx} {D : Duty C Γ}
+    (P : HanbaliPi C) (S : HanbaliSigma C) {unit : D.Unit} (unique : StableUnique unit) :
+    Nonempty (C.Dalil Γ (S.sigma D.Qualified D.Discharge)) ↔
+      Nonempty (C.Dalil Γ (P.pi D.Qualified D.Discharge)) :=
+  ⟨fun ⟨ev⟩ => ⟨communalToIndividual P S unit unique ev⟩,
+    fun ⟨ev⟩ => ⟨individualToCommunal P S unit ev⟩⟩
 
 /-- Reindex the evidence basis and supply the legal premises at the destination. -/
 def ScopedRuling.subst {Δ Γ : C.Ctx} {policy : AuthorityPolicy C}
