@@ -86,7 +86,11 @@ npx wrangler d1 execute halaqa-io --remote --command \
   "SELECT list, confirmed_at IS NOT NULL AS confirmed, count(*) AS people FROM signups GROUP BY 1, 2"
 ```
 
+See the [W3 publisher pilot](spec/web/publisher.md) for offline report signing and reader recognition.
+
 ## Deploy
+
+From the release checkout, run `node spec/web/check-live.mjs` after deployment. It checks the six published profile resources for HTTP 200, media type and exact bytes. A local Worker origin may be passed as the first argument.
 
 `npm run deploy` applies migrations and publishes the Worker. It needs a Cloudflare login or `CLOUDFLARE_API_TOKEN`.
 

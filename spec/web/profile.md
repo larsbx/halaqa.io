@@ -2,7 +2,7 @@
 
 **Unsigned research draft for this site.** W1 covers [discovery](discovery.md).
 W2 attaches selected model claims to sources and evidence. These files are
-publication examples. The proposed signed publication flow, qualifier scope
+publication examples. An [offline W3 experiment](publisher.md) signs a detached bundle. The proposed publication flow, qualifier scope
 and interoperable wire format remain open under [Q8 and Q14](../../docs/decisions.md#open).
 
 ## Reading a claim
