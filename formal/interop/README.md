@@ -147,10 +147,15 @@ object with `format: "halaqa.cross-circle.capture/1"`, a nonempty
 host observations under an identified adapter and revision.
 
 ~~~sh
-python3 formal/interop/check_host_replay.py /path/to/observed-host-capture.json
+python3 formal/interop/check_host_replay.py /path/to/observed-host-capture.json \
+  --expected-host-revision "$TRUSTED_HOST_REVISION" \
+  --expected-capture-sha256 "$TRUSTED_CAPTURE_SHA256"
 ~~~
 
-A successful comparison checks finite trace correspondence for the captured
+Supply the expected revision and capture digest from a trusted execution
+receipt outside the capture being checked. The checker binds the JSON bytes
+to that digest and its declared revision to the expected revision. A
+successful comparison checks finite trace correspondence for the captured
 cases. It requires the entire ordered suite, including refusals, initial
 state, and receipt history. General refinement still requires a mapping from
 concrete host steps and effects to model transitions, along with evidence
@@ -198,3 +203,27 @@ For reachability witnesses, run TLC with `--no-invariant --observation=NAME`
 once for each of `secondDischarge`, `referredWithoutEffect`, and
 `pendingConflict`. These witnesses exercise different paths through the
 model. They give reachability evidence independently of a passing invariant.
+
+## Scoped-duty replay and temporal check
+
+[A second suite](duty_scenarios.json) compares every attempted step of both
+ledgers. The fixture expectations cover a sufficient performance by another
+agent, approval and indispensability for factual assignments, different
+receipts for performance and assurance, separate orders for the same
+bearer, revocation, duplication, referral, and epoch rotation. Build
+`CrossCircleCases` and `CrossCircleDuties` after the original context modules
+when running outside CI.
+
+~~~sh
+python3 formal/interop/replay_duties.py
+quint verify formal/interop/cross_circle_duties.qnt --backend=tlc \
+  --apalache-version=0.62.4 --init=initLedger --step=ledgerStep \
+  --invariant=personalReceiptsBound --temporal=ledgerTemporal
+~~~
+
+The TLC check uses two epochs and two personal order slots in the first
+epoch. It checks the bearer on admitted receipts, persistence for the cells
+reachable in that slice, and eventual disposition of the first order under
+weak fairness of its review turn. The Lean trace theorem applies to a
+chosen personal key under the stated trace and fairness premises. Fixture
+replay covers additional actions beyond the finite TLC slice.

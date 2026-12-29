@@ -52,11 +52,16 @@ readings and the open review question.
 designation. The modules are the source. `npm test` fails when a copy differs from its module.
 
 [Witness designation](HanbaliCwFWitnessDesignation.lean) proves when discharge
-evidence transfers between the communal and generic judgments. The
+evidence transfers between the communal and generic judgments. The context
+algebra defines temporal histories and receipt-preserving transitions. The
+[ADR 0001 ledger](CrossCircleDuties.lean) uses those transitions for separate
+communal and personal entries. The
 [bearer-specific model](HanbaliCwFWitnessObligations.lean) takes the governing
 rule, the required act, and the applicable release judgments as inputs.
 [Finite-set checks](HanbaliCwFWitnessObligationsCases.lean) cover a unique
 coalition, an indispensable bearer with multiple feasible teams, and the
 difference between arranging sufficient performance and personally performing.
+The CwF history retains a verified release at its original observation time
+as later readiness and authority change.
 
 Licensed under [Apache 2.0](../LICENSE).
