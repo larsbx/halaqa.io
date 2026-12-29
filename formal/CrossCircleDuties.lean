@@ -152,10 +152,10 @@ private theorem update_advances {K A R : Type} [DecidableEq K]
     (read : K → Entry A R) (target key : K) (change : Entry A R → Entry A R)
     (advances : ∀ e, Entry.Advances e (change e)) :
     Entry.Advances (read key) (update read target change key) := by
-  by_cases same : key = target
-  · simpa only [update, if_pos same] using advances (read key)
-  · simp only [update, if_neg same]
-    exact .same _
+  unfold update
+  split
+  · exact advances _
+  · exact .same _
 
 theorem applyChange_communal_advances (s : State) (c : Change) (epoch : Epoch) :
     Entry.Advances (s.communal epoch) ((s.applyChange c).communal epoch) := by
@@ -233,6 +233,18 @@ theorem personal_receipt_persists {trace : Trace State} (follows : Follows trace
     rcases follows (n + m) with idle | ⟨e, moved⟩
     · exact idle.symm ▸ ih
     · exact Entry.completed_persists (personal_advances moved key) ih
+
+theorem communal_receipt_persists {trace : Trace State} (follows : Follows trace)
+    (epoch : Epoch) {n : Nat} {actor : Agent}
+    (recorded : (trace n).communal epoch = .completed () actor) :
+    ∀ m, (trace (n + m)).communal epoch = .completed () actor := by
+  intro m
+  induction m with
+  | zero => exact recorded
+  | succ m ih =>
+    rcases follows (n + m) with idle | ⟨e, moved⟩
+    · exact idle.symm ▸ ih
+    · exact Entry.completed_persists (communal_advances moved epoch) ih
 
 /-- A review turn may dispose of a pending order by its receipt, or by referral.
 This is a scheduling premise about a host trace. -/
