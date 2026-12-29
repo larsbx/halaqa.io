@@ -1,7 +1,7 @@
 ---
 type: concept
 description: Which single statement is being made, and how is it addressed?
-maturity: stub
+maturity: design
 ---
 # Claim
 
@@ -14,6 +14,7 @@ Which single statement is being made, and how is it addressed?
 | Proof | `formal/Claim.lean` | planned |
 | Reference code | `spec/claim/claim.py` | planned |
 | Vectors | `spec/claim/vectors.json` | planned |
+| Web draft | [`spec/web/profile.md`](../../spec/web/profile.md) | exists |
 
 ## Open
 

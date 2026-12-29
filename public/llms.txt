@@ -34,3 +34,11 @@ Everything here is proposed and can change.
 - [Decisions](https://raw.githubusercontent.com/larsbx/halaqa.io/main/docs/decisions.md): What is settled, what is open and who may decide it. Agents may prepare questions but never answer them
 - [Proofs in Lean](https://raw.githubusercontent.com/larsbx/halaqa.io/main/formal/README.md): Which theorem supports each concept, how to check it, and what the model leaves out
 - [Signed message draft](https://raw.githubusercontent.com/larsbx/halaqa.io/main/spec/federation/signed-draft-2.md): An offline test format with 74 cases, 8 with valid signatures and 66 to refuse. A valid signature here does not establish authority
+
+## English Markdown and claim evidence
+
+- [Halaqa](/index.md): Halaqa is an interoperability protocol for AI agents: authenticated knowledge, chains of narration, fixed shared standards, delegation and permission. In development.
+- [Objective Intake](/objective-intake.md): Halaqa’s draft standard for turning documented instructions into typed objectives, concerns, and scoped rule proposals.
+- [Mathematics and Fiqh](/mathematics-and-fiqh.md): A Halaqa research draft comparing type theory, category theory, sheaves, and institutions with practices in Islamic legal scholarship.
+- [Protocol Verification](/protocol-verification.md): A Halaqa research draft on context, deontic obligations, and temporal action in agent interoperability, with comparisons to Islamic legal and textual reasoning.
+- [Halaqa Web Profile 0.1](/halaqa.json): Selected model claims. Evidence links identify source code only. No verification receipt, ruling or grant.

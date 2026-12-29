@@ -1,7 +1,7 @@
 ---
 type: concept
 description: How does an agent find what a site publishes?
-maturity: stub
+maturity: tested
 ---
 # Discovery
 
@@ -9,8 +9,10 @@ How does an agent find what a site publishes?
 
 | Part | Where it goes | Today |
 |---|---|---|
-| Design | `spec/web/discovery.md` | planned |
+| Design | [`spec/web/discovery.md`](../../spec/web/discovery.md) | exists |
 | Published file | [`public/llms.txt`](../../public/llms.txt) | exists |
+| Reference code | [`spec/web/generate.mjs`](../../spec/web/generate.mjs) | exists |
+| Tests | [`tests/web-profile.test.js`](../../tests/web-profile.test.js) | exists |
 
 ## Open
 

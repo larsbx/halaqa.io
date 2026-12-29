@@ -1,0 +1,323 @@
+{
+  "profile": "halaqa.web/0.1",
+  "status": "unsigned-research-draft",
+  "site": "https://halaqa.io/",
+  "coverage": "Selected model claims. Evidence links identify source code only. No verification receipt, ruling or grant.",
+  "discovery": "https://halaqa.io/llms.txt",
+  "documents": [
+    {
+      "title": "Halaqa",
+      "description": "Halaqa is an interoperability protocol for AI agents: authenticated knowledge, chains of narration, fixed shared standards, delegation and permission. In development.",
+      "url": "https://halaqa.io/",
+      "sha256": "c9cb3a281bac98ee80d928930f5fdf69f8e2cd299c1b020bcfedea99ac7d4648",
+      "markdown": "https://halaqa.io/index.md",
+      "markdownSha256": "c2818e2337f1c067b4d19678c648ee6a4183a906a97682c2bf99c16b6fc81ddb"
+    },
+    {
+      "title": "Objective Intake",
+      "description": "Halaqa’s draft standard for turning documented instructions into typed objectives, concerns, and scoped rule proposals.",
+      "url": "https://halaqa.io/objective-intake.html",
+      "sha256": "35c29c60ce6ba9690deed71f7db88987cbb12fc7da773f57008be9611d258235",
+      "markdown": "https://halaqa.io/objective-intake.md",
+      "markdownSha256": "db0a06be14dc25fb7902d7f593f3747db5164a2fe3552141accbf52caa5970eb"
+    },
+    {
+      "title": "Mathematics and Fiqh",
+      "description": "A Halaqa research draft comparing type theory, category theory, sheaves, and institutions with practices in Islamic legal scholarship.",
+      "url": "https://halaqa.io/mathematics-and-fiqh.html",
+      "sha256": "861958bd3751223853d71d5f4e9c75c63510e9a939dd8dda5ffe0100df477e69",
+      "markdown": "https://halaqa.io/mathematics-and-fiqh.md",
+      "markdownSha256": "e669528b19e1286043fdf464557ee06c6b3ebb1ba2fd1690d77859001dc960bc"
+    },
+    {
+      "title": "Protocol Verification",
+      "description": "A Halaqa research draft on context, deontic obligations, and temporal action in agent interoperability, with comparisons to Islamic legal and textual reasoning.",
+      "url": "https://halaqa.io/protocol-verification.html",
+      "sha256": "48068ea8cb422eb764f2c5031b98270fc6bd9434e24e5c8a52e2536b0c79f248",
+      "markdown": "https://halaqa.io/protocol-verification.md",
+      "markdownSha256": "42964ab0cc3797805ad3ef937b14d538bea11e8ef6d9c28469f4a4e3cd3a5c97"
+    }
+  ],
+  "reports": [
+    {
+      "id": "sha256:17126263625605968e2b1e946c9cf181946bf40b6fbdbcb1d98ca3b7492d28a7",
+      "claimId": "sha256:9986f344a5c1eba4ed86008937a1cd8a9e8346fdb161984a7485b913b0362dae",
+      "claim": {
+        "scope": "Context algebra model with fixed requirements, scope and admitted reports.",
+        "topic": "Context",
+        "question": "Which act, person, place, time and rules is this about?",
+        "statement": "Same context and same reports, same answer"
+      },
+      "source": {
+        "url": "https://halaqa.io/#claim-context",
+        "sha256": "c9cb3a281bac98ee80d928930f5fdf69f8e2cd299c1b020bcfedea99ac7d4648",
+        "language": "en"
+      },
+      "evidence": [
+        {
+          "kind": "lean-model-source",
+          "declaration": "same_reports_same_answer",
+          "url": "https://github.com/larsbx/halaqa.io/blob/6423ca15ce88eea9797af243a3bd7d531ba6bb7d/formal/ContextAlgebra.lean#L235",
+          "sha256": "da908d3ca62f83e98a169ba938f3d7198fed1dd5574ef1dabfffafca48853222"
+        }
+      ]
+    },
+    {
+      "id": "sha256:7ee27fea7fec7b9d30b29588d9f118e9fb3344a18f37b105cbd680c5c8eae0ab",
+      "claimId": "sha256:b2e3c2f7e592358b0e4a036d344b77e77d7beec92dfaefb65a651079a302f41d",
+      "claim": {
+        "scope": "Context algebra model with fixed requirements, scope and admitted reports.",
+        "topic": "Evidence",
+        "question": "Which verified reports speak for it, and which against?",
+        "statement": "Order doesn’t matter, and repeating the same report adds nothing"
+      },
+      "source": {
+        "url": "https://halaqa.io/#claim-evidence",
+        "sha256": "c9cb3a281bac98ee80d928930f5fdf69f8e2cd299c1b020bcfedea99ac7d4648",
+        "language": "en"
+      },
+      "evidence": [
+        {
+          "kind": "lean-model-source",
+          "declaration": "support_congr",
+          "url": "https://github.com/larsbx/halaqa.io/blob/6423ca15ce88eea9797af243a3bd7d531ba6bb7d/formal/ContextAlgebra.lean#L53",
+          "sha256": "da908d3ca62f83e98a169ba938f3d7198fed1dd5574ef1dabfffafca48853222"
+        },
+        {
+          "kind": "lean-model-source",
+          "declaration": "repetition_adds_nothing",
+          "url": "https://github.com/larsbx/halaqa.io/blob/6423ca15ce88eea9797af243a3bd7d531ba6bb7d/formal/ContextAlgebra.lean#L241",
+          "sha256": "da908d3ca62f83e98a169ba938f3d7198fed1dd5574ef1dabfffafca48853222"
+        }
+      ]
+    },
+    {
+      "id": "sha256:45cb0bec7c81e9b7f479456b4e5ada871a5b583b272206bdfa3576bf00c62b99",
+      "claimId": "sha256:d3a1aa868dca20898298a8c4b5fe00eb8729cc1dee1b2d2be1d8f94291384208",
+      "claim": {
+        "scope": "Context algebra model with fixed requirements, scope and admitted reports.",
+        "topic": "Authority",
+        "question": "Who may act, on whose behalf?",
+        "statement": "Delegating it can only narrow it"
+      },
+      "source": {
+        "url": "https://halaqa.io/#claim-authority",
+        "sha256": "c9cb3a281bac98ee80d928930f5fdf69f8e2cd299c1b020bcfedea99ac7d4648",
+        "language": "en"
+      },
+      "evidence": [
+        {
+          "kind": "lean-model-source",
+          "declaration": "authority_narrows",
+          "url": "https://github.com/larsbx/halaqa.io/blob/6423ca15ce88eea9797af243a3bd7d531ba6bb7d/formal/ContextAlgebra.lean#L337",
+          "sha256": "da908d3ca62f83e98a169ba938f3d7198fed1dd5574ef1dabfffafca48853222"
+        }
+      ]
+    },
+    {
+      "id": "sha256:0cf931bbd012a28ecb67a83c8d8413e157cc4d5a000df24df161ceed4a43d3a3",
+      "claimId": "sha256:657f3501998155da298075e34fd9fa9efd9d76e0c093b7613d99b9043eeab7ab",
+      "claim": {
+        "scope": "Context algebra model with fixed requirements, scope and admitted reports.",
+        "topic": "Gate",
+        "question": "What must be present, and what must be absent?",
+        "statement": "One missing condition or one standing impediment holds it shut"
+      },
+      "source": {
+        "url": "https://halaqa.io/#claim-gate",
+        "sha256": "c9cb3a281bac98ee80d928930f5fdf69f8e2cd299c1b020bcfedea99ac7d4648",
+        "language": "en"
+      },
+      "evidence": [
+        {
+          "kind": "lean-model-source",
+          "declaration": "gate_open_iff",
+          "url": "https://github.com/larsbx/halaqa.io/blob/6423ca15ce88eea9797af243a3bd7d531ba6bb7d/formal/ContextAlgebra.lean#L213",
+          "sha256": "da908d3ca62f83e98a169ba938f3d7198fed1dd5574ef1dabfffafca48853222"
+        }
+      ]
+    },
+    {
+      "id": "sha256:7f99a3520e624d48e32e291be51efa7218c2a72a5a3b53c1ba68f6c76bef5f9c",
+      "claimId": "sha256:f17a626a9c460b547cc79530269f823b3bec9c25e88727ace866b07847f312bf",
+      "claim": {
+        "scope": "Context algebra model with fixed requirements, scope and admitted reports.",
+        "topic": "Verdict",
+        "question": "What follows from what we know?",
+        "statement": "Silence permits nothing unless a cited default says so"
+      },
+      "source": {
+        "url": "https://halaqa.io/#claim-verdict",
+        "sha256": "c9cb3a281bac98ee80d928930f5fdf69f8e2cd299c1b020bcfedea99ac7d4648",
+        "language": "en"
+      },
+      "evidence": [
+        {
+          "kind": "lean-model-source",
+          "declaration": "silence_is_not_permission",
+          "url": "https://github.com/larsbx/halaqa.io/blob/6423ca15ce88eea9797af243a3bd7d531ba6bb7d/formal/ContextAlgebra.lean#L249",
+          "sha256": "da908d3ca62f83e98a169ba938f3d7198fed1dd5574ef1dabfffafca48853222"
+        },
+        {
+          "kind": "lean-model-source",
+          "declaration": "silence_needs_defaults",
+          "url": "https://github.com/larsbx/halaqa.io/blob/6423ca15ce88eea9797af243a3bd7d531ba6bb7d/formal/ContextAlgebra.lean#L297",
+          "sha256": "da908d3ca62f83e98a169ba938f3d7198fed1dd5574ef1dabfffafca48853222"
+        }
+      ]
+    },
+    {
+      "id": "sha256:917563bcef8f22717f743829c935353ae4e389635a5bfb101dc5af1ca4e7605d",
+      "claimId": "sha256:a19b1b2c141c624e5ebb181c7829d19c97eb5d2013390541ddf97c1667a9370d",
+      "claim": {
+        "scope": "Context algebra model with fixed requirements, scope and admitted reports.",
+        "topic": "Carrying",
+        "question": "Does the answer still hold somewhere else?",
+        "statement": "Only if nothing it depends on has changed"
+      },
+      "source": {
+        "url": "https://halaqa.io/#claim-carrying",
+        "sha256": "c9cb3a281bac98ee80d928930f5fdf69f8e2cd299c1b020bcfedea99ac7d4648",
+        "language": "en"
+      },
+      "evidence": [
+        {
+          "kind": "lean-model-source",
+          "declaration": "descends_iff",
+          "url": "https://github.com/larsbx/halaqa.io/blob/6423ca15ce88eea9797af243a3bd7d531ba6bb7d/formal/ContextAlgebra.lean#L311",
+          "sha256": "da908d3ca62f83e98a169ba938f3d7198fed1dd5574ef1dabfffafca48853222"
+        }
+      ]
+    },
+    {
+      "id": "sha256:6989879d636419dd5d3656f90dde5e81b75acfd1cde961f3cc4e8de13cd0d534",
+      "claimId": "sha256:048f0f29a6c676925a8ccd665ce3e2b4ad2159ab48b3e804531540c3f9517a01",
+      "claim": {
+        "scope": "Context algebra model with fixed requirements, scope and admitted reports.",
+        "topic": "Agreement",
+        "question": "Can these verdicts stand together?",
+        "statement": "Yes, unless two differ on the same case"
+      },
+      "source": {
+        "url": "https://halaqa.io/#claim-agreement",
+        "sha256": "c9cb3a281bac98ee80d928930f5fdf69f8e2cd299c1b020bcfedea99ac7d4648",
+        "language": "en"
+      },
+      "evidence": [
+        {
+          "kind": "lean-model-source",
+          "declaration": "agree_iff_no_clash",
+          "url": "https://github.com/larsbx/halaqa.io/blob/6423ca15ce88eea9797af243a3bd7d531ba6bb7d/formal/ContextAlgebra.lean#L376",
+          "sha256": "da908d3ca62f83e98a169ba938f3d7198fed1dd5574ef1dabfffafca48853222"
+        }
+      ]
+    },
+    {
+      "id": "sha256:09243930133a3bd4329ef2093d59e57d2db66bb2774374ea618365a87a8e749f",
+      "claimId": "sha256:717a69af5f6c7b10efa4eb2cfbf69c2d7df952b52669574eaed69669b6aff49b",
+      "claim": {
+        "scope": "Context algebra model with fixed requirements, scope and admitted reports.",
+        "topic": "Summary",
+        "question": "What may be left out when conveying it?",
+        "statement": "Only what can never change the answer"
+      },
+      "source": {
+        "url": "https://halaqa.io/#claim-summary",
+        "sha256": "c9cb3a281bac98ee80d928930f5fdf69f8e2cd299c1b020bcfedea99ac7d4648",
+        "language": "en"
+      },
+      "evidence": [
+        {
+          "kind": "lean-model-source",
+          "declaration": "descends_iff",
+          "url": "https://github.com/larsbx/halaqa.io/blob/6423ca15ce88eea9797af243a3bd7d531ba6bb7d/formal/ContextAlgebra.lean#L311",
+          "sha256": "da908d3ca62f83e98a169ba938f3d7198fed1dd5574ef1dabfffafca48853222"
+        }
+      ]
+    },
+    {
+      "id": "sha256:6b9efacc9fd08d4135c6d51b97f8f43d5dccd193a9ce5625ad8ee54f6327b482",
+      "claimId": "sha256:fcaaded3967a8fac27eb271a4e239be377c4b40940d25f4cf94ca80d4f4ad16e",
+      "claim": {
+        "scope": "Synthetic cross-circle schedule with fair service. Referral counts as disposition.",
+        "statement": "A pending review ends in a discharge or a referral, as long as the reviewer eventually gets a turn"
+      },
+      "source": {
+        "url": "https://halaqa.io/#claim-progress",
+        "sha256": "c9cb3a281bac98ee80d928930f5fdf69f8e2cd299c1b020bcfedea99ac7d4648",
+        "language": "en"
+      },
+      "evidence": [
+        {
+          "kind": "lean-model-source",
+          "declaration": "Schedule.eventual_disposition",
+          "url": "https://github.com/larsbx/halaqa.io/blob/6423ca15ce88eea9797af243a3bd7d531ba6bb7d/formal/CrossCircleProgress.lean#L295",
+          "sha256": "8ce391ee1a384a5dcfdb7b319e00bc09c041f8ab61a60d43a6391c193039dcb7"
+        }
+      ]
+    },
+    {
+      "id": "sha256:681a4686dfba7692ab0b808ab9291f49e4c97a2acbd94db2fa55cdb44dc46860",
+      "claimId": "sha256:19c8de105ce2e0f7bc11b291cbd294540f3294986715893a94d5e8b2c9afa328",
+      "claim": {
+        "scope": "Objective intake model, renaming atoms of a conjunctive guard.",
+        "statement": "Substitution preserves a guard’s evaluation when its inputs are transported with it."
+      },
+      "source": {
+        "url": "https://halaqa.io/objective-intake.html#claim-guard",
+        "sha256": "35c29c60ce6ba9690deed71f7db88987cbb12fc7da773f57008be9611d258235",
+        "language": "en"
+      },
+      "evidence": [
+        {
+          "kind": "lean-model-source",
+          "declaration": "Guard.resolve_rename",
+          "url": "https://github.com/larsbx/halaqa.io/blob/6423ca15ce88eea9797af243a3bd7d531ba6bb7d/formal/ObjectiveIntake.lean#L159",
+          "sha256": "7cfde731d29ae9faf860e0b5dff0a576a4b2010fde5c9f4d64642dabd8cf0076"
+        }
+      ]
+    },
+    {
+      "id": "sha256:b60531e6c66038ef9beed6bf0e7961b6727f383a6f0bbcfcd389f1705ed9d56c",
+      "claimId": "sha256:91f976bdc9918ae80a2cb35400a80a321c86b476b9ba99e62918118d3c2905ed",
+      "claim": {
+        "scope": "Individual mode of the scoped duty model. Release requires a direct performance for that bearer.",
+        "statement": "In individual mode it requires direct evidence for that bearer."
+      },
+      "source": {
+        "url": "https://halaqa.io/mathematics-and-fiqh.html#claim-release",
+        "sha256": "861958bd3751223853d71d5f4e9c75c63510e9a939dd8dda5ffe0100df477e69",
+        "language": "en"
+      },
+      "evidence": [
+        {
+          "kind": "lean-model-source",
+          "declaration": "individual_release_has_direct_evidence",
+          "url": "https://github.com/larsbx/halaqa.io/blob/6423ca15ce88eea9797af243a3bd7d531ba6bb7d/formal/HanbaliCwFScopedDuties.lean#L81",
+          "sha256": "3ce89684f33189c896ff56f43781fbaf3d9afcfeb081619a57b0e0a086d5679d"
+        }
+      ]
+    },
+    {
+      "id": "sha256:fb3fbb44184309e18945e24eaa4775cfed858d6445dc3a8e590d6fbbf08e3bf4",
+      "claimId": "sha256:d21db998802ad4127a1e5c50dedaa6d63fe24186a04d0521d7c98920e59d3042",
+      "claim": {
+        "scope": "Circle B in the synthetic cross-circle pilot, with a summary-only grant.",
+        "statement": "The full report is outside the reviewer's disclosure grant."
+      },
+      "source": {
+        "url": "https://halaqa.io/protocol-verification.html#claim-disclosure",
+        "sha256": "48068ea8cb422eb764f2c5031b98270fc6bd9434e24e5c8a52e2536b0c79f248",
+        "language": "en"
+      },
+      "evidence": [
+        {
+          "kind": "lean-model-source",
+          "declaration": "authorization_requires_summary",
+          "url": "https://github.com/larsbx/halaqa.io/blob/6423ca15ce88eea9797af243a3bd7d531ba6bb7d/formal/CrossCircle.lean#L150",
+          "sha256": "2617a23512c0ebba7c590e48502ff69fd8ac29906e6550993b879d952de6af25"
+        }
+      ]
+    }
+  ]
+}
