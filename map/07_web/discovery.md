@@ -10,7 +10,7 @@ How does an agent find what a site publishes?
 | Part | Where it goes | Today |
 |---|---|---|
 | Design | `spec/web/discovery.md` | planned |
-| Published file | `public/llms.txt` | planned |
+| Published file | [`public/llms.txt`](../../public/llms.txt) | exists |
 
 ## Open
 
