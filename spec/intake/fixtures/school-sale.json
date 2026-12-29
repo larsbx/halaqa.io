@@ -118,69 +118,69 @@
       ]
     },
     {
-      "id": "wudu",
+      "id": "sale",
       "revision": "1",
       "clauses": [
         {
-          "id": "wudu-assessment",
-          "text": "The touch-study fixture applies at assessment.",
+          "id": "sale-assessment",
+          "text": "The sale-study fixture applies at assessment.",
           "kind": "context",
           "mapping": {
-            "circle": "wudu-fixture",
+            "circle": "sale-fixture",
             "charter": "charter-1",
-            "profile": "touch-study",
+            "profile": "sale-study",
             "profile_revision": "1",
             "actor": "reviewer",
-            "action": "assess-touch",
-            "object": "wudu",
+            "action": "assess-fault",
+            "object": "acceptance",
             "purpose": "source-review",
             "phase": "assessment"
           }
         },
         {
-          "id": "assess-touch",
-          "text": "Record whether touch affects existing wuḍūʾ in the fixture.",
+          "id": "assess-fault",
+          "text": "Record whether a fault affects the buyer's acceptance in the fixture.",
           "kind": "objective",
           "mapping": {
-            "context": "wudu-assessment",
+            "context": "sale-assessment",
             "aim": "Record the result under the fixture profile",
             "criterion": "Record a validity finding when the scoped conditions are established"
           }
         },
         {
           "id": "keep-observations-distinct",
-          "text": "Record intent, pleasure and concurrent desire separately.",
+          "text": "Record when the fault was found, whether the seller disputes it and whether it was present at sale separately.",
           "kind": "objective",
           "mapping": {
-            "context": "wudu-assessment",
-            "aim": "Record intent, pleasure and concurrent desire separately",
+            "context": "sale-assessment",
+            "aim": "Record when the fault was found, whether the seller disputes it and whether it was present at sale separately",
             "criterion": "Check that the three observations have distinct premise IDs"
           }
         },
         {
           "id": "conflation",
-          "text": "Intent or pleasure could be mistaken for concurrent desire.",
+          "text": "An early find or an undisputed claim could be mistaken for a fault present at sale.",
           "kind": "concern",
           "mapping": {
-            "context": "wudu-assessment",
+            "context": "sale-assessment",
             "affected": "source-reviewer",
-            "risk": "Intent or pleasure could be mistaken for concurrent desire",
+            "risk": "An early find or an undisputed claim could be mistaken for a fault present at sale",
             "exposure": "action",
             "objectives": [
-              "assess-touch",
+              "assess-fault",
               "keep-observations-distinct"
             ],
             "role": "guards"
           }
         },
         {
-          "id": "touch-with-shahwa",
-          "text": "For this fixture, established concurrent desire triggers the nullifies branch.",
+          "id": "fault-at-sale",
+          "text": "For this fixture, a fault established as present at sale triggers the nullifies branch.",
           "kind": "rule",
           "mapping": {
-            "context": "wudu-assessment",
+            "context": "sale-assessment",
             "objectives": [
-              "assess-touch",
+              "assess-fault",
               "keep-observations-distinct"
             ],
             "links": [
@@ -189,15 +189,15 @@
                 "role": "guards"
               }
             ],
-            "principle": "For this fixture, established concurrent desire triggers the nullifies branch.",
+            "principle": "For this fixture, a fault established as present at sale triggers the nullifies branch.",
             "authority_refs": [
-              "synthetic-touch-profile"
+              "synthetic-sale-profile"
             ],
             "deontic": {
               "plane": "validity",
               "conditions": [
-                "touch",
-                "concurrent-shahwa"
+                "fault",
+                "present-at-sale"
               ],
               "impediments": [],
               "verdicts": [
@@ -207,13 +207,13 @@
           }
         },
         {
-          "id": "touch-without-shahwa",
-          "text": "For this fixture, established absence of concurrent desire selects the preserves branch.",
+          "id": "fault-after-sale",
+          "text": "For this fixture, a fault established as absent at sale selects the preserves branch.",
           "kind": "rule",
           "mapping": {
-            "context": "wudu-assessment",
+            "context": "sale-assessment",
             "objectives": [
-              "assess-touch",
+              "assess-fault",
               "keep-observations-distinct"
             ],
             "links": [
@@ -222,17 +222,17 @@
                 "role": "guards"
               }
             ],
-            "principle": "For this fixture, established absence of concurrent desire selects the preserves branch.",
+            "principle": "For this fixture, a fault established as absent at sale selects the preserves branch.",
             "authority_refs": [
-              "synthetic-touch-profile"
+              "synthetic-sale-profile"
             ],
             "deontic": {
               "plane": "validity",
               "conditions": [
-                "touch"
+                "fault"
               ],
               "impediments": [
-                "concurrent-shahwa"
+                "present-at-sale"
               ],
               "verdicts": [
                 "preserves"
@@ -241,19 +241,19 @@
           }
         },
         {
-          "id": "intent-without-pleasure",
-          "text": "Intent is present, pleasure is absent, and concurrent desire is unrecorded.",
+          "id": "early-and-undisputed",
+          "text": "The fault was found on the first day, the seller does not dispute it, and its presence at sale is unrecorded.",
           "kind": "unresolved",
           "mapping": {
-            "question": "What evidence, if any, establishes concurrent desire for this description?"
+            "question": "What evidence, if any, establishes that the fault was present at sale?"
           }
         },
         {
-          "id": "pleasure-without-intent",
-          "text": "Pleasure is present, intent is absent, and concurrent desire is unrecorded.",
+          "id": "late-and-disputed",
+          "text": "The fault was found later, the seller disputes it, and its presence at sale is unrecorded.",
           "kind": "unresolved",
           "mapping": {
-            "question": "What evidence, if any, establishes concurrent desire for this description?"
+            "question": "What evidence, if any, establishes that the fault was present at sale?"
           }
         }
       ]
