@@ -1,5 +1,5 @@
 import CrossCircleDuties
-import CrossCircleCases
+import CrossCircleCapture
 
 namespace Halaqa.CrossCircle.Duties.Cases
 

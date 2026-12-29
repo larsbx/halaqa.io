@@ -143,7 +143,7 @@ object with `format: "halaqa.cross-circle.capture/1"`, a nonempty
 `name`, its observed `initial` state, and `steps`. Each step contains its
 `event`, observed `accepted` and `state`, and observed `status`,
 `summaryAuth`, and `fullAuth`. The state projection matches
-[the Lean exporter](../CrossCircleCases.lean). Collect it from actual
+[the Lean exporter](../CrossCircleCapture.lean). Collect it from actual
 host observations under an identified adapter and revision.
 
 ~~~sh
@@ -173,6 +173,7 @@ mkdir -p build/interop
 export LEAN_PATH="$PWD/build/interop"
 lean -DwarningAsError=true -o "$LEAN_PATH/ContextAlgebra.olean" formal/ContextAlgebra.lean
 lean -DwarningAsError=true -o "$LEAN_PATH/CrossCircle.olean" formal/CrossCircle.lean
+lean -DwarningAsError=true -o "$LEAN_PATH/CrossCircleCapture.olean" formal/CrossCircleCapture.lean
 python3 formal/interop/replay.py
 ~~~
 
@@ -211,7 +212,7 @@ ledgers. The fixture expectations cover a sufficient performance by another
 agent, approval and indispensability for factual assignments, different
 receipts for performance and assurance, separate orders for the same
 bearer, revocation, duplication, referral, and epoch rotation. Build
-`CrossCircleCases` and `CrossCircleDuties` after the original context modules
+`CrossCircleCapture` and `CrossCircleDuties` after the original context modules
 when running outside CI.
 
 ~~~sh
