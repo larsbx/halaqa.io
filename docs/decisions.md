@@ -17,6 +17,7 @@ questions and evidence for an open decision. It never answers one.
 | A new charter or epoch needs a new declaration from everyone | 2026-12-25 |
 | The ICM-H methodology is retired from the protocol | 2026-12-26 |
 | The protocol lives in this repository, in public. The private `halaqa` repository is retired | 2026-12-26 |
+| Retiring ICM-H covers that earlier implementation only. Organising this repository's concepts in folders, as in [`map/`](../map/CONTEXT.md), goes ahead | 2026-12-29 |
 
 ## Open
 

@@ -1,7 +1,8 @@
 # Working in this repository
 
 The site, and Halaqa's protocol design and proofs. Start with [`README.md`](README.md), then
-[`spec/principles.md`](spec/principles.md).
+[`spec/principles.md`](spec/principles.md). To find a concept, or where a missing part goes,
+use the [map](map/CONTEXT.md).
 
 - **Never answer an open decision.** [`docs/decisions.md`](docs/decisions.md) names
   who may. Prepare questions and evidence, and leave the answer to them.

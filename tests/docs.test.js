@@ -7,7 +7,7 @@ import { parseHTML } from 'linkedom';
 
 const root = join(import.meta.dirname, '..');
 const read = path => readFileSync(join(root, path), 'utf8');
-const DOCS = globSync(['*.md', '{spec,docs,formal}/**/*.md'], { cwd: root });
+const DOCS = globSync(['*.md', '{spec,docs,formal,map}/**/*.md'], { cwd: root }).filter(p => !p.includes('_templates'));
 const all = (text, re) => [...text.matchAll(re)].map(m => m[1]);
 const rows = path => read(path).split('\n').filter(l => l.startsWith('|')).map(l => l.split('|').slice(1, -1).map(c => c.trim()));
 const names = cell => all(cell, /`([\w.]+)`/g);
