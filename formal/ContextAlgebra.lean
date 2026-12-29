@@ -415,7 +415,8 @@ theorem leadsTo_of_fair_service {State : Type} {trace : Trace State}
     LeadsTo trace pending disposed := by
   classical
   intro n opened
-  by_contra noDisposition
+  apply Classical.byContradiction
+  intro noDisposition
   have absent : ∀ m, n ≤ m → ¬ disposed (trace m) :=
     fun m hm done => noDisposition ⟨m, hm, done⟩
   have stays : ∀ offset, pending (trace (n + offset)) := by
