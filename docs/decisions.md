@@ -17,6 +17,7 @@ questions and evidence for an open decision. It never answers one.
 | A new charter or epoch needs a new declaration from everyone | 2026-12-25 |
 | The ICM-H methodology is retired from the protocol | 2026-12-26 |
 | The protocol lives in this repository, in public. The private `halaqa` repository is retired | 2026-12-26 |
+| *Ittiṣāl*, *ʿadāla* and *ḍabṭ* are judged for each route. A failed route leaves the report unresolved, and one sound route is enough | 2026-12-29 |
 | Retiring ICM-H covers that earlier implementation only. Organising this repository's concepts in folders, as in [`map/`](../map/CONTEXT.md), goes ahead | 2026-12-29 |
 
 ## Open
@@ -93,8 +94,6 @@ together, or record the difference here.
 | `Admission` has five outcomes, one of them accepted | `check` gives five outcomes, and accepting is a separate step | Show accepting as its own step on the site |
 | Stated objectives that clash are rejected | Only acts beyond the charter fail; a missing undertaking is unresolved | Say what makes two objectives clash |
 | The example rejects or suspends a report | Verification is an instance of `resolve`, so findings can also be in `Conflict` | Add disputed findings to the site's example |
-| Connection, uprightness and precision are asked of each route. A route that fails leaves the report unresolved, and one sound route is enough | A refuted condition rejects the report, whichever condition it is | Say in the design which conditions belong to a route and which to the report |
-| `Judgement.about` names a report or one route | `Judgement.report` names a report only | Same |
 | Grades: certain, accepted, not accepted, not known | Recorded, but the algebra has no grades | How a grade enters a decision (Q16) |
 | `Status` is a single value | A ruling constraint `C`, a set | The sketch covers the case where `C` has one element |
 | `Delegation` has six fields | Seven more proposed ([delegation](../spec/delegation.md)) | Agree the full set before a format is published |

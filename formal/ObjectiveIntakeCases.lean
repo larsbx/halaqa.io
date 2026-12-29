@@ -142,58 +142,58 @@ example : ¬ (guard.rename (fun _ => RenamedAtom.booked)).Valid := by decide
 
 end SchoolOps
 
-namespace Wudu
+namespace Sale
 
 inductive Atom where
-  | touch | intent | feltPleasure | concurrentShahwa
+  | fault | foundFirstDay | sellerDisputes | presentAtSale
   deriving DecidableEq
 
 inductive Criterion where
-  | assessTouchUnderProfile | distinguishObservations
+  | assessFaultUnderProfile | distinguishObservations
 
 def scope : Scope :=
-  ⟨"wudu-fixture", "charter-1", "touch-study", "1", "reviewer", "assess-touch",
-    "wudu", "source-review", "assessment"⟩
+  ⟨"sale-fixture", "charter-1", "sale-study", "1", "reviewer", "assess-fault",
+    "acceptance", "source-review", "assessment"⟩
 
 def objectives : List (Objective Criterion) :=
-  [⟨"assess-touch", sourced "wudu" "assess-touch", scope,
-      "Record the result under the fixture profile", .assessTouchUnderProfile⟩,
-    ⟨"keep-observations-distinct", sourced "wudu" "keep-observations-distinct", scope,
-      "Record intent, pleasure and concurrent desire separately", .distinguishObservations⟩]
+  [⟨"assess-fault", sourced "sale" "assess-fault", scope,
+      "Record the result under the fixture profile", .assessFaultUnderProfile⟩,
+    ⟨"keep-observations-distinct", sourced "sale" "keep-observations-distinct", scope,
+      "Record when the fault was found, whether the seller disputes it and whether it was present at sale separately", .distinguishObservations⟩]
 
 def concerns : List Concern :=
-  [⟨"conflation", sourced "wudu" "conflation", scope, "source-reviewer",
-      "Intent or pleasure could be mistaken for concurrent desire", .action,
-      ["assess-touch", "keep-observations-distinct"], .guards⟩]
+  [⟨"conflation", sourced "sale" "conflation", scope, "source-reviewer",
+      "An early find or an undisputed claim could be mistaken for a fault present at sale", .action,
+      ["assess-fault", "keep-observations-distinct"], .guards⟩]
 
 def basis : Basis :=
-  ⟨sourced "wudu" "touch-with-shahwa", scope, ["assess-touch", "keep-observations-distinct"],
-    [⟨"conflation", .guards⟩], "Test concurrent desire as its own premise",
-    ["synthetic-touch-profile"]⟩
+  ⟨sourced "sale" "fault-at-sale", scope, ["assess-fault", "keep-observations-distinct"],
+    [⟨"conflation", .guards⟩], "Test presence at sale as its own premise",
+    ["synthetic-sale-profile"]⟩
 
 theorem concern_links_valid : basis.Valid objectives concerns := by decide
 
-def guard : Guard Atom := ⟨[.touch, .concurrentShahwa], []⟩
-def reverseGuard : Guard Atom := ⟨[.touch], [.concurrentShahwa]⟩
+def guard : Guard Atom := ⟨[.fault, .presentAtSale], []⟩
+def reverseGuard : Guard Atom := ⟨[.fault], [.presentAtSale]⟩
 
 def nullifies : CandidateRule Atom .validity :=
   ⟨basis, .validity guard (by decide) [.nullifies] (by decide) (by decide)⟩
 
 def preserves : CandidateRule Atom .validity :=
-  ⟨{basis with source := sourced "wudu" "touch-without-shahwa"},
+  ⟨{basis with source := sourced "sale" "fault-after-sale"},
     .validity reverseGuard (by decide) [.preserves] (by decide) (by decide)⟩
 
-def evidence (intent pleasure : Bool) (concurrent : Option Bool) : Atom → Wires
-  | .touch => known true
-  | .intent => known intent
-  | .feltPleasure => known pleasure
-  | .concurrentShahwa => concurrent.elim missing known
+def evidence (firstDay disputed : Bool) (atSale : Option Bool) : Atom → Wires
+  | .fault => known true
+  | .foundFirstDay => known firstDay
+  | .sellerDisputes => known disputed
+  | .presentAtSale => atSale.elim missing known
 
 def preview (rule : CandidateRule Atom .validity) (seen : Atom → Wires) : Option (List Validity) :=
   if rule.guard.resolve seen = .permit then some rule.verdicts else none
 
-theorem concurrent_shahwa_independent (i p i' p' : Bool) (shahwa : Option Bool) :
-    preview nullifies (evidence i p shahwa) = preview nullifies (evidence i' p' shahwa) :=
+theorem present_at_sale_independent (i p i' p' : Bool) (atSale : Option Bool) :
+    preview nullifies (evidence i p atSale) = preview nullifies (evidence i' p' atSale) :=
   rfl
 
 example : preview nullifies (evidence true false none) = none := rfl
@@ -203,7 +203,7 @@ example : preview preserves (evidence true true (some false)) = some [.preserves
 example : validityIntersection scope guard [nullifies, preserves] = none := by decide
 
 def conflicting : CandidateRule Atom .validity :=
-  ⟨{basis with source := sourced "wudu" "counterproposal"},
+  ⟨{basis with source := sourced "sale" "counterproposal"},
     .validity guard (by decide) [.preserves] (by decide) (by decide)⟩
 
 example : validityIntersection scope guard [nullifies, conflicting] = some [] := by decide
@@ -226,7 +226,7 @@ theorem aligned_conflict_has_no_glue : ¬ Agree sameSituationClaims := by
 -- Every pair agrees on a possible ruling, but the whole group has no common ruling.
 example : common allRulings [[.w, .n], [.n, .m], [.w, .m]] = [] := by decide
 
-end Wudu
+end Sale
 
 /-! The reference processor checks these projections against the same JSON
 fixtures. Descriptive text, hashes and the wire parser remain outside Lean. -/
@@ -279,15 +279,15 @@ def schoolAtom : SchoolOps.Atom → String
   | .grantRecorded => "grant-recorded"
   | .withdrawalInForce => "withdrawal-in-force"
 
-def wuduAtom : Wudu.Atom → String
-  | .touch => "touch"
-  | .intent => "intent"
-  | .feltPleasure => "felt-pleasure"
-  | .concurrentShahwa => "concurrent-shahwa"
+def saleAtom : Sale.Atom → String
+  | .fault => "fault"
+  | .foundFirstDay => "found-first-day"
+  | .sellerDisputes => "seller-disputes"
+  | .presentAtSale => "present-at-sale"
 
 def ruleFixtures : List Json :=
-  [ruleJson schoolAtom SchoolOps.rule, ruleJson wuduAtom Wudu.nullifies,
-    ruleJson wuduAtom Wudu.preserves]
+  [ruleJson schoolAtom SchoolOps.rule, ruleJson saleAtom Sale.nullifies,
+    ruleJson saleAtom Sale.preserves]
 
 end Halaqa.ObjectiveIntake.Cases
 

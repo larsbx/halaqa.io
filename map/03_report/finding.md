@@ -16,7 +16,7 @@ What did a reviewer establish on each of the five conditions?
 
 ## Open
 
-- Obligations: V1 in [obligations](../../docs/obligations.md)
+- Obligations: V1, V5 in [obligations](../../docs/obligations.md)
 - To decide: Q15 in [decisions](../../docs/decisions.md#open)
 
 ## Related

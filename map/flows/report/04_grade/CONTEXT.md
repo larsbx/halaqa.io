@@ -21,8 +21,8 @@ Do NOT load: qualifiers. A report is verified before it has any status.
 ## Process
 
 1. If an input is missing or empty, stop and say which.
-2. Resolve the five conditions, and list every one that does not hold.
-3. How one failed route affects the report differs between the page and the design. See the [differences](../../../../docs/decisions.md#differences-from-the-page) and record which reading was used.
+2. Resolve each route by itself, then the report, as the [design](../../../../spec/report.md#verification) sets out. A failed route is not a failed report, and one sound route is enough.
+3. List every condition that does not hold, and the route it belongs to.
 4. Record a grade only if a qualified person gave one. Never show accepted as certain.
 
 ## Outputs

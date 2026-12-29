@@ -12,7 +12,7 @@ How do written objectives become reviewable clauses?
 | Design | [`spec/intake/README.md`](../../spec/intake/README.md) | exists |
 | Proof | [`formal/ObjectiveIntake.lean`](../../formal/ObjectiveIntake.lean): `evaluated_requires_binding`, `stale_view_refused`, `exact_reuse_iff` | exists |
 | Reference code | [`spec/intake/intake.py`](../../spec/intake/intake.py) | exists |
-| Vectors | [`spec/intake/fixtures/school-wudu.json`](../../spec/intake/fixtures/school-wudu.json) | exists |
+| Vectors | [`spec/intake/fixtures/school-sale.json`](../../spec/intake/fixtures/school-sale.json) | exists |
 
 ## Open
 

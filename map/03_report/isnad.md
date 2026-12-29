@@ -16,7 +16,7 @@ Through whom did it come?
 
 ## Open
 
-- Obligations: M2, V2 in [obligations](../../docs/obligations.md)
+- Obligations: M2, V2, V5 in [obligations](../../docs/obligations.md)
 - To decide: Q5, Q14 in [decisions](../../docs/decisions.md#open)
 
 ## Related

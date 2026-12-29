@@ -8,7 +8,7 @@ guarantees are distinct.
 From the repository root, run the reference processor with Python 3.10 or newer.
 
 ```sh
-python3 spec/intake/intake.py spec/intake/fixtures/school-wudu.json \
+python3 spec/intake/intake.py spec/intake/fixtures/school-sale.json \
   --profiles spec/intake/fixtures/profiles.json
 python3 spec/intake/test_intake.py
 ```
@@ -34,5 +34,5 @@ python3 spec/intake/test_intake.py --lean-cases < build/intake-cases.json
 Replay compares clause identity, exact scope, objective IDs, concern roles,
 authority references and deontic fields. The fixtures use synthetic profiles.
 The School Ops deployment still needs an authoritative consent source and a
-transaction-level order for withdrawal and delivery. The wuḍūʾ examples test
+transaction-level order for withdrawal and delivery. The sale examples test
 the distinctions among observations and route ambiguous cases for review.
