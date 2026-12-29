@@ -10,13 +10,13 @@ One card per concept, copied from [the template](../_templates/concept.md). A ca
 | [Checkpoint](checkpoint.md) | What had the site published, and how recent is my copy? |
 | [Sync](sync.md) | How do two hosts end up holding the same records? |
 
-**A proposal, not adopted.** Nothing here is built, and `spec/` does not describe it yet.
+**A proposal, not adopted.** Only `llms.txt` exists, as ordinary Markdown with no Halaqa records in it. `spec/` does not describe the rest yet.
 
 ## Milestones
 
 | Step | Delivers | Goes in | Waits for |
 |---|---|---|---|
-| W1 Discovery | `llms.txt` and Markdown pages | [discovery](discovery.md) | nothing for `llms.txt` itself |
+| W1 Discovery | `llms.txt` and Markdown pages | [discovery](discovery.md) | nothing. Markdown pages are still to do |
 | W2 Reports | Claims with fixed identities, sources and evidence | [claim](../03_report/claim.md), [report](../03_report/report.md) | Q8, Q14 |
 | W3 Authenticity | Signed reports and recognised keys | [publisher](publisher.md) | Q14, Q17 |
 | W4 Provenance | Routes, and which of them share an origin | [isnād](../03_report/isnad.md), [shared origin](../03_report/shared-origin.md) | Q13, Q15 |
