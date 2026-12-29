@@ -58,7 +58,8 @@ def rules : PersonalPolicy policy multiAgentDuty where
     | .ensurePerformance => seat.bearer () = (1 : Fin 3) ∧ seat.unit () = (0 : Fin 3)
   ownPerformance := fun bearer designated _ =>
     PLift (bearer () = (0 : Fin 3) ∧ ∀ unit, designated = some unit → unit () = (0 : Fin 3))
-  assurance := fun seat _ => PLift (seat.bearer () = (1 : Fin 3) ∧ seat.unit () = 0)
+  assurance := fun seat _ =>
+    PLift (seat.bearer () = (1 : Fin 3) ∧ seat.unit () = (0 : Fin 3))
   alternativeRelease := fun _ _ => Empty
 
 theorem indispensable_with_multiple_units :
@@ -102,13 +103,17 @@ theorem community_released_while_personal_order_remains :
   intro released
   rcases released.2 with direct | alternative
   · obtain ⟨receipt⟩ := direct
-    exact (by decide : (1 : Fin 3) ≠ 0) (receipt ()).down.1
+    have evidence := receipt ()
+    change PLift ((1 : Fin 3) = (0 : Fin 3) ∧ _) at evidence
+    exact (by decide : (1 : Fin 3) ≠ 0) evidence.down.1
   · obtain ⟨receipt⟩ := alternative
     exact (receipt () : Empty).elim
 
 theorem assurance_releases_named_bearer :
-    PersonalReleased rules () (.executive assuranceSeat .ensurePerformance) :=
-  ⟨assuranceOrder, Or.inl ⟨fun _ => ⟨⟨rfl, rfl⟩⟩⟩⟩
+    PersonalReleased rules () (.executive assuranceSeat .ensurePerformance) := by
+  refine ⟨assuranceOrder, Or.inl ⟨fun _ => ?_⟩⟩
+  change PLift ((1 : Fin 3) = 1 ∧ (0 : Fin 3) = 0)
+  exact ⟨⟨rfl, rfl⟩⟩
 
 #print axioms Halaqa.HanbaliCwF.stableUnique_discharge_iff
 #print axioms Halaqa.HanbaliCwF.ScopedRuling.executiveObligation
