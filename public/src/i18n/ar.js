@@ -1,8 +1,11 @@
 // Arabic. Draft, awaiting review by a native speaker. Format: ../i18n.js
 export default {
-  'Objective Intake Draft': 'مسودة تحديد الأهداف',
-  'Mathematics and Fiqh': 'الرياضيات والفقه',
-  'Protocol Verification': 'التحقق من البروتوكول',
+  'Objective Intake Draft':
+    'مسودة تحديد الأهداف',
+  'Mathematics and Fiqh':
+    'الرياضيات والفقه',
+  'Protocol Verification':
+    'التحقق من البروتوكول',
   'Skip to main content':
     'انتقل إلى المحتوى الرئيسي',
   'Verify':
@@ -69,8 +72,6 @@ export default {
     'انتقل إلى قسم الأبحاث لتطّلع على النظريات الصورية للسياق التي نقارن بينها.',
   'Verify First.<0></0>Then Transmit.':
     'تثبّت أولاً.<0></0>ثم انقل.',
-  'Hadith scholars didn’t set out simply to pass words along. Their work was to establish which reports are authentic, and to transmit knowledge that had been verified. A sound report has to meet five conditions.':
-    'لم يكن هدف علماء الحديث مجرد نقل الكلام. كان عملهم تمييز الأخبار الثابتة، ونقل علم جرى التثبّت منه. ولا يكون الخبر صحيحاً إلا بخمسة شروط.',
   'What makes a report sound, ṣaḥīḥ':
     'شروط الخبر الصحيح',
   'Condition':
@@ -109,8 +110,6 @@ export default {
     'هل تكشف مراجعة الخبراء عيباً وراء ظاهر الصحة؟',
   'Whether a review was done, by whom and what it found':
     'هل أُجريت مراجعة، ومن أجراها، وماذا وجدت',
-  'The conditions are from Ibn al-Ṣalāḥ, <0>Muqaddima</0>, type 1, and are also used by Ibn Ḥajar in <1>Nukhbat al-Fikar</1>. Our sister project gives them a formal reading in Lean. The software column is our proposal and awaits a scholar’s review.':
-    'الشروط مأخوذة من <0>مقدمة</0> ابن الصلاح، النوع الأول، ويأخذ بها أيضاً ابن حجر في <1>نخبة الفكر</1>. ويقدّم مشروعنا الشقيق قراءة صورية لها في Lean. أما عمود البرمجيات فهو مقترحنا، وينتظر مراجعة أحد العلماء.',
   'Fixed Standards.<0></0>Certain Ground.':
     'معايير ثابتة.<0></0>وأساس من اليقين.',
   'Verification needs something steady to measure against. Scholars across centuries and continents could check each other’s work because they shared the same sources, values and tests.':
@@ -133,8 +132,6 @@ export default {
     'الصحيح أو الحسن',
   'Not accepted':
     'غير مقبول',
-  'Ḍaʿīf, weak: a condition fails':
-    'الضعيف: اختل فيه شرط',
   'Not known':
     'غير معلوم',
   'Wait and look further':
@@ -173,8 +170,6 @@ export default {
     'مقترح: تقديم خبر',
   '1. Chain':
     '1. السند',
-  'Who it came from, link by link and narrator by narrator':
-    'عمّن جاء الخبر، وصلةً وصلة وراوياً راوياً',
   '2. Content':
     '2. المتن',
   'Compared with stronger reports and reviewed for hidden defects':
@@ -933,4 +928,70 @@ export default {
     'انتهت صلاحية التوصيف. كان سارياً حينها، لا الآن.',
   'Recognised issuers disagree. Someone with authority has to settle it.':
     'اختلف مُصدِرون معترف بهم. لا بد أن يفصل في الأمر صاحب صلاحية.',
+  'Hadith scholars didn’t set out simply to pass words along. Their work was to establish which reports are authentic, and to transmit knowledge that had been verified. A sound report has to meet five conditions. The first three are asked of each route it came by, and one route that meets them all is enough.':
+    'لم يكن هدف علماء الحديث مجرد نقل الكلام. كان عملهم تمييز الأخبار الثابتة، ونقل علم جرى التثبّت منه. ولا يكون الخبر صحيحاً إلا بخمسة شروط. تُطلب الثلاثة الأولى في كل طريق جاء منه الخبر، ويكفي طريق واحد يستوفيها كلها.',
+  'The conditions are from Ibn al-Ṣalāḥ, <0>Muqaddima</0>, type 1, where he adds that a report called “not sound” may still be true. They are also used by Ibn Ḥajar in <1>Nukhbat al-Fikar</1>. Our sister project gives them a formal reading in Lean. The software column is our proposal and awaits a scholar’s review.':
+    'الشروط مأخوذة من <0>مقدمة</0> ابن الصلاح، النوع الأول، ويضيف فيها أن الخبر الموصوف بأنه «غير صحيح» قد يكون صدقاً مع ذلك. ويأخذ بها أيضاً ابن حجر في <1>نخبة الفكر</1>. ويقدّم مشروعنا الشقيق قراءة صورية لها في Lean. أما عمود البرمجيات فهو مقترحنا، وينتظر مراجعة أحد العلماء.',
+  'Ḍaʿīf, weak: a condition isn’t met. That doesn’t make it false':
+    'الضعيف: اختل فيه شرط. ولا يلزم من ذلك أنه كذب',
+  'Who it came from, link by link and narrator by narrator. Each route is examined by itself':
+    'عمّن جاء الخبر، وصلةً وصلة وراوياً راوياً. ويُفحص كل طريق على حدة',
+  'What the proofs cover so far':
+    'ما تشمله البراهين حتى الآن',
+  'Part':
+    'الجزء',
+  'What is proved in Lean':
+    'ما بُرهن عليه في Lean',
+  'Where it stops':
+    'أين يتوقف',
+  'Context algebra':
+    'جبر السياق',
+  'The eight rules above, and that the premise circuit always matches the decision rule':
+    'الضوابط الثمانية أعلاه، ومطابقة دائرة المقدمات لقاعدة القرار دائماً',
+  'Verified reports are taken as given':
+    'تؤخذ الأخبار المتثبَّت منها على أنها معطاة',
+  'Joining a circle':
+    'الانضمام إلى حلقة',
+  'Nobody is let in without an authenticated session and a key someone vouches for. What an agent declares limits what it can be delegated later':
+    'لا يُقبل أحد من غير جلسة أُثبتت فيها الهوية ومفتاح تشهد له جهة ما. وما يصرّح به الوكيل يحدّ مما يمكن تفويضه إليه لاحقاً',
+  'The authentication exchange itself is not modelled':
+    'تبادل إثبات الهوية نفسه غير ممثَّل في النموذج',
+  'A report between two circles':
+    'خبر بين حلقتين',
+  'A pending review ends in a discharge or a referral, as long as the reviewer eventually gets a turn':
+    'تنتهي المراجعة المعلّقة بسقوط الواجب أو بالإحالة، ما دام المراجع سيحصل على دوره في نهاية المطاف',
+  'One report, one reviewer and two contexts. A full comparison with running software is still open':
+    'خبر واحد ومراجع واحد وسياقان. ولا تزال المقارنة الكاملة مع برمجيات عاملة مسألة مفتوحة',
+  'Shared and individual duties':
+    'الواجبات المشتركة والفردية',
+  'One sufficient performance can release everyone the rule covers. An order naming one agent stays open if a different agent performs':
+    'قد يكفي أداء واحد لإبراء ذمة كل من تشملهم القاعدة. أما الأمر الذي يسمّي وكيلاً بعينه فيبقى قائماً إذا أدّاه وكيل غيره',
+  'A research draft awaiting specialist review':
+    'مسودة بحثية تنتظر مراجعة المتخصصين',
+  'Objective intake':
+    'تحديد الأهداف',
+  'Renaming a rule’s terms doesn’t change its result, and an outdated view of the evidence is refused':
+    'إعادة تسمية مصطلحات القاعدة لا تغيّر نتيجتها، وتُرفض صورة الأدلة إذا تقادمت',
+  'Simple yes-or-no rules and two invented cases':
+    'قواعد بسيطة جوابها نعم أو لا، وحالتان مفترضتان',
+  'These are proofs about models. They don’t show that running software behaves the same way, and they issue no religious ruling.':
+    'هذه براهين على نماذج. وهي لا تُظهر أن البرمجيات العاملة تسلك السلوك نفسه، ولا تُصدر أي حكم شرعي.',
+  'Is a report false if its chain has a liar or a gap?':
+    'هل يكون الخبر كذباً إذا كان في سنده كذّاب أو انقطاع؟',
+  'No. That route fails, so you can’t rely on the report by it. The report may still be true and may have reached someone else by a sound route (Ibn al-Ṣalāḥ, <0>Muqaddima</0>, types 1 and 22). It stays unresolved until a sound route is found, or a finding on the report itself settles it.':
+    'لا. يسقط ذلك الطريق، فلا يمكنك الاعتماد على الخبر من جهته. وقد يكون الخبر صدقاً مع ذلك، وقد يكون بلغ غيرك من طريق صحيح (ابن الصلاح، <0>المقدمة</0>، النوعان 1 و22). ويبقى غير محسوم حتى يوجد طريق صحيح، أو تحسمه نتيجة تتعلق بالخبر نفسه.',
+  'Stops at:':
+    'يتوقف عند:',
+  'Also':
+    'وكذلك',
+  'Agent B is found to have lied':
+    'تبيّن أن الوكيل B كذب',
+  'The report also reaches you soundly through Agent D':
+    'وصلك الخبر أيضاً من طريق صحيح عبر الوكيل D',
+  'Agent D':
+    'الوكيل D',
+  'A narrator in the chain is known to get reports wrong. This route fails, but the report may still be true. Look for another route.':
+    'في السند راوٍ معروف بالخطأ في نقل الأخبار. يسقط هذا الطريق، لكن الخبر قد يكون صدقاً مع ذلك. ابحث عن طريق آخر.',
+  'A narrator in the chain is not trustworthy. This route fails, but the report may still be true. Look for another route.':
+    'في السند راوٍ غير عدل. يسقط هذا الطريق، لكن الخبر قد يكون صدقاً مع ذلك. ابحث عن طريق آخر.',
 };

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-reference-language="en">
+<html lang="en" data-catalogue="research">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -7,20 +7,28 @@
 <meta name="description" content="Halaqa’s draft standard for turning documented instructions into typed objectives, concerns, and scoped rule proposals.">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/styles.css">
+<meta name="theme-color" content="#3dbfae">
+<link rel="preload" href="/fonts/host-grotesk.woff2" as="font" type="font/woff2" crossorigin>
 <script src="/src/prefs.js"></script>
+<script type="module" src="/src/research.js"></script>
 </head>
 <body class="intake-page">
 <a class="skip" href="#main">Skip to main content</a>
-<header class="intake-header">
-  <a class="chip" href="/">Halaqa</a>
+<header>
+  <a class="chip" href="/" translate="no">Halaqa</a>
   <nav aria-label="On this page">
     <a class="chip" href="#theories">Theories</a>
     <a class="chip" href="#guarantees">Guarantees</a>
     <a class="chip" href="#cases">Cases</a>
   </nav>
+  <div class="tools">
+    <a class="chip dark" data-context="code" href="https://github.com/larsbx/halaqa.io">Source</a>
+  </div>
 </header>
 <main id="main" tabindex="-1">
   <section class="intake-intro">
+    <canvas id="sky" aria-hidden="true"></canvas>
+    <p class="status">Research draft for specialist review</p>
     <h1>Objective intake</h1>
     <p class="intake-lede">Turn documented instructions into reviewable objectives, concerns, and rules scoped to a specific actor, action, and context.</p>
     <p>The output is a candidate. The circle’s competent authority adopts rules separately.</p>
@@ -111,6 +119,18 @@
     </div>
     <p>The Lean proofs cover the stated model. The reference processor checks annotated JSON. Source interpretation, adoption, and live authorization remain with the circle and its host.</p>
   </section>
+
+  <section class="onward" aria-labelledby="onward">
+    <canvas id="spheres" aria-hidden="true"></canvas>
+    <h2 id="onward">Keep reading</h2>
+    <p class="actions"><a href="/mathematics-and-fiqh.html">Mathematics and Fiqh</a> <a href="/protocol-verification.html">Protocol Verification</a> <a href="/#join">Join The Wait List</a></p>
+  </section>
 </main>
+
+<footer>
+  <p class="wordmark" translate="no" dir="ltr"><span>Halaqa</span> <span lang="ar" dir="rtl">حلقة</span></p>
+  <p id="draft" hidden>Translations are drafts awaiting review by native speakers. Where they differ, the English text is the reference.</p>
+  <p>In development. No cookies or tracking on this site. <a href="https://github.com/larsbx/halaqa.io">Site source</a></p>
+</footer>
 </body>
 </html>

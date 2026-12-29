@@ -1,12 +1,16 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { parseHTML } from 'linkedom';
 import { LANGUAGES, direction, known, messages, translatePage, translator } from '../public/src/i18n.js';
 import { DECODER, RULES, drawGate, drawPremise } from '../public/src/circuit.js';
 import WORKER_CATALOGUES from '../worker/messages.js';
-import { PAGE, WORKER, openPage } from './support/messages.js';
+import { PAGE, PAGES, RESEARCH, RESEARCH_PAGES, WORKER, openPage } from './support/messages.js';
 
 const translated = Object.keys(LANGUAGES).filter(lang => lang !== 'en');
-const PAGE_CATALOGUES = Object.fromEntries(await Promise.all(translated.map(async lang => [lang, (await import(`../public/src/i18n/${lang}.js`)).default])));
+const load = async folder => Object.fromEntries(await Promise.all(translated.map(async lang => [lang, (await import(`../public/src/i18n/${folder}${lang}.js`)).default])));
+const PAGE_CATALOGUES = await load('');
+const RESEARCH_CATALOGUES = await load('research/');
+const catalogueFor = (page, lang) => ({ ...PAGE_CATALOGUES[lang], ...(RESEARCH_PAGES.includes(page) && RESEARCH_CATALOGUES[lang]) });
 const slots = text => (text.match(/\{\w+\}|<\/?\d+>/g) ?? []).sort();
 const SCRIPT = { ar: /\p{sc=Arab}/u, ur: /\p{sc=Arab}/u, bn: /\p{sc=Beng}/u, hi: /\p{sc=Deva}/u };
 
@@ -16,7 +20,7 @@ test('the seven requested languages are offered, and anything else is English', 
   assert.deepEqual(Object.keys(LANGUAGES).filter(l => direction(l) === 'rtl'), ['ar', 'ur']);
 });
 
-for (const [name, sources, catalogues] of [['page', PAGE, PAGE_CATALOGUES], ['worker', WORKER, WORKER_CATALOGUES]])
+for (const [name, sources, catalogues] of [['page', PAGE, PAGE_CATALOGUES], ['research', RESEARCH, RESEARCH_CATALOGUES], ['worker', WORKER, WORKER_CATALOGUES]])
   for (const lang of translated) {
     const catalogue = catalogues[lang];
     test(`${name}, ${lang}: every message is translated, and none is left over`, () => {
@@ -36,20 +40,22 @@ for (const [name, sources, catalogues] of [['page', PAGE, PAGE_CATALOGUES], ['wo
   }
 
 test('English is the page exactly as written', () => {
-  const [before, after] = [openPage(), openPage()];
-  translatePage(after, translator());
   const flat = document => document.body.innerHTML.replace(/\s+/g, ' ').replace(/ (?=<\/)|(?<=>) /g, '');
-  assert.equal(flat(after), flat(before));
+  for (const name of PAGES) {
+    const page = openPage(name);
+    translatePage(page, translator());
+    assert.equal(flat(page), flat(openPage(name)), name);
+  }
 });
 
 test('translating keeps every link, id and control, and leaves code alone', () => {
   const attributes = document => [...document.querySelectorAll('[id],[href],[name]')].map(e => ['id', 'href', 'name', 'value'].map(a => e.getAttribute(a)).join()).toSorted();
   const code = document => [...document.querySelectorAll('[translate=no]')].map(e => e.innerHTML);
-  for (const lang of translated) {
-    const page = openPage();
-    translatePage(page, translator(PAGE_CATALOGUES[lang]));
-    assert.deepEqual(attributes(page), attributes(openPage()), lang);
-    assert.deepEqual(code(page), code(openPage()), lang);
+  for (const name of PAGES) for (const lang of translated) {
+    const page = openPage(name);
+    translatePage(page, translator(catalogueFor(name, lang)));
+    assert.deepEqual(attributes(page), attributes(openPage(name)), `${name}, ${lang}`);
+    assert.deepEqual(code(page), code(openPage(name)), `${name}, ${lang}`);
   }
 });
 
@@ -67,5 +73,14 @@ test('drawn circuits use the translated labels', () => {
 });
 
 test('keys are unambiguous: one page message, one key', () => {
-  for (const { key } of messages(openPage())) assert.equal(key, key.trim());
+  for (const name of PAGES) for (const { key } of messages(openPage(name))) assert.equal(key, key.trim());
+});
+
+test('nested markup is translated in place, and untranslated text says it is English', () => {
+  const { document } = parseHTML('<html><body><p>One <em>two <a href="/x">three</a></em>.</p><p>Four</p></body></html>');
+  const [first, second] = messages(document);
+  assert.equal(first.key, 'One <0>two <0>three</0></0>.');
+  translatePage(document, translator({ [first.key]: '<0><0>trois</0> deux</0> un.' }), key => key === second.key);
+  assert.equal(document.querySelector('p').innerHTML, '<em><a href="/x">trois</a> deux</em> un.');
+  assert.deepEqual([...document.querySelectorAll('[lang=en]')].map(e => e.textContent), ['Four']);
 });

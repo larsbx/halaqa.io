@@ -15,18 +15,20 @@ npm start                                             # http://localhost:8787
 
 | Path | What it holds |
 | --- | --- |
-| `public/index.html` | Home page copy, in English |
+| `public/index.html` | Home page copy, in English. Every page is written in English and translated in the browser |
 | [`public/objective-intake.html`](public/objective-intake.html) | The objective-intake exposition and comparison of theories |
 | [`public/mathematics-and-fiqh.html`](public/mathematics-and-fiqh.html) | Draft exposition comparing formal theories with terms and practices in Islamic legal scholarship |
 | [`public/protocol-verification.html`](public/protocol-verification.html) | Research exposition on context, temporal action, and deontic obligations in agent interoperability |
 | `public/src/i18n.js` | Languages and how the page is translated |
-| `public/src/i18n/` | One catalogue per language, keyed by the English text |
+| `public/src/i18n/` | One catalogue per language, keyed by the English text. `research/` adds what only the research pages say |
 | `public/src/prefs.js` | Applies the saved theme and language before first paint |
+| `public/src/shell.js` | What every page shares: Settings, theme and language |
+| `public/src/research.js` | The research pages: the shell and their dithered backdrops |
 | `public/styles.css` | Design tokens at the top, then layout |
 | `public/src/report.js` | The example report: how it is verified, then how its status is resolved, as pure functions |
 | `public/src/circuit.js` | The deontic circuits: one table drives both the logic and the drawing |
 | `public/src/dither.js` | The dithered sky and spheres |
-| `public/src/page.js` | Connects the page to the modules above |
+| `public/src/page.js` | Connects the home page to the modules above |
 | `public/fonts/` | Host Grotesk, Departure Mono, Reem Kufi and four Noto families, under the SIL Open Font License |
 | `worker/signups.js` | Signup rules over D1 |
 | `worker/messages.js` | Signup replies, pages and email in each language |
@@ -60,9 +62,11 @@ Keep them in step, and don't publish details from private repositories here.
 
 ## Languages and theme
 
-Settings in the header switches the theme (device, light or dark) and the language: English, Arabic, Bengali, French, Hindi, Indonesian, Turkish or Urdu. Both choices stay in the browser's `localStorage`. `/?lang=ar` links to a language directly. Signup replies, the confirmation email and the confirm page follow it.
+Settings in the header switches the theme (device, light or dark) and the language: English, Arabic, Bengali, French, Hindi, Indonesian, Turkish or Urdu. Both choices stay in the browser's `localStorage`. `?lang=ar` on any page links to a language directly. Signup replies, the confirmation email and the confirm page follow it.
 
-English is the source. **When you change English copy on the home page, update that entry in every catalogue**: the English text is the key, and `npm test` lists what is missing or stale. `translate="no"` marks what stays as it is, such as code samples. `data-context` tells apart an English word that needs two translations. The reference pages are written in English and retain the browser’s saved theme.
+English is the source. **When you change English copy on any page, update that entry in every catalogue**: the English text is the key, and `npm test` lists what is missing or stale. `translate="no"` marks what stays as it is, such as code samples. `data-context` tells apart an English word that needs two translations.
+
+A new page loads `prefs.js` and a module that imports `shell.js`, and `tests/shell.test.js` fails until it has Settings, translations and the dithered backdrops.
 
 The translations are drafts, and the site says so. They need review by native speakers who know the fiqh and hadith terms.
 
@@ -84,7 +88,7 @@ npx wrangler d1 execute halaqa-io --remote --command \
 
 `npm run deploy` applies migrations and publishes the Worker. It needs a Cloudflare login or `CLOUDFLARE_API_TOKEN`.
 
-In a Claude Code cloud session with the token saved as a network secret, `wrangler deploy` fails with a 401 at the asset upload: the session's proxy replaces Wrangler's short-lived upload token. Deploy through Workers Builds or from your own machine.
+In a Claude Code cloud session with the token saved as a network secret, `wrangler deploy` fails with a 401 at the asset upload: the session's proxy replaces Wrangler's short-lived upload token. Two ways round it: deploy through Workers Builds or your own machine, or bundle `public/` into the Worker's own script, which needs no asset upload. Pushing to `main` does not deploy by itself until Workers Builds is connected.
 
 1. Connect this repository to the `halaqa-io` Worker (Cloudflare dashboard, Settings, Builds) with deploy command `npm run deploy`, so each push to `main` goes live.
 2. Move halaqa.io's DNS from Namecheap to Cloudflare, and recreate any @halaqa.io forwarding in Cloudflare Email Routing, since Namecheap's forwarding depends on its own DNS. Then add the `routes` line in `wrangler.jsonc`.

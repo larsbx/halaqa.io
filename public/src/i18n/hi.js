@@ -1,8 +1,11 @@
 // Hindi. Draft, awaiting review by a native speaker. Format: ../i18n.js
 export default {
-  'Objective Intake Draft': 'उद्देश्य दर्ज करने का मसौदा',
-  'Mathematics and Fiqh': 'गणित और फ़िक़्ह',
-  'Protocol Verification': 'प्रोटोकॉल का सत्यापन',
+  'Objective Intake Draft':
+    'उद्देश्य दर्ज करने का मसौदा',
+  'Mathematics and Fiqh':
+    'गणित और फ़िक़्ह',
+  'Protocol Verification':
+    'प्रोटोकॉल का सत्यापन',
   'Skip to main content':
     'सीधे मुख्य सामग्री पर जाएँ',
   'Verify':
@@ -69,8 +72,6 @@ export default {
     'शोध वाले हिस्से में जाएँ, जहाँ संदर्भ के उन औपचारिक सिद्धांतों का ज़िक्र है जिनकी हम तुलना कर रहे हैं।',
   'Verify First.<0></0>Then Transmit.':
     'पहले सत्यापन।<0></0>फिर रिवायत।',
-  'Hadith scholars didn’t set out simply to pass words along. Their work was to establish which reports are authentic, and to transmit knowledge that had been verified. A sound report has to meet five conditions.':
-    'हदीस के विद्वानों का मक़सद सिर्फ़ बातें आगे पहुँचाना नहीं था। उनका काम यह तय करना था कि कौन-सी रिवायतें प्रामाणिक हैं, और उस ज्ञान को आगे पहुँचाना था जिसका सत्यापन हो चुका हो। सहीह रिवायत को पाँच शर्तें पूरी करनी होती हैं।',
   'What makes a report sound, ṣaḥīḥ':
     'रिवायत सहीह कब होती है',
   'Condition':
@@ -109,8 +110,6 @@ export default {
     'क्या माहिर की समीक्षा में सहीह दिखने वाली रिवायत के भीतर कोई ख़राबी मिलती है?',
   'Whether a review was done, by whom and what it found':
     'समीक्षा हुई या नहीं, किसने की और क्या मिला',
-  'The conditions are from Ibn al-Ṣalāḥ, <0>Muqaddima</0>, type 1, and are also used by Ibn Ḥajar in <1>Nukhbat al-Fikar</1>. Our sister project gives them a formal reading in Lean. The software column is our proposal and awaits a scholar’s review.':
-    'ये शर्तें इब्न अस-सलाह की <0>मुक़द्दमा</0>, क़िस्म 1 से हैं, और इब्न हजर ने भी <1>नुख़बतुल-फ़िकर</1> में इन्हें अपनाया है। हमारा सहयोगी प्रोजेक्ट Lean में इनका औपचारिक पाठ देता है। सॉफ़्टवेयर वाला कॉलम हमारा प्रस्ताव है और उस पर किसी आलिम की समीक्षा बाक़ी है।',
   'Fixed Standards.<0></0>Certain Ground.':
     'तय मानक।<0></0>यक़ीनी बुनियाद।',
   'Verification needs something steady to measure against. Scholars across centuries and continents could check each other’s work because they shared the same sources, values and tests.':
@@ -133,8 +132,6 @@ export default {
     'सहीह या हसन (अच्छी)',
   'Not accepted':
     'अस्वीकार्य',
-  'Ḍaʿīf, weak: a condition fails':
-    'ज़ईफ़ (कमज़ोर): कोई शर्त पूरी नहीं होती',
   'Not known':
     'मालूम नहीं',
   'Wait and look further':
@@ -173,8 +170,6 @@ export default {
     'प्रस्तावित: रिवायत पेश करना',
   '1. Chain':
     '1. सनद',
-  'Who it came from, link by link and narrator by narrator':
-    'यह किससे आई, कड़ी-दर-कड़ी और रावी-दर-रावी',
   '2. Content':
     '2. मज़मून',
   'Compared with stronger reports and reviewed for hidden defects':
@@ -933,4 +928,70 @@ export default {
     'विशेषक की मियाद ख़त्म हो चुकी है। वह तब लागू था, अब नहीं।',
   'Recognised issuers disagree. Someone with authority has to settle it.':
     'मान्यता प्राप्त जारीकर्ता असहमत हैं। जिसके पास अधिकार हो, उसे इसका निपटारा करना होगा।',
+  'Hadith scholars didn’t set out simply to pass words along. Their work was to establish which reports are authentic, and to transmit knowledge that had been verified. A sound report has to meet five conditions. The first three are asked of each route it came by, and one route that meets them all is enough.':
+    'हदीस के विद्वानों का मक़सद सिर्फ़ बातें आगे पहुँचाना नहीं था। उनका काम यह तय करना था कि कौन-सी रिवायतें प्रामाणिक हैं, और उस ज्ञान को आगे पहुँचाना था जिसका सत्यापन हो चुका हो। सहीह रिवायत को पाँच शर्तें पूरी करनी होती हैं। पहली तीन शर्तें हर उस सनद पर परखी जाती हैं जिससे रिवायत आई हो, और एक भी सनद सभी शर्तें पूरी करे तो काफ़ी है।',
+  'The conditions are from Ibn al-Ṣalāḥ, <0>Muqaddima</0>, type 1, where he adds that a report called “not sound” may still be true. They are also used by Ibn Ḥajar in <1>Nukhbat al-Fikar</1>. Our sister project gives them a formal reading in Lean. The software column is our proposal and awaits a scholar’s review.':
+    'ये शर्तें इब्न अस-सलाह की <0>मुक़द्दमा</0>, क़िस्म 1 से हैं। वहीं वे यह भी कहते हैं कि जिस रिवायत को “सहीह नहीं” कहा जाए, वह फिर भी सच हो सकती है। इब्न हजर ने भी <1>नुख़बतुल-फ़िकर</1> में इन शर्तों को अपनाया है। हमारा सहयोगी प्रोजेक्ट Lean में इनका औपचारिक पाठ देता है। सॉफ़्टवेयर वाला कॉलम हमारा प्रस्ताव है और उस पर किसी आलिम की समीक्षा बाक़ी है।',
+  'Ḍaʿīf, weak: a condition isn’t met. That doesn’t make it false':
+    'ज़ईफ़ (कमज़ोर): कोई शर्त पूरी नहीं होती। इससे रिवायत झूठी नहीं हो जाती',
+  'Who it came from, link by link and narrator by narrator. Each route is examined by itself':
+    'यह किससे आई, कड़ी-दर-कड़ी और रावी-दर-रावी। हर सनद को अलग से परखा जाता है',
+  'What the proofs cover so far':
+    'प्रमाण अब तक कहाँ तक पहुँचे हैं',
+  'Part':
+    'हिस्सा',
+  'What is proved in Lean':
+    'Lean में क्या साबित है',
+  'Where it stops':
+    'यह कहाँ रुक जाता है',
+  'Context algebra':
+    'संदर्भ का बीजगणित',
+  'The eight rules above, and that the premise circuit always matches the decision rule':
+    'ऊपर के आठ नियम, और यह कि आधार-वाक्य का सर्किट हमेशा फ़ैसले के नियम से मेल खाता है',
+  'Verified reports are taken as given':
+    'सत्यापित रिवायतों को पहले से दिया हुआ माना गया है',
+  'Joining a circle':
+    'हल्क़े में शामिल होना',
+  'Nobody is let in without an authenticated session and a key someone vouches for. What an agent declares limits what it can be delegated later':
+    'किसी को तब तक अंदर नहीं लिया जाता जब तक उसके सत्र में पहचान साबित न हो चुकी हो और उसकी कुंजी की तस्दीक़ किसी ने न की हो। एजेंट जो घोषणा करता है, उससे तय होता है कि बाद में उसे ज़्यादा से ज़्यादा कितना अधिकार सौंपा जा सकता है',
+  'The authentication exchange itself is not modelled':
+    'पहचान साबित करने की प्रक्रिया ख़ुद इस मॉडल में शामिल नहीं है',
+  'A report between two circles':
+    'दो हल्क़ों के बीच एक रिवायत',
+  'A pending review ends in a discharge or a referral, as long as the reviewer eventually gets a turn':
+    'लंबित समीक्षा या तो पूरी होती है या आगे भेजी जाती है, बशर्ते समीक्षक को कभी न कभी बारी मिले',
+  'One report, one reviewer and two contexts. A full comparison with running software is still open':
+    'एक रिवायत, एक समीक्षक और दो संदर्भ। चलते हुए सॉफ़्टवेयर से पूरी तुलना अभी बाक़ी है',
+  'Shared and individual duties':
+    'सामूहिक और व्यक्तिगत फ़र्ज़',
+  'One sufficient performance can release everyone the rule covers. An order naming one agent stays open if a different agent performs':
+    'एक पर्याप्त अदायगी उन सभी को बरी कर सकती है जो नियम के दायरे में आते हैं। जिस आदेश में किसी एक एजेंट का नाम हो, वह तब भी बाक़ी रहता है जब काम कोई दूसरा एजेंट कर दे',
+  'A research draft awaiting specialist review':
+    'शोध का मसौदा, जिस पर विशेषज्ञों की समीक्षा बाक़ी है',
+  'Objective intake':
+    'उद्देश्य दर्ज करना',
+  'Renaming a rule’s terms doesn’t change its result, and an outdated view of the evidence is refused':
+    'नियम के शब्दों के नाम बदलने से उसका नतीजा नहीं बदलता, और सबूत की पुरानी पड़ चुकी तस्वीर को अस्वीकार कर दिया जाता है',
+  'Simple yes-or-no rules and two invented cases':
+    'सरल हाँ-या-नहीं वाले नियम और दो गढ़े हुए मामले',
+  'These are proofs about models. They don’t show that running software behaves the same way, and they issue no religious ruling.':
+    'ये मॉडलों के बारे में प्रमाण हैं। इनसे यह साबित नहीं होता कि चलता हुआ सॉफ़्टवेयर भी वैसा ही बर्ताव करता है, और ये कोई शरई हुक्म जारी नहीं करते।',
+  'Is a report false if its chain has a liar or a gap?':
+    'अगर सनद में कोई झूठा हो या कोई कड़ी ग़ायब हो, तो क्या रिवायत झूठी है?',
+  'No. That route fails, so you can’t rely on the report by it. The report may still be true and may have reached someone else by a sound route (Ibn al-Ṣalāḥ, <0>Muqaddima</0>, types 1 and 22). It stays unresolved until a sound route is found, or a finding on the report itself settles it.':
+    'नहीं। वह सनद नाकाम हो जाती है, इसलिए उसके सहारे आप रिवायत पर भरोसा नहीं कर सकते। रिवायत फिर भी सच हो सकती है और हो सकता है कि किसी और तक सहीह सनद से पहुँची हो (इब्न अस-सलाह, <0>मुक़द्दमा</0>, क़िस्म 1 और 22)। मामला तब तक अनिर्णीत रहता है जब तक कोई सहीह सनद न मिल जाए, या ख़ुद रिवायत के बारे में कोई निष्कर्ष उसे तय न कर दे।',
+  'Stops at:':
+    'यहाँ रुकता है:',
+  'Also':
+    'साथ ही',
+  'Agent B is found to have lied':
+    'पता चलता है कि एजेंट B ने झूठ बोला है',
+  'The report also reaches you soundly through Agent D':
+    'यही रिवायत एजेंट D के ज़रिए भी आप तक सहीह सनद से पहुँचती है',
+  'Agent D':
+    'एजेंट D',
+  'A narrator in the chain is known to get reports wrong. This route fails, but the report may still be true. Look for another route.':
+    'सनद का एक रावी रिवायतों में ग़लती करने के लिए जाना जाता है। यह सनद नाकाम है, पर रिवायत फिर भी सच हो सकती है। कोई दूसरी सनद खोजें।',
+  'A narrator in the chain is not trustworthy. This route fails, but the report may still be true. Look for another route.':
+    'सनद का एक रावी भरोसेमंद नहीं है। यह सनद नाकाम है, पर रिवायत फिर भी सच हो सकती है। कोई दूसरी सनद खोजें।',
 };

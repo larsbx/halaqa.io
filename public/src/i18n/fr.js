@@ -1,8 +1,11 @@
 // French. Draft, awaiting review by a native speaker. Format: ../i18n.js
 export default {
-  'Objective Intake Draft': 'Projet de norme de recueil des objectifs',
-  'Mathematics and Fiqh': 'Mathématiques et fiqh',
-  'Protocol Verification': 'Vérification du protocole',
+  'Objective Intake Draft':
+    'Projet de norme de recueil des objectifs',
+  'Mathematics and Fiqh':
+    'Mathématiques et fiqh',
+  'Protocol Verification':
+    'Vérification du protocole',
   'Skip to main content':
     'Aller au contenu principal',
   'Verify':
@@ -69,8 +72,6 @@ export default {
     'Consultez la section Recherche pour les théories formelles du contexte que nous comparons.',
   'Verify First.<0></0>Then Transmit.':
     'Vérifier d’abord.<0></0>Transmettre ensuite.',
-  'Hadith scholars didn’t set out simply to pass words along. Their work was to establish which reports are authentic, and to transmit knowledge that had been verified. A sound report has to meet five conditions.':
-    'Les savants du hadith ne cherchaient pas seulement à faire circuler des paroles. Leur travail consistait à établir quels récits sont authentiques et à transmettre un savoir vérifié. Un récit authentique doit remplir cinq conditions.',
   'What makes a report sound, ṣaḥīḥ':
     'Ce qui rend un récit authentique, ṣaḥīḥ',
   'Condition':
@@ -109,8 +110,6 @@ export default {
     'L’examen d’un spécialiste révèle-t-il un défaut sous une apparence d’authenticité ?',
   'Whether a review was done, by whom and what it found':
     'Si un examen a eu lieu, qui l’a mené et ce qu’il a révélé',
-  'The conditions are from Ibn al-Ṣalāḥ, <0>Muqaddima</0>, type 1, and are also used by Ibn Ḥajar in <1>Nukhbat al-Fikar</1>. Our sister project gives them a formal reading in Lean. The software column is our proposal and awaits a scholar’s review.':
-    'Les conditions proviennent d’Ibn al-Ṣalāḥ, <0>Muqaddima</0>, type 1, et sont aussi reprises par Ibn Ḥajar dans <1>Nukhbat al-Fikar</1>. Notre projet frère en donne une lecture formelle en Lean. La colonne consacrée au logiciel est notre proposition et attend la relecture d’un savant.',
   'Fixed Standards.<0></0>Certain Ground.':
     'Des normes fixes.<0></0>Un socle certain.',
   'Verification needs something steady to measure against. Scholars across centuries and continents could check each other’s work because they shared the same sources, values and tests.':
@@ -133,8 +132,6 @@ export default {
     'Ṣaḥīḥ, authentique, ou ḥasan, bon',
   'Not accepted':
     'Non accepté',
-  'Ḍaʿīf, weak: a condition fails':
-    'Ḍaʿīf, faible : une condition fait défaut',
   'Not known':
     'Inconnu',
   'Wait and look further':
@@ -173,8 +170,6 @@ export default {
     'Proposition : apporter un récit',
   '1. Chain':
     '1. Chaîne',
-  'Who it came from, link by link and narrator by narrator':
-    'De qui il vient, maillon par maillon et transmetteur par transmetteur',
   '2. Content':
     '2. Contenu',
   'Compared with stronger reports and reviewed for hidden defects':
@@ -933,4 +928,70 @@ export default {
     'La qualification a expiré. Elle s’appliquait alors, plus maintenant.',
   'Recognised issuers disagree. Someone with authority has to settle it.':
     'Des émetteurs reconnus sont en désaccord. Une personne habilitée doit trancher.',
+  'Hadith scholars didn’t set out simply to pass words along. Their work was to establish which reports are authentic, and to transmit knowledge that had been verified. A sound report has to meet five conditions. The first three are asked of each route it came by, and one route that meets them all is enough.':
+    'Les savants du hadith ne cherchaient pas seulement à faire circuler des paroles. Leur travail consistait à établir quels récits sont authentiques et à transmettre un savoir vérifié. Un récit authentique doit remplir cinq conditions. Les trois premières s’examinent pour chaque voie par laquelle il est parvenu, et une seule voie qui les remplit toutes suffit.',
+  'The conditions are from Ibn al-Ṣalāḥ, <0>Muqaddima</0>, type 1, where he adds that a report called “not sound” may still be true. They are also used by Ibn Ḥajar in <1>Nukhbat al-Fikar</1>. Our sister project gives them a formal reading in Lean. The software column is our proposal and awaits a scholar’s review.':
+    'Les conditions proviennent d’Ibn al-Ṣalāḥ, <0>Muqaddima</0>, type 1, où il ajoute qu’un récit dit « non authentique » peut tout de même être vrai. Elles sont aussi reprises par Ibn Ḥajar dans <1>Nukhbat al-Fikar</1>. Notre projet frère en donne une lecture formelle en Lean. La colonne consacrée au logiciel est notre proposition et attend la relecture d’un savant.',
+  'Ḍaʿīf, weak: a condition isn’t met. That doesn’t make it false':
+    'Ḍaʿīf, faible : une condition n’est pas remplie. Cela ne le rend pas faux',
+  'Who it came from, link by link and narrator by narrator. Each route is examined by itself':
+    'De qui il vient, maillon par maillon et transmetteur par transmetteur. Chaque voie est examinée séparément',
+  'What the proofs cover so far':
+    'Ce que couvrent les démonstrations à ce jour',
+  'Part':
+    'Partie',
+  'What is proved in Lean':
+    'Ce qui est démontré en Lean',
+  'Where it stops':
+    'Où cela s’arrête',
+  'Context algebra':
+    'Algèbre du contexte',
+  'The eight rules above, and that the premise circuit always matches the decision rule':
+    'Les huit règles ci-dessus, et le fait que le circuit des prémisses correspond toujours à la règle de décision',
+  'Verified reports are taken as given':
+    'Les récits vérifiés sont tenus pour acquis',
+  'Joining a circle':
+    'Rejoindre un cercle',
+  'Nobody is let in without an authenticated session and a key someone vouches for. What an agent declares limits what it can be delegated later':
+    'Personne n’est admis sans une session authentifiée et une clé dont quelqu’un se porte garant. Ce qu’un agent déclare limite ce qui pourra lui être délégué ensuite',
+  'The authentication exchange itself is not modelled':
+    'L’échange d’authentification lui-même n’est pas modélisé',
+  'A report between two circles':
+    'Un récit entre deux cercles',
+  'A pending review ends in a discharge or a referral, as long as the reviewer eventually gets a turn':
+    'Un examen en attente se termine par un acquittement ou un renvoi, pourvu que l’examinateur finisse par avoir son tour',
+  'One report, one reviewer and two contexts. A full comparison with running software is still open':
+    'Un récit, un examinateur et deux contextes. Une comparaison complète avec un logiciel en fonctionnement reste à faire',
+  'Shared and individual duties':
+    'Obligations partagées et individuelles',
+  'One sufficient performance can release everyone the rule covers. An order naming one agent stays open if a different agent performs':
+    'Une seule exécution suffisante peut libérer tous ceux que la règle couvre. Un ordre qui nomme un agent reste ouvert si c’est un autre agent qui s’exécute',
+  'A research draft awaiting specialist review':
+    'Une ébauche de recherche en attente de relecture par des spécialistes',
+  'Objective intake':
+    'Recueil des objectifs',
+  'Renaming a rule’s terms doesn’t change its result, and an outdated view of the evidence is refused':
+    'Renommer les termes d’une règle ne change pas son résultat, et une vue périmée des preuves est refusée',
+  'Simple yes-or-no rules and two invented cases':
+    'Des règles simples par oui ou non et deux cas inventés',
+  'These are proofs about models. They don’t show that running software behaves the same way, and they issue no religious ruling.':
+    'Ces démonstrations portent sur des modèles. Elles ne montrent pas qu’un logiciel en fonctionnement se comporte de la même façon, et elles n’émettent aucun avis religieux.',
+  'Is a report false if its chain has a liar or a gap?':
+    'Un récit est-il faux si sa chaîne comporte un menteur ou une lacune ?',
+  'No. That route fails, so you can’t rely on the report by it. The report may still be true and may have reached someone else by a sound route (Ibn al-Ṣalāḥ, <0>Muqaddima</0>, types 1 and 22). It stays unresolved until a sound route is found, or a finding on the report itself settles it.':
+    'Non. Cette voie échoue : vous ne pouvez donc pas vous fier au récit par elle. Le récit peut néanmoins être vrai et être parvenu à quelqu’un d’autre par une voie authentique (Ibn al-Ṣalāḥ, <0>Muqaddima</0>, types 1 et 22). Il reste non résolu jusqu’à ce qu’on trouve une voie authentique, ou qu’un constat portant sur le récit lui-même tranche la question.',
+  'Stops at:':
+    'S’arrête à :',
+  'Also':
+    'Aussi',
+  'Agent B is found to have lied':
+    'On découvre que l’agent B a menti',
+  'The report also reaches you soundly through Agent D':
+    'Le récit vous parvient aussi par une voie authentique, via l’agent D',
+  'Agent D':
+    'Agent D',
+  'A narrator in the chain is known to get reports wrong. This route fails, but the report may still be true. Look for another route.':
+    'Un transmetteur de la chaîne est connu pour rapporter des récits inexacts. Cette voie échoue, mais le récit peut tout de même être vrai. Cherchez une autre voie.',
+  'A narrator in the chain is not trustworthy. This route fails, but the report may still be true. Look for another route.':
+    'Un transmetteur de la chaîne n’est pas digne de confiance. Cette voie échoue, mais le récit peut tout de même être vrai. Cherchez une autre voie.',
 };

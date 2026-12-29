@@ -131,7 +131,7 @@ test('the interoperability draft is reachable and links its abstractions and met
       continue;
     }
     if (page.includes('://')) continue;
-    const linked = page ? parseHTML(read(`public${page}`)).document : document;
+    const linked = page ? parseHTML(read(`public${page === '/' ? '/index.html' : page}`)).document : document;
     assert.ok(linked.getElementById(anchor), href);
   }
 });

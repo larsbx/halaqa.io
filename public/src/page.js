@@ -1,39 +1,12 @@
-import { ACTS, CONDITIONS, EVENTS, PEERS, after, resolve, taught, verify } from './report.js';
+import { ACTS, EVENTS, PEERS, REPORT_CONDITIONS, ROUTE_CONDITIONS, after, resolve, taught, verify } from './report.js';
 import { EVIDENCE, MEANING, RULES, REASON, WIRES, drawGate, drawPremise, labelOf, openGate, presumed, statusOf } from './circuit.js';
-import { paintSky, paintSpheres } from './dither.js';
-import { LANGUAGES, direction, known, translatePage, translator } from './i18n.js';
+import { keepPainted, paintSky, paintSpheres } from './dither.js';
+import { direction } from './i18n.js';
+import { lang, t } from './shell.js';
 
 const $ = id => document.getElementById(id);
 const repeat = (n, html) => Array.from({ length: n }, (_, i) => html(i)).join('');
-
-// Language and theme ---------------------------------------------------------
-const root = document.documentElement;
-const wanted = known(root.dataset.want);
-const catalogue = wanted === 'en' ? null : await import(`./i18n/${wanted}.js`).then(m => m.default, () => null);
-const lang = catalogue ? wanted : 'en';
-const t = translator(catalogue ?? {});
-const save = (key, value) => { try { localStorage.setItem(key, value); } catch { /* storage is off: applies to this visit */ } };
-Object.assign(root, { lang, dir: direction(lang) });
-translatePage(document, t);
-$('draft').hidden = lang === 'en';
 $('signup-lang').value = lang;
-delete root.dataset.translating;
-
-$('language').innerHTML = Object.entries(LANGUAGES).map(([id, name]) =>
-  `<option value="${id}" lang="${id}"${id === lang ? ' selected' : ''}>${name}</option>`).join('');
-$('language').addEventListener('change', ({ target }) => {
-  save('lang', target.value);
-  const url = new URL(location.href);
-  url.searchParams.set('lang', target.value);
-  history.replaceState(null, '', url);
-  location.reload();
-});
-$('theme').querySelectorAll('input').forEach(i => { i.checked = i.value === (root.dataset.theme ?? ''); });
-$('theme').addEventListener('change', ({ target }) => {
-  save('theme', target.value);
-  root.dataset.theme = target.value;
-});
-$('open-settings').hidden = false;
 
 // Circle: a verified report goes from each peer to the next, then rests -----------
 $('members').innerHTML = repeat(PEERS, i => {
@@ -75,9 +48,10 @@ const renderReport = () => {
     [t('Who'), report.intact ? t('Agent A (signature matches)') : t('Agent A (signature does not match)')],
     [t('When'), t(report.when)],
     [t('Where'), t(report.where)],
-    [t('How'), report.route.map(step => t(step)).join(ARROW)],
+    ...report.routes.map((r, i) => [i ? t('Also') : t('How'), r.trail.map(step => t(step)).join(ARROW)]),
   ]);
-  $('findings').innerHTML = rows(CONDITIONS.map(c => [t(c.label), report.intact ? FOUND[report.findings[c.id]] : t('not examined')]));
+  const found = (...judged) => c => [t(c.label), report.intact ? judged.map(({ findings }) => FOUND[findings[c.id]]).join(' / ') : t('not examined')];
+  $('findings').innerHTML = rows([...ROUTE_CONDITIONS.map(found(...report.routes)), ...REPORT_CONDITIONS.map(found(report))]);
   $('stamp').dataset.kind = kind;
   $('stamp').textContent = t(stamp);
   $('explain').textContent = t(why);
@@ -182,9 +156,7 @@ $('signup').addEventListener('submit', async event => {
 });
 
 // Backdrops ------------------------------------------------------------------
-const backdrops = new Map([
+keepPainted([
   [$('sky'), paintSky],
   [$('spheres'), canvas => paintSpheres(canvas, [[0.97, 0.38, 0.3], [0.02, 0.98, 0.34], [0.6, 1.08, 0.26]])],
 ]);
-const observer = new ResizeObserver(entries => entries.forEach(({ target }) => backdrops.get(target)(target)));
-backdrops.forEach((_, canvas) => observer.observe(canvas));

@@ -223,13 +223,20 @@ footer{padding:var(--gutter);background:light-dark(#16201f,#0b100f);color:#fefef
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
-/* Objective intake reference page */
-.intake-header{position:relative;align-items:center;height:auto;padding:8px var(--gutter);border-bottom:1px solid var(--ink);background:var(--paper)}
-.intake-header nav{width:auto;gap:4px}
-.intake-page main{display:grid;gap:clamp(48px,7vw,88px);padding-bottom:clamp(48px,7vw,88px)}
-.intake-intro{display:grid;justify-items:start;gap:18px;padding:clamp(40px,8vw,100px) var(--gutter);background:var(--field)}
+/* Research pages */
+.intake-page main{display:grid;gap:clamp(48px,7vw,88px)}
+.intake-intro{position:relative;isolation:isolate;display:grid;justify-items:start;gap:18px;padding:clamp(120px,14vw,190px) var(--gutter) 0}
+.intake-intro h1{padding:4px 12px;background:var(--paper)}
+.intake-intro p{max-width:48em;padding:6px 12px;background:var(--paper)}
+.intake-intro .status{padding:3px 10px;background:var(--alert);font:400 15px/1.4 var(--pixel)}
+.onward{position:relative;isolation:isolate;overflow:hidden;display:grid;gap:36px;justify-items:start;padding:clamp(64px,8vw,120px) var(--gutter);background:var(--alert)}
+.onward h2,.onward .actions a{padding:4px 12px;background:var(--paper)}
+.onward .actions{justify-content:start;gap:12px}
+.onward .actions a:hover{background:var(--ink)}
+.crop .actions{max-width:none;margin-top:36px}
+.intake-comparison thead{background:var(--alert)}
 .intake-intro h1{font-size:clamp(46px,8vw,112px)}
-.intake-lede{max-width:35em;font-size:clamp(21px,2.4vw,32px)}
+.intake-intro .intake-lede{max-width:35em;font-size:clamp(21px,2.4vw,32px)}
 .intake-prose,.intake-comparison{display:grid;gap:18px;width:min(100% - 2 * var(--gutter),1100px);margin-inline:auto}
 .intake-comparison .intake-prose{width:auto;margin:0}
 .intake-prose h2{font-size:clamp(32px,5vw,66px);text-wrap:pretty}

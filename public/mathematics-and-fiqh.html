@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-reference-language="en">
+<html lang="en" data-catalogue="research">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -7,21 +7,28 @@
 <meta name="description" content="A Halaqa research draft comparing type theory, category theory, sheaves, and institutions with practices in Islamic legal scholarship.">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/styles.css">
+<meta name="theme-color" content="#3dbfae">
+<link rel="preload" href="/fonts/host-grotesk.woff2" as="font" type="font/woff2" crossorigin>
 <script src="/src/prefs.js"></script>
+<script type="module" src="/src/research.js"></script>
 </head>
 <body class="intake-page">
 <a class="skip" href="#main">Skip to main content</a>
-<header class="intake-header">
-  <a class="chip" href="/">Halaqa</a>
+<header>
+  <a class="chip" href="/" translate="no">Halaqa</a>
   <nav aria-label="On this page">
     <a class="chip" href="#map">Term map</a>
     <a class="chip" href="#case">Wuḍūʾ case</a>
     <a class="chip" href="#sources">Sources</a>
   </nav>
+  <div class="tools">
+    <a class="chip dark" data-context="code" href="https://github.com/larsbx/halaqa.io">Source</a>
+  </div>
 </header>
 <main id="main" tabindex="-1">
   <section class="intake-intro">
-    <p>Research draft for specialist review</p>
+    <canvas id="sky" aria-hidden="true"></canvas>
+    <p class="status">Research draft for specialist review</p>
     <h1>Mathematics and fiqh</h1>
     <p class="intake-lede">When can a judgment travel to a new case, when can local accounts be combined, and when does a translation preserve meaning?</p>
     <p>Fiqh concerns practical rulings. <em>Uṣūl al-fiqh</em> studies how legal evidence supports those rulings. Halaqa uses four formal theories to compare the steps scholars take to apply a rule, relate accounts, or interpret evidence. Each comparison is a proposed model for review.</p>
@@ -136,6 +143,9 @@
       <h4 id="scoped-authority-rulings">Issuer standing and scoped authority rulings</h4>
       <p>An authority ruling names an issuer and a communal duty in a specified context. The governing policy defines the standing required of that issuer for that duty. The ruling must supply evidence of standing, approval for the same issuer and duty, and the stable-uniqueness witness. Once the ruling is active, communal performance evidence can be transferred to the promoted individual duty. Release for a liable bearer then requires direct discharge evidence under the release rule. <a href="https://github.com/larsbx/halaqa.io/blob/abdeb3fb79e968fcdb82f26a55914168b86b9110/formal/HanbaliCwFScopedRulings.lean#L23">Authority ruling in Lean</a> · <a href="https://github.com/larsbx/halaqa.io/blob/abdeb3fb79e968fcdb82f26a55914168b86b9110/formal/HanbaliCwFScopedRulings.lean#L33">Evidence transfer and direct release</a></p>
       <p>In the in-scope check, the charter carries standing and approval to the refined duty. One refusal check retains standing evidence and stable uniqueness outside scope while approval is unavailable. A separate check supplies approval but gives the named issuer no standing. Both refusals block activation. A further fixture shows that a refuted emergency condition blocks refinement into the context that requires it. <a href="https://github.com/larsbx/halaqa.io/blob/abdeb3fb79e968fcdb82f26a55914168b86b9110/formal/HanbaliCwFScopedRulingsCases.lean#L34">In-scope ruling check</a> · <a href="https://github.com/larsbx/halaqa.io/blob/abdeb3fb79e968fcdb82f26a55914168b86b9110/formal/HanbaliCwFScopedRulingsCases.lean#L60">Standing and approval refusal checks</a> · <a href="https://github.com/larsbx/halaqa.io/blob/abdeb3fb79e968fcdb82f26a55914168b86b9110/formal/HanbaliCwFScopedRulingsCases.lean#L81">Refuted-condition check</a></p>
+      <h4 id="factual-and-executive">When one person is the only one, and when one person is named</h4>
+      <p>The model separates two grounds for making a communal duty one person’s own. On the factual ground, a single unit is qualified, stably across every refinement. Evidence that the communal duty was performed and evidence that the individual duty was performed then exist together or not at all. On the executive ground, an authority names one liable bearer and one performing unit while others remain qualified. Performance by the named unit also supplies evidence for the communal duty. Both grounds require the issuer’s standing and approval for that ground, and both must be supplied again after a change of context. <a href="https://github.com/larsbx/halaqa.io/blob/611ba11e4c612c82e4f46173f1031296f5983efc/formal/HanbaliCwFWitnessDesignation.lean#L25">The two grounds in Lean</a> · <a href="https://github.com/larsbx/halaqa.io/blob/611ba11e4c612c82e4f46173f1031296f5983efc/formal/HanbaliCwFWitnessDesignation.lean#L125">Factual equivalence in Lean</a></p>
+      <p>A model in ordinary finite sets checks the difference. With one qualified agent, evidence converted to the individual duty and back is unchanged. With three qualified agents, agent 0 performs. The communal duty is discharged, and the fixture’s rule releases agents 1 and 2. An order that had named agent 1 stays outstanding, and Lean refutes the claim that any of the three was the only one qualified. Which ground applies in a real case is for the competent authority. <a href="https://github.com/larsbx/halaqa.io/blob/611ba11e4c612c82e4f46173f1031296f5983efc/formal/HanbaliCwFWitnessDesignationSetCases.lean#L104">One-agent round trip</a> · <a href="https://github.com/larsbx/halaqa.io/blob/611ba11e4c612c82e4f46173f1031296f5983efc/formal/HanbaliCwFWitnessDesignationSetCases.lean#L148">Three-agent check</a> · <a href="https://github.com/larsbx/halaqa.io/blob/611ba11e4c612c82e4f46173f1031296f5983efc/formal/HanbaliCwFWitnessDesignationSetCases.lean#L156">Outstanding order</a></p>
       <h3>Stipulations and defaults</h3>
       <p>Ibn Taymiyya argues for a presumption of permissibility and validity for contracts and stipulations, subject to evidence of prohibition or invalidity. He distinguishes adding a condition to the usual terms from contradicting the contract’s purpose. In a synthetic intake case, a clause requires an inspection record before a delivery is marked complete. If <var>A</var> is the type of inspection records for that delivery, mapping into Γ.<var>A</var> requires supplying one. The pairing law checks that requirement in the model. Clause admissibility, whether the inspection took place, and fulfillment of the other terms each need their own evidence. <a href="#source-contract-stipulations">Ibn Taymiyya on contracts and conditions</a></p>
       <p>A default can travel as a sourced rule with its eligibility conditions. An unconditional term of permission over ◇ would pull back to every case, including one where the chosen profile treats an established impediment as decisive. That gives a test for the model. Use the same default rule in both cases and check that the blocker changes the decision in the blocked case. The profile also decides how to handle uncertainty about a blocker.</p>
@@ -266,6 +276,18 @@
       <li id="source-halaqa"><a href="https://github.com/larsbx/halaqa.io/blob/421bb13bba39d7f6f01b6b66d4fdf7dd7a1b3141/formal/ObjectiveIntake.lean">Halaqa’s Lean model</a>. See <code>Guard.rename_comp</code>, <code>Guard.resolve_rename</code>, <code>Guard.satisfaction_rename</code>, <code>point_claims_glue_iff</code>, and <code>point_glue_unique_on_coverage</code>. The last result gives uniqueness on the covered cases. Evidence-bearing receipts remain a separate proof obligation.</li>
     </ul>
   </section>
+
+  <section class="onward" aria-labelledby="onward">
+    <canvas id="spheres" aria-hidden="true"></canvas>
+    <h2 id="onward">Keep reading</h2>
+    <p class="actions"><a href="/protocol-verification.html">Protocol Verification</a> <a href="/objective-intake.html">Objective Intake Draft</a> <a href="/#join">Join The Wait List</a></p>
+  </section>
 </main>
+
+<footer>
+  <p class="wordmark" translate="no" dir="ltr"><span>Halaqa</span> <span lang="ar" dir="rtl">حلقة</span></p>
+  <p id="draft" hidden>Translations are drafts awaiting review by native speakers. Where they differ, the English text is the reference.</p>
+  <p>In development. No cookies or tracking on this site. <a href="https://github.com/larsbx/halaqa.io">Site source</a></p>
+</footer>
 </body>
 </html>
