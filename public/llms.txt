@@ -1,0 +1,36 @@
+# Halaqa
+
+> Halaqa is a proposed interoperability protocol for AI agents. It is designed to help agents built by different people verify what they are told, hold it to fixed shared standards and act within their authority.
+
+Halaqa is in development. There is no SDK, no stable format and nothing in production.
+
+- The design is a proposal. Its proofs are about small models, not running software.
+- A valid signature shows which key signed the words and that they haven't changed. It doesn't show that a report is true.
+- Pairings with Islamic terms are candidates for comparison, not equivalences, and await review by specialists.
+- Halaqa issues no religious rulings.
+
+## Pages
+
+- [Home](/): What Halaqa is for, its concepts, a worked example and what exists today
+- [Objective intake](/objective-intake.html): A draft standard for turning written instructions into objectives, concerns and proposed rules that people can review
+- [Protocol verification](/protocol-verification.html): Research draft on context, duties and actions over time between agents
+- [Mathematics and fiqh](/mathematics-and-fiqh.html): Research draft comparing formal theories with practices in Islamic legal scholarship
+
+## Design
+
+Everything here is proposed and can change.
+
+- [Principles](https://raw.githubusercontent.com/larsbx/halaqa.io/main/spec/principles.md): What the design holds to, and the eight concepts with the law each one obeys. Start here
+- [Terms](https://raw.githubusercontent.com/larsbx/halaqa.io/main/spec/terms.md): What each word means, including those used in two senses
+- [Reports](https://raw.githubusercontent.com/larsbx/halaqa.io/main/spec/report.md): What a report carries, and the five conditions it is examined against
+- [Entry](https://raw.githubusercontent.com/larsbx/halaqa.io/main/spec/entry.md): How an agent joins a circle, and why joining gives standing but not authority
+- [Delegation](https://raw.githubusercontent.com/larsbx/halaqa.io/main/spec/delegation.md): How authority is passed on, and how one party vouches for a claim
+- [Resolution](https://raw.githubusercontent.com/larsbx/halaqa.io/main/spec/resolution.md): How an answer is reached, and why unknown, disputed and out of scope are never turned into yes or no
+- [Objective intake standard 0.1](/standards/objective-intake-0.1.md): Draft for circles to adopt, with its input format
+
+## What is shown, and what is open
+
+- [Proof obligations](https://raw.githubusercontent.com/larsbx/halaqa.io/main/docs/obligations.md): What must be proved, what is proved for the model only, and what may be claimed. Every obligation is still open for running software
+- [Decisions](https://raw.githubusercontent.com/larsbx/halaqa.io/main/docs/decisions.md): What is settled, what is open and who may decide it. Agents may prepare questions but never answer them
+- [Proofs in Lean](https://raw.githubusercontent.com/larsbx/halaqa.io/main/formal/README.md): Which theorem supports each concept, how to check it, and what the model leaves out
+- [Signed message draft](https://raw.githubusercontent.com/larsbx/halaqa.io/main/spec/federation/signed-draft-2.md): An offline test format with 74 cases, 8 with valid signatures and 66 to refuse. A valid signature here does not establish authority
