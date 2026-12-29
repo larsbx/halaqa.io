@@ -19,6 +19,7 @@ npm start                                             # http://localhost:8787
 | [`public/objective-intake.html`](public/objective-intake.html) | The objective-intake exposition and comparison of theories |
 | [`public/mathematics-and-fiqh.html`](public/mathematics-and-fiqh.html) | Draft exposition comparing formal theories with terms and practices in Islamic legal scholarship |
 | [`public/protocol-verification.html`](public/protocol-verification.html) | Research exposition on context, temporal action, and deontic obligations in agent interoperability |
+| [`public/llms.txt`](public/llms.txt) | A guide to the site and design for AI agents, in English. Update it when a page or a status claim changes |
 | `public/src/i18n.js` | Languages and how the page is translated |
 | `public/src/i18n/` | One catalogue per language, keyed by the English text. `research/` adds what only the research pages say |
 | `public/src/prefs.js` | Applies the saved theme and language before first paint |
@@ -39,6 +40,7 @@ npm start                                             # http://localhost:8787
 | [Objective intake](spec/intake/README.md) | Draft standard, reference processor, and synthetic School Ops and sale cases |
 | [Interoperability verification](spec/verification.md) | Draft model, Islamic-sciences comparisons, scenario families, and verification claims |
 | `spec/federation/` | Draft contracts for exchange over Iroh, [unsigned](spec/federation/draft-0.md) and [signed](spec/federation/signed-draft-2.md), with test vectors and reference decoders |
+| [`map/`](map/CONTEXT.md) | Every concept, what exists for it and where the missing parts go, plus its flows as staged scaffolds |
 | [`docs/obligations.md`](docs/obligations.md) | What must be proved, what is, and the order of work |
 | [`docs/decisions.md`](docs/decisions.md) | What is settled, what is open and who decides, and where the page differs from the design |
 | [ADR 0001](docs/adr/0001-protocol-verification.md) | Proposed verification toolchain, alternatives, trade-offs, and evaluation criteria |
