@@ -334,8 +334,8 @@ export default {
     'এই আশ্রয়বাক্য সম্পর্কে আপনি কী জানেন?',
   'Why three wires':
     'তিনটি তার কেন',
-  'With one wire, “refused”, “unknown” and “disputed” all look like zero. Your agent couldn’t tell whether to stop, ask for evidence or call a person. This circuit is <0>proved</0> to match the decision rule for any number of premises.':
-    'তার একটি হলে “প্রত্যাখ্যাত”, “অজানা” ও “বিতর্কিত” সবই শূন্যের মতো দেখায়। তখন আপনার এজেন্ট বুঝতে পারত না থামবে, প্রমাণ চাইবে, নাকি কোনো মানুষকে ডাকবে। আশ্রয়বাক্যের সংখ্যা যা-ই হোক, এই সার্কিট যে সিদ্ধান্তের নিয়মের সঙ্গে মেলে তা <0>গাণিতিকভাবে প্রমাণিত</0>।',
+  'With one wire, “refused”, “unknown” and “disputed” all look like zero. Your agent couldn’t tell whether to stop, ask for evidence or call a person. This circuit is <0>proved</0> to match the decision rule, and so is the larger one for any number of premises.':
+    'তার একটি হলে “প্রত্যাখ্যাত”, “অজানা” ও “বিতর্কিত” সবই শূন্যের মতো দেখায়। তখন আপনার এজেন্ট বুঝতে পারত না থামবে, প্রমাণ চাইবে, নাকি কোনো মানুষকে ডাকবে। এই সার্কিট যে সিদ্ধান্তের নিয়মের সঙ্গে মেলে তা <0>গাণিতিকভাবে প্রমাণিত</0>; আশ্রয়বাক্যের সংখ্যা যা-ই হোক, বড় সার্কিটটির ক্ষেত্রেও তা-ই।',
   'A rule as a gate':
     'গেট হিসেবে একটি বিধি',
   'Rule':
@@ -768,6 +768,8 @@ export default {
     'ফিঙ্গারপ্রিন্টের জন্য নিরাপদ (HTTPS) সংযোগ লাগে।',
   'Something went wrong and you haven’t been signed up. Please try again.':
     'কোনো একটি সমস্যা হয়েছে, আপনার সাইন আপ সম্পন্ন হয়নি। আবার চেষ্টা করুন।',
+  'Play':
+    'চালান',
   'by maxim 11':
     'মূলনীতি 11 মতে',
   'gate|Open':

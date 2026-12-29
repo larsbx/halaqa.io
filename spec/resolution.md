@@ -100,9 +100,9 @@ permit     = ∀r. s_r ∧ p_r ∧ ¬n_r      (Req ≠ ∅)
 Exactly one output is on. `circuit_correct` proves that this circuit and the
 definition above agree for every finite `Req`, including the empty one, which
 both call out of scope (C1). The circuit gives the outer result only; `D`
-still has to be carried beside it. The site draws the circuit for one premise
-and a gate for a whole rule. Its tests evaluate both drawings, wires and
-inverters included, against the logic.
+still has to be carried beside it. The site draws only the
+[proved scenes](../formal/README.md), and its tests read each drawing back into
+the netlist it came from.
 
 **Maxims as parts.** The *uṣūl* repository holds 60 maxims of al-Saʿdī, each
 linked to a Lean reading, and finds eight shapes under 39 of them. The shapes

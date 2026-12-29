@@ -3,7 +3,9 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { parseHTML } from 'linkedom';
 import { messages } from '../../public/src/i18n.js';
 import { ACTS, EVENTS, REPORT_CONDITIONS, ROUTE_CONDITIONS, after, resolve } from '../../public/src/report.js';
-import { DECODER, EVIDENCE, MEANING, REASON, RULES, WIRES } from '../../public/src/circuit.js';
+import { MEANING, REASON, RULES, sceneOf } from '../../public/src/circuit.js';
+import { EVIDENCE } from '../../public/src/circuits/play.js';
+import { SCENES } from '../../public/src/circuits/scenes.js';
 import { LISTS, parseSignup } from '../../worker/signups.js';
 
 const read = path => readFileSync(new URL(`../../${path}`, import.meta.url), 'utf8');
@@ -11,6 +13,8 @@ const unique = list => [...new Set(list)];
 const literals = path => [...read(path).matchAll(/\bt\('([^']+)'/g)].map(m => m[1]);
 const labels = list => list.map(({ label }) => label);
 
+// The scenes the home page mounts. A page that mounts another adds it here, and then needs its words translated.
+const MOUNTED = [SCENES.premise, ...RULES.map(rule => SCENES[sceneOf(rule)])];
 const CONDITIONS = [...ROUTE_CONDITIONS, ...REPORT_CONDITIONS];
 
 export const PAGES = readdirSync(new URL('../../public/', import.meta.url)).filter(name => name.endsWith('.html'));
@@ -21,8 +25,10 @@ const reports = Array.from({ length: 2 ** EVENTS.length }, (_, mask) => after(ne
 
 export const PAGE = unique([
   ...messages(openPage()).map(m => m.key),
-  ...literals('public/src/shell.js'), ...literals('public/src/page.js'), ...literals('public/src/circuit.js'),
-  ...labels([...ACTS, ...EVENTS, ...CONDITIONS, ...WIRES, ...DECODER, ...EVIDENCE, ...RULES, ...RULES.flatMap(r => r.inputs)]),
+  ...literals('public/src/shell.js'), ...literals('public/src/page.js'), ...literals('public/src/circuits/draw.js'), ...literals('public/src/circuits/play.js'),
+  ...MOUNTED.flatMap(s => [...s.lampLabels, ...(s.offLabels ?? []), ...s.groups.flatMap(g => g.names)]), ...labels(SCENES.premise.groups),
+  ...EVIDENCE.map(([name]) => name),
+  ...labels([...ACTS, ...EVENTS, ...CONDITIONS, ...RULES, ...RULES.flatMap(r => r.inputs)]),
   ...CONDITIONS.flatMap(c => [c.refuted, c.unresolved]),
   ...RULES.flatMap(r => [r.result, r.note]),
   ...Object.values(REASON), ...Object.values(MEANING),

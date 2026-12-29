@@ -2,7 +2,9 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { parseHTML } from 'linkedom';
 import { LANGUAGES, direction, known, messages, translatePage, translator } from '../public/src/i18n.js';
-import { DECODER, RULES, drawGate, drawPremise } from '../public/src/circuit.js';
+import { RULES, sceneOf } from '../public/src/circuit.js';
+import { draw, framesOf } from '../public/src/circuits/draw.js';
+import { SCENES } from '../public/src/circuits/scenes.js';
 import WORKER_CATALOGUES from '../worker/messages.js';
 import { PAGE, PAGES, RESEARCH, RESEARCH_PAGES, WORKER, openPage } from './support/messages.js';
 
@@ -67,8 +69,12 @@ test('a message is translated by context, filled in, and falls back to English',
 test('drawn circuits use the translated labels', () => {
   for (const lang of translated) {
     const t = translator(PAGE_CATALOGUES[lang]);
-    for (const { label } of DECODER) assert.ok(drawPremise({ scope: true, pro: true, con: false }, t).includes(t(label)));
-    for (const { inputs } of RULES) assert.ok(inputs.every(({ label }) => drawGate(inputs, inputs.map(() => 'for'), t).includes(t(label))));
+    const drawn = (scene, labels) => draw(scene, framesOf(scene, scene.start).at(-1), t, labels);
+    for (const label of SCENES.premise.lampLabels) assert.ok(drawn(SCENES.premise).includes(t(label)));
+    for (const rule of RULES) {
+      const labels = rule.inputs.map(i => i.label), svg = drawn(SCENES[sceneOf(rule)], labels);
+      for (const label of labels) assert.ok(svg.includes(t(label)));
+    }
   }
 });
 

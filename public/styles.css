@@ -133,23 +133,27 @@ output span{width:1.05em;text-align:center}
 output .changed{background:var(--alert)}
 .circuit svg{direction:ltr;display:block;width:100%;padding:8px 14px}
 .circuit text{fill:var(--ink);font:400 17px var(--pixel)}
+.circuit .small{font-size:13px}
 .wire{fill:none;stroke:var(--ink);stroke-width:1.5}
+.casing{fill:none;stroke:var(--paper);stroke-width:8}
+.wire,.gate,.lamp,.dot{transition:stroke .3s,stroke-width .3s,fill .3s}
+.wire.wait,.gate.wait,.lamp.wait,.dot.wait{stroke:var(--grey)}
 .wire.on{stroke:var(--live);stroke-width:5}
 .wire.presumed{stroke-dasharray:9 5}
 .gate,.lamp{fill:var(--paper);stroke:var(--ink);stroke-width:2}
 .gate.on,.lamp.on,.dot.on{fill:var(--live)}
 .lamp.on{stroke-width:4}
-.dot{fill:var(--ink)}
-.cross{fill:none;stroke:var(--ink);stroke-dasharray:4 3}
-.circuit fieldset,#gate-inputs{display:flex;flex-wrap:wrap;margin:0;padding:0;border:0;border-bottom:1px solid var(--ink)}
-#gate-inputs{display:grid;border-top:1px solid var(--ink)}
+.dot{fill:var(--ink);stroke:var(--ink);stroke-width:1.5}
+.dot.wait{fill:var(--grey)}
+.switches{display:flex;flex-wrap:wrap;border-bottom:1px solid var(--ink)}
 .circuit label:not(.sr){display:flex;gap:10px;align-items:center;min-height:44px;padding:4px 14px;cursor:pointer}
-#gate-inputs label{justify-content:space-between}
-#gate-inputs select{flex:none}
-#gate-inputs label+label{border-top:1px solid var(--grey)}
+.switches label:has(select){flex:1 0 100%;justify-content:space-between}
+.switches select{flex:none}
+.switches label:has(select)+label{border-top:1px solid var(--grey)}
+.circuit .chip{height:36px;margin:0 14px 8px;border:1px solid var(--ink)}
 .circuit select{min-height:36px;max-width:100%;padding:0 8px;border:1px solid var(--ink);border-radius:0;background:var(--paper);color:inherit;font:400 16px var(--pixel)}
 .circuit>select{width:100%;min-height:44px;border-width:0 0 1px}
-.circuit>p{min-height:4.4em}
+.circuit p{min-height:4.4em;padding:10px}
 .table>.note{margin-top:28px;justify-self:start}
 .table{padding-inline:clamp(12px,7vw,110px)}
 table{width:100%;border-collapse:collapse;font-size:16px}
@@ -221,7 +225,7 @@ footer{padding:var(--gutter);background:light-dark(#16201f,#0b100f);color:#fefef
   .table dl div{grid-template-columns:minmax(0,1fr);gap:2px}
   td[data-label]::before{content:attr(data-label) " "}
 }
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.wire,.gate,.lamp,.dot{transition:none}}
 
 /* Research pages */
 .intake-page main{display:grid;gap:clamp(48px,7vw,88px)}
