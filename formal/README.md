@@ -46,4 +46,9 @@ barrier in a synthetic wuḍūʾ fixture. The [source note and replay
 instructions](../spec/intake/hanbali-passive-barrier.md) pin the attributed
 readings and the open review question.
 
+[`Halaqa.lean`](Halaqa.lean) is one self-contained file to check without a build:
+`lean -DwarningAsError=true formal/Halaqa.lean`. It copies the context algebra and the
+`HanbaliCwF` modules up to scoped rulings, and leaves out the later vector quorums and witness
+designation. The modules are the source. `npm test` fails when a copy differs from its module.
+
 Licensed under [Apache 2.0](../LICENSE).

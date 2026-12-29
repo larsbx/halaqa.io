@@ -1,8 +1,11 @@
 // Turkish. Draft, awaiting review by a native speaker. Format: ../i18n.js
 export default {
-  'Objective Intake Draft': 'Hedefleri Kayda Alma Taslağı',
-  'Mathematics and Fiqh': 'Matematik ve Fıkıh',
-  'Protocol Verification': 'Protokol Doğrulama',
+  'Objective Intake Draft':
+    'Hedefleri Kayda Alma Taslağı',
+  'Mathematics and Fiqh':
+    'Matematik ve Fıkıh',
+  'Protocol Verification':
+    'Protokol Doğrulama',
   'Skip to main content':
     'Ana içeriğe geç',
   'Verify':
@@ -69,8 +72,6 @@ export default {
     'Karşılaştırdığımız biçimsel bağlam kuramları için araştırma bölümüne geçin.',
   'Verify First.<0></0>Then Transmit.':
     'Önce doğrulayın.<0></0>Sonra aktarın.',
-  'Hadith scholars didn’t set out simply to pass words along. Their work was to establish which reports are authentic, and to transmit knowledge that had been verified. A sound report has to meet five conditions.':
-    'Hadis âlimlerinin amacı yalnızca söz aktarmak değildi. İşleri, hangi haberlerin sahih olduğunu tespit etmek ve doğrulanmış bilgiyi nakletmekti. Sahih bir haberin beş şartı taşıması gerekir.',
   'What makes a report sound, ṣaḥīḥ':
     'Bir haberi sahih kılan nedir?',
   'Condition':
@@ -109,8 +110,6 @@ export default {
     'Uzman incelemesi, sağlam görünüşün altında bir kusur buluyor mu?',
   'Whether a review was done, by whom and what it found':
     'İncelemenin yapılıp yapılmadığını, kimin yaptığını ve ne bulduğunu',
-  'The conditions are from Ibn al-Ṣalāḥ, <0>Muqaddima</0>, type 1, and are also used by Ibn Ḥajar in <1>Nukhbat al-Fikar</1>. Our sister project gives them a formal reading in Lean. The software column is our proposal and awaits a scholar’s review.':
-    'Şartlar İbnü’s-Salâh’ın <0>Mukaddime</0> adlı eserinin 1. nevinden alınmıştır; İbn Hacer de <1>Nuhbetü’l-fiker</1> adlı eserinde bunları kullanır. Kardeş projemiz bu şartlara Lean’de biçimsel bir okuma getiriyor. Yazılım sütunu bizim önerimizdir ve bir âlimin incelemesini beklemektedir.',
   'Fixed Standards.<0></0>Certain Ground.':
     'Sabit ölçütler.<0></0>Kesin zemin.',
   'Verification needs something steady to measure against. Scholars across centuries and continents could check each other’s work because they shared the same sources, values and tests.':
@@ -133,8 +132,6 @@ export default {
     'Sahih veya hasen',
   'Not accepted':
     'Makbul değil',
-  'Ḍaʿīf, weak: a condition fails':
-    'Zayıf: bir şart eksik',
   'Not known':
     'Bilinmiyor',
   'Wait and look further':
@@ -173,8 +170,6 @@ export default {
     'Öneri: bir haber getirmek',
   '1. Chain':
     '1. Zincir',
-  'Who it came from, link by link and narrator by narrator':
-    'Kimden geldiği, bağ bağ, ravi ravi',
   '2. Content':
     '2. İçerik',
   'Compared with stronger reports and reviewed for hidden defects':
@@ -933,4 +928,70 @@ export default {
     'Nitelemenin süresi dolmuş. O zaman geçerliydi, şimdi değil.',
   'Recognised issuers disagree. Someone with authority has to settle it.':
     'Niteleme yetkisi tanınan taraflar anlaşamıyor. Bunu yetkili birinin çözmesi gerekir.',
+  'Hadith scholars didn’t set out simply to pass words along. Their work was to establish which reports are authentic, and to transmit knowledge that had been verified. A sound report has to meet five conditions. The first three are asked of each route it came by, and one route that meets them all is enough.':
+    'Hadis âlimlerinin amacı yalnızca söz aktarmak değildi. İşleri, hangi haberlerin sahih olduğunu tespit etmek ve doğrulanmış bilgiyi nakletmekti. Sahih bir haberin beş şartı taşıması gerekir. İlk üçü haberin geldiği her tarikte ayrı ayrı aranır; hepsini karşılayan tek bir tarik yeterlidir.',
+  'The conditions are from Ibn al-Ṣalāḥ, <0>Muqaddima</0>, type 1, where he adds that a report called “not sound” may still be true. They are also used by Ibn Ḥajar in <1>Nukhbat al-Fikar</1>. Our sister project gives them a formal reading in Lean. The software column is our proposal and awaits a scholar’s review.':
+    'Şartlar İbnü’s-Salâh’ın <0>Mukaddime</0> adlı eserinin 1. nevinden alınmıştır; müellif orada “sahih değil” denilen bir haberin yine de doğru olabileceğini ekler. İbn Hacer de <1>Nuhbetü’l-fiker</1> adlı eserinde bu şartları kullanır. Kardeş projemiz bunlara Lean’de biçimsel bir okuma getiriyor. Yazılım sütunu bizim önerimizdir ve bir âlimin incelemesini beklemektedir.',
+  'Ḍaʿīf, weak: a condition isn’t met. That doesn’t make it false':
+    'Zayıf: bir şart eksik. Bu, haberi yalan kılmaz',
+  'Who it came from, link by link and narrator by narrator. Each route is examined by itself':
+    'Kimden geldiği, bağ bağ, ravi ravi. Her tarik kendi başına incelenir',
+  'What the proofs cover so far':
+    'İspatların şu ana kadar kapsadıkları',
+  'Part':
+    'Bölüm',
+  'What is proved in Lean':
+    'Lean’de ne ispatlandı',
+  'Where it stops':
+    'Nerede duruyor',
+  'Context algebra':
+    'Bağlam cebiri',
+  'The eight rules above, and that the premise circuit always matches the decision rule':
+    'Yukarıdaki sekiz kural ve öncül devresinin karar kuralıyla her zaman örtüştüğü',
+  'Verified reports are taken as given':
+    'Doğrulanmış haberler veri kabul edilir',
+  'Joining a circle':
+    'Bir halkaya katılmak',
+  'Nobody is let in without an authenticated session and a key someone vouches for. What an agent declares limits what it can be delegated later':
+    'Kimlik doğrulaması yapılmış bir oturumu ve birinin kefil olduğu bir anahtarı olmayan hiç kimse içeri alınmaz. Bir ajanın beyanı, ona sonradan devredilebilecek yetkiyi sınırlar',
+  'The authentication exchange itself is not modelled':
+    'Kimlik doğrulama alışverişinin kendisi modellenmemiştir',
+  'A report between two circles':
+    'İki halka arasında bir haber',
+  'A pending review ends in a discharge or a referral, as long as the reviewer eventually gets a turn':
+    'Bekleyen bir inceleme, inceleyene er geç sıra geldiği sürece, yükümlülüğün düşmesiyle veya havaleyle sona erer',
+  'One report, one reviewer and two contexts. A full comparison with running software is still open':
+    'Bir haber, bir inceleyen ve iki bağlam. Çalışan yazılımla tam bir karşılaştırma henüz yapılmamıştır',
+  'Shared and individual duties':
+    'Ortak ve bireysel yükümlülükler',
+  'One sufficient performance can release everyone the rule covers. An order naming one agent stays open if a different agent performs':
+    'Yeterli tek bir ifa, kuralın kapsadığı herkesi yükümlülükten kurtarabilir. Bir ajanı adıyla belirten emir ise başka bir ajan ifa ederse açık kalır',
+  'A research draft awaiting specialist review':
+    'Uzman incelemesi bekleyen bir araştırma taslağı',
+  'Objective intake':
+    'Hedefleri kayda alma',
+  'Renaming a rule’s terms doesn’t change its result, and an outdated view of the evidence is refused':
+    'Bir kuralın terimlerini yeniden adlandırmak sonucunu değiştirmez; delillerin güncelliğini yitirmiş bir görünümü ise reddedilir',
+  'Simple yes-or-no rules and two invented cases':
+    'Basit evet-hayır kuralları ve iki kurgusal durum',
+  'These are proofs about models. They don’t show that running software behaves the same way, and they issue no religious ruling.':
+    'Bunlar modeller hakkındaki ispatlardır. Çalışan yazılımın da aynı şekilde davrandığını göstermezler ve dinî hüküm vermezler.',
+  'Is a report false if its chain has a liar or a gap?':
+    'Zincirinde bir yalancı veya kopukluk varsa haber yalan mıdır?',
+  'No. That route fails, so you can’t rely on the report by it. The report may still be true and may have reached someone else by a sound route (Ibn al-Ṣalāḥ, <0>Muqaddima</0>, types 1 and 22). It stays unresolved until a sound route is found, or a finding on the report itself settles it.':
+    'Hayır. O tarik geçersiz kalır; dolayısıyla habere o yoldan dayanamazsınız. Haber yine de doğru olabilir ve başka birine sahih bir tarikle ulaşmış olabilir (İbnü’s-Salâh, <0>Mukaddime</0>, 1. ve 22. nevi). Sahih bir tarik bulununcaya veya haberin kendisine ilişkin bir bulgu meseleyi çözünceye kadar belirsiz kalır.',
+  'Stops at:':
+    'Durduğu yer:',
+  'Also':
+    'Ayrıca',
+  'Agent B is found to have lied':
+    'Ajan B’nin yalan söylediği tespit edildi',
+  'The report also reaches you soundly through Agent D':
+    'Haber size Ajan D üzerinden sahih olarak da ulaşıyor',
+  'Agent D':
+    'Ajan D',
+  'A narrator in the chain is known to get reports wrong. This route fails, but the report may still be true. Look for another route.':
+    'Zincirdeki bir ravinin haberleri yanlış aktardığı biliniyor. Bu tarik geçersiz, ama haber yine de doğru olabilir. Başka bir tarik arayın.',
+  'A narrator in the chain is not trustworthy. This route fails, but the report may still be true. Look for another route.':
+    'Zincirdeki bir ravi güvenilir değil. Bu tarik geçersiz, ama haber yine de doğru olabilir. Başka bir tarik arayın.',
 };

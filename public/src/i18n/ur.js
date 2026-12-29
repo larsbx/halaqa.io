@@ -1,8 +1,11 @@
 // Urdu. Draft, awaiting review by a native speaker. Format: ../i18n.js
 export default {
-  'Objective Intake Draft': 'مقاصد درج کرنے کا مسودہ',
-  'Mathematics and Fiqh': 'ریاضی اور فقہ',
-  'Protocol Verification': 'پروٹوکول کی تصدیق',
+  'Objective Intake Draft':
+    'مقاصد درج کرنے کا مسودہ',
+  'Mathematics and Fiqh':
+    'ریاضی اور فقہ',
+  'Protocol Verification':
+    'پروٹوکول کی تصدیق',
   'Skip to main content':
     'مرکزی مواد پر جائیں',
   'Verify':
@@ -69,8 +72,6 @@ export default {
     'تحقیق کے حصے میں جائیں، جہاں سیاق کے وہ صوری نظریات ہیں جن کا ہم موازنہ کر رہے ہیں۔',
   'Verify First.<0></0>Then Transmit.':
     'پہلے تصدیق۔<0></0>پھر روایت۔',
-  'Hadith scholars didn’t set out simply to pass words along. Their work was to establish which reports are authentic, and to transmit knowledge that had been verified. A sound report has to meet five conditions.':
-    'محدثین کا مقصد محض الفاظ آگے پہنچانا نہ تھا۔ ان کا کام یہ ثابت کرنا تھا کہ کون سی خبریں مستند ہیں، اور وہ علم آگے پہنچانا تھا جس کی تصدیق ہو چکی ہو۔ صحیح خبر کے لیے پانچ شرطیں پوری ہونا ضروری ہیں۔',
   'What makes a report sound, ṣaḥīḥ':
     'کوئی خبر صحیح کب ہوتی ہے',
   'Condition':
@@ -109,8 +110,6 @@ export default {
     'کیا ماہرین کے جائزے میں بظاہر صحیح خبر کے اندر کوئی خرابی نکلتی ہے؟',
   'Whether a review was done, by whom and what it found':
     'جائزہ لیا گیا یا نہیں، کس نے لیا اور کیا نکلا',
-  'The conditions are from Ibn al-Ṣalāḥ, <0>Muqaddima</0>, type 1, and are also used by Ibn Ḥajar in <1>Nukhbat al-Fikar</1>. Our sister project gives them a formal reading in Lean. The software column is our proposal and awaits a scholar’s review.':
-    'یہ شرطیں ابن الصلاح کے <0>مقدمہ</0>، پہلی نوع، سے لی گئی ہیں، اور ابن حجر نے بھی <1>نخبۃ الفکر</1> میں یہی استعمال کی ہیں۔ ہمارا ساتھی منصوبہ Lean میں انہیں صوری شکل دیتا ہے۔ سافٹ ویئر والا کالم ہماری تجویز ہے اور کسی عالم کے جائزے کا منتظر ہے۔',
   'Fixed Standards.<0></0>Certain Ground.':
     'طے شدہ معیار۔<0></0>یقینی بنیاد۔',
   'Verification needs something steady to measure against. Scholars across centuries and continents could check each other’s work because they shared the same sources, values and tests.':
@@ -133,8 +132,6 @@ export default {
     'صحیح یا حسن',
   'Not accepted':
     'غیر مقبول',
-  'Ḍaʿīf, weak: a condition fails':
-    'ضعیف: کوئی شرط پوری نہیں ہوتی',
   'Not known':
     'نامعلوم',
   'Wait and look further':
@@ -173,8 +170,6 @@ export default {
     'تجویز: خبر پیش کرنا',
   '1. Chain':
     '1. سند',
-  'Who it came from, link by link and narrator by narrator':
-    'کس سے پہنچی، کڑی بہ کڑی اور راوی بہ راوی',
   '2. Content':
     '2. متن',
   'Compared with stronger reports and reviewed for hidden defects':
@@ -933,4 +928,70 @@ export default {
     'حکمی وصف کی میعاد ختم ہو چکی ہے۔ وہ تب لاگو تھا، اب نہیں۔',
   'Recognised issuers disagree. Someone with authority has to settle it.':
     'تسلیم شدہ جاری کرنے والوں میں اختلاف ہے۔ کسی بااختیار کو اس کا فیصلہ کرنا ہوگا۔',
+  'Hadith scholars didn’t set out simply to pass words along. Their work was to establish which reports are authentic, and to transmit knowledge that had been verified. A sound report has to meet five conditions. The first three are asked of each route it came by, and one route that meets them all is enough.':
+    'محدثین کا مقصد محض الفاظ آگے پہنچانا نہ تھا۔ ان کا کام یہ ثابت کرنا تھا کہ کون سی خبریں مستند ہیں، اور وہ علم آگے پہنچانا تھا جس کی تصدیق ہو چکی ہو۔ صحیح خبر کے لیے پانچ شرطیں پوری ہونا ضروری ہیں۔ پہلی تین ہر اُس طریق سے الگ الگ پوچھی جاتی ہیں جس سے خبر پہنچی، اور ایک ہی طریق ان سب پر پورا اترے تو کافی ہے۔',
+  'The conditions are from Ibn al-Ṣalāḥ, <0>Muqaddima</0>, type 1, where he adds that a report called “not sound” may still be true. They are also used by Ibn Ḥajar in <1>Nukhbat al-Fikar</1>. Our sister project gives them a formal reading in Lean. The software column is our proposal and awaits a scholar’s review.':
+    'یہ شرطیں ابن الصلاح کے <0>مقدمہ</0>، پہلی نوع، سے لی گئی ہیں، جہاں وہ یہ بھی کہتے ہیں کہ جس خبر کو ”غیر صحیح“ کہا جائے وہ پھر بھی سچی ہو سکتی ہے۔ ابن حجر نے بھی <1>نخبۃ الفکر</1> میں یہی استعمال کی ہیں۔ ہمارا ساتھی منصوبہ Lean میں انہیں صوری شکل دیتا ہے۔ سافٹ ویئر والا کالم ہماری تجویز ہے اور کسی عالم کے جائزے کا منتظر ہے۔',
+  'Ḍaʿīf, weak: a condition isn’t met. That doesn’t make it false':
+    'ضعیف: کوئی شرط پوری نہیں ہوتی۔ اس سے خبر جھوٹی نہیں ہو جاتی',
+  'Who it came from, link by link and narrator by narrator. Each route is examined by itself':
+    'کس سے پہنچی، کڑی بہ کڑی اور راوی بہ راوی۔ ہر طریق کو الگ جانچا جاتا ہے',
+  'What the proofs cover so far':
+    'اب تک کے ثبوت کن چیزوں پر محیط ہیں',
+  'Part':
+    'حصہ',
+  'What is proved in Lean':
+    'Lean میں کیا ثابت ہوا ہے',
+  'Where it stops':
+    'یہ کہاں رک جاتا ہے',
+  'Context algebra':
+    'سیاق کا الجبرا',
+  'The eight rules above, and that the premise circuit always matches the decision rule':
+    'اوپر کے آٹھ اصول، اور یہ کہ مقدمے کا سرکٹ ہمیشہ فیصلے کے اصول کے مطابق رہتا ہے',
+  'Verified reports are taken as given':
+    'تصدیق شدہ خبروں کو پہلے سے موجود مان لیا جاتا ہے',
+  'Joining a circle':
+    'حلقے میں شامل ہونا',
+  'Nobody is let in without an authenticated session and a key someone vouches for. What an agent declares limits what it can be delegated later':
+    'شناخت شدہ سیشن اور ایسی کلید کے بغیر، جس کی کوئی ضمانت دے، کسی کو اندر نہیں آنے دیا جاتا۔ ایجنٹ جو اظہار کرتا ہے، اسی سے یہ محدود ہو جاتا ہے کہ بعد میں اسے کیا تفویض ہو سکتا ہے',
+  'The authentication exchange itself is not modelled':
+    'خود شناخت ثابت کرنے کا تبادلہ ماڈل میں شامل نہیں',
+  'A report between two circles':
+    'دو حلقوں کے درمیان ایک خبر',
+  'A pending review ends in a discharge or a referral, as long as the reviewer eventually gets a turn':
+    'زیرِ التوا جائزہ ادائیگی یا حوالگی پر ختم ہوتا ہے، بشرطیکہ جائزہ لینے والے کو آخرکار باری مل جائے',
+  'One report, one reviewer and two contexts. A full comparison with running software is still open':
+    'ایک خبر، ایک جائزہ لینے والا اور دو سیاق۔ چلتے ہوئے سافٹ ویئر سے مکمل موازنہ ابھی باقی ہے',
+  'Shared and individual duties':
+    'مشترک اور انفرادی ذمہ داریاں',
+  'One sufficient performance can release everyone the rule covers. An order naming one agent stays open if a different agent performs':
+    'ایک کافی انجام دہی ان سب کو بری کر سکتی ہے جن پر اصول محیط ہے۔ جو حکم کسی ایک ایجنٹ کا نام لے، وہ کسی دوسرے ایجنٹ کے انجام دینے پر بھی باقی رہتا ہے',
+  'A research draft awaiting specialist review':
+    'تحقیقی مسودہ جو ماہرین کے جائزے کا منتظر ہے',
+  'Objective intake':
+    'مقاصد کا اندراج',
+  'Renaming a rule’s terms doesn’t change its result, and an outdated view of the evidence is refused':
+    'کسی اصول کی اصطلاحات کے نام بدلنے سے اس کا نتیجہ نہیں بدلتا، اور دلائل کا پرانا ہو چکا منظر مسترد کر دیا جاتا ہے',
+  'Simple yes-or-no rules and two invented cases':
+    'سادہ ہاں یا نہیں والے اصول اور دو فرضی معاملے',
+  'These are proofs about models. They don’t show that running software behaves the same way, and they issue no religious ruling.':
+    'یہ ماڈلوں کے بارے میں ثبوت ہیں۔ یہ نہیں دکھاتے کہ چلتا ہوا سافٹ ویئر بھی اسی طرح عمل کرتا ہے، اور یہ کوئی شرعی فتویٰ جاری نہیں کرتے۔',
+  'Is a report false if its chain has a liar or a gap?':
+    'اگر سند میں کوئی جھوٹا راوی یا انقطاع ہو تو کیا خبر جھوٹی ہے؟',
+  'No. That route fails, so you can’t rely on the report by it. The report may still be true and may have reached someone else by a sound route (Ibn al-Ṣalāḥ, <0>Muqaddima</0>, types 1 and 22). It stays unresolved until a sound route is found, or a finding on the report itself settles it.':
+    'نہیں۔ وہ طریق ناکام ہو جاتا ہے، اس لیے آپ اس کی بنیاد پر خبر پر اعتماد نہیں کر سکتے۔ خبر پھر بھی سچی ہو سکتی ہے اور ممکن ہے کسی اور تک صحیح طریق سے پہنچی ہو (ابن الصلاح، <0>مقدمہ</0>، نوع 1 اور 22)۔ یہ تب تک غیر طے شدہ رہتی ہے جب تک کوئی صحیح طریق نہ مل جائے، یا خود خبر کے بارے میں جانچ کا کوئی نتیجہ اسے طے نہ کر دے۔',
+  'Stops at:':
+    'کہاں رکتا ہے:',
+  'Also':
+    'نیز',
+  'Agent B is found to have lied':
+    'معلوم ہوا کہ ایجنٹ B نے جھوٹ بولا ہے',
+  'The report also reaches you soundly through Agent D':
+    'یہ خبر آپ تک ایجنٹ D کے ذریعے صحیح طریق سے بھی پہنچتی ہے',
+  'Agent D':
+    'ایجنٹ D',
+  'A narrator in the chain is known to get reports wrong. This route fails, but the report may still be true. Look for another route.':
+    'سند کے ایک راوی کے بارے میں معلوم ہے کہ وہ خبروں میں غلطی کرتا ہے۔ یہ طریق ناکام ہے، مگر خبر پھر بھی سچی ہو سکتی ہے۔ کوئی اور طریق تلاش کریں۔',
+  'A narrator in the chain is not trustworthy. This route fails, but the report may still be true. Look for another route.':
+    'سند کا ایک راوی قابلِ اعتماد نہیں۔ یہ طریق ناکام ہے، مگر خبر پھر بھی سچی ہو سکتی ہے۔ کوئی اور طریق تلاش کریں۔',
 };

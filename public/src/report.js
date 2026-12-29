@@ -14,10 +14,14 @@ const STATUSES = {
 
 // Ibn al-Ṣalāḥ's conditions for a sound (ṣaḥīḥ) report. Each finding is a reviewer's
 // input: 'established', 'refuted' or 'unresolved'. A signature alone settles none of them.
-export const CONDITIONS = [
+// The first three are asked of each route. A route that fails leaves the report open: it
+// may be true, and may have a sound route nobody here has brought (types 1 and 22).
+export const ROUTE_CONDITIONS = [
   { id: 'connected', label: 'Connected chain', refuted: 'The chain is broken.', unresolved: 'The chain has a gap, so you can’t tell how it got here.' },
   { id: 'upright', label: 'Upright narrators', refuted: 'A narrator in the chain is not trustworthy.', unresolved: 'Nobody can vouch for one of the narrators. Unknown is not the same as trusted.' },
   { id: 'precise', label: 'Precise narrators', refuted: 'A narrator in the chain is known to get reports wrong.', unresolved: 'The accuracy of one of the narrators is not known.' },
+];
+export const REPORT_CONDITIONS = [
   { id: 'consistent', label: 'No stronger report against it', refuted: 'It contradicts more reliable reports.', unresolved: 'It has not been compared with other reports.' },
   { id: 'sound', label: 'No hidden defect', refuted: 'It looked sound, but review found a hidden defect.', unresolved: 'It has not been reviewed for hidden defects.' },
 ];
@@ -32,13 +36,16 @@ export const ACTS = [
 const qualifier = (act, value, issuer, { recognised = true, current = true } = {}) =>
   ({ act, value, issuer, recognised, current });
 
+const established = conditions => Object.fromEntries(conditions.map(c => [c.id, 'established']));
+const route = (...trail) => ({ trail, findings: established(ROUTE_CONDITIONS) });
+
 export const REPORT = {
   content: 'We meet on Friday.',
   when: 'Tuesday',
   where: 'Your circle',
   intact: true,
-  route: ['Agent A', 'Agent B', 'your agent'],
-  findings: Object.fromEntries(CONDITIONS.map(c => [c.id, 'established'])),
+  routes: [route('Agent A', 'Agent B', 'your agent')],
+  findings: established(REPORT_CONDITIONS),
   qualifiers: [
     qualifier('act_on', 'Recommended', 'Agent A'),
     qualifier('share_out', 'Forbidden', 'Agent A'),
@@ -47,13 +54,16 @@ export const REPORT = {
 };
 
 const finding = (id, value) => r => ({ ...r, findings: { ...r.findings, [id]: value } });
+const viaAgentB = change => r => ({ ...r, routes: [change(r.routes[0]), ...r.routes.slice(1)] });
 const requalify = change => r => ({ ...r, qualifiers: r.qualifiers.map(q => ({ ...q, ...change })) });
 
 export const EVENTS = [
   { id: 'altered', label: 'The words were changed after Agent A signed', apply: r => ({ ...r, content: 'We meet on Monday.', intact: false }) },
-  { id: 'unlinked', label: 'Agent B doesn’t say who they had it from', apply: r => ({ ...finding('connected', 'unresolved')(r), route: ['?', ...r.route.slice(1)] }) },
-  { id: 'unknown', label: 'Nobody can vouch for Agent B', apply: finding('upright', 'unresolved') },
-  { id: 'imprecise', label: 'Agent B is known to get reports wrong', apply: finding('precise', 'refuted') },
+  { id: 'unlinked', label: 'Agent B doesn’t say who they had it from', apply: viaAgentB(r => ({ ...finding('connected', 'unresolved')(r), trail: ['?', ...r.trail.slice(1)] })) },
+  { id: 'unknown', label: 'Nobody can vouch for Agent B', apply: viaAgentB(finding('upright', 'unresolved')) },
+  { id: 'imprecise', label: 'Agent B is known to get reports wrong', apply: viaAgentB(finding('precise', 'refuted')) },
+  { id: 'liar', label: 'Agent B is found to have lied', apply: viaAgentB(finding('upright', 'refuted')) },
+  { id: 'second_route', label: 'The report also reaches you soundly through Agent D', apply: r => ({ ...r, routes: [...r.routes, route('Agent A', 'Agent D', 'your agent')] }) },
   { id: 'contradicts', label: 'More reliable reports say otherwise', apply: finding('consistent', 'refuted') },
   { id: 'defect', label: 'A closer review finds a hidden defect', apply: finding('sound', 'refuted') },
   { id: 'issuer_unknown', label: 'Your circle does not recognise Agent A as an issuer', apply: requalify({ recognised: false }) },
@@ -68,11 +78,19 @@ const unresolved = why => ({ kind: 'unresolved', stamp: 'Unresolved', why });
 
 const DEFAULT = { kind: 'default', stamp: 'Open', why: 'Nobody has qualified this act. Ordinary dealings are open by default (maxim 6).' };
 
+const noSoundRoute = (fault, route) => {
+  if (!route) return 'Nobody has said how it got here.';
+  const why = fault[route.findings[fault.id]];
+  return route.findings[fault.id] === 'refuted' ? `${why} This route fails, but the report may still be true. Look for another route.` : why;
+};
+
 // null when the report is verified, otherwise the reason to stop.
-export const verify = ({ intact, findings }) => {
-  const first = value => CONDITIONS.find(c => findings[c.id] === value);
+export const verify = ({ intact, routes, findings }) => {
+  const first = value => REPORT_CONDITIONS.find(c => findings[c.id] === value);
+  const faults = routes.map(r => ROUTE_CONDITIONS.find(c => r.findings[c.id] !== 'established'));
   if (!intact) return rejected('These are not the author’s words. The signature does not match.');
   if (first('refuted')) return rejected(first('refuted').refuted);
+  if (faults.every(Boolean)) return unresolved(noSoundRoute(faults[0], routes[0]));
   if (first('unresolved')) return unresolved(first('unresolved').unresolved);
   return null;
 };

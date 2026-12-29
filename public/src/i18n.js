@@ -25,11 +25,21 @@ const units = el => {
 };
 const template = el => [...el.childNodes].filter(n => n.nodeType !== 8)
   .map(n => (n.nodeType === 3 ? tidy(n.data) : `<${[...el.children].indexOf(n)}>${template(n)}</${[...el.children].indexOf(n)}>`)).join('');
+// 'a <0>b <0>c</0></0>' → ['a ', [0, 'b <0>c</0>'], '']: the outermost elements only.
+const pieces = message => {
+  const found = [];
+  let [depth, start] = [0, 0];
+  for (const { 0: tag, 1: closing, 2: index, index: at } of message.matchAll(/<(\/?)(\d+)>/g)) {
+    if (!closing && depth++) continue;
+    if (closing && --depth) continue;
+    found.push(closing ? [index, message.slice(start, at)] : message.slice(start, at));
+    start = at + tag.length;
+  }
+  return [...found, message.slice(start)];
+};
 const fill = (el, message) => {
   const children = [...el.children];
-  // split() yields text, index, content, text, index, content, …
-  el.replaceChildren(...message.split(/<(\d+)>(.*?)<\/\1>/).flatMap((part, i, parts) => (
-    i % 3 === 0 ? part : i % 3 === 1 ? fill(children[part], parts[i + 1]) : [])).filter(part => part !== ''));
+  el.replaceChildren(...pieces(message).map(piece => (piece.pop ? fill(children[piece[0]], piece[1]) : piece)).filter(piece => piece !== ''));
   return el;
 };
 
@@ -38,9 +48,12 @@ export const messages = document => [
   ...units(document.body).map(el => ({
     key: (el.dataset.context ? `${el.dataset.context}|` : '') + template(el).trim(),
     set: message => fill(el, message),
+    keepEnglish: () => { el.setAttribute('lang', 'en'); el.setAttribute('dir', 'ltr'); },
   })),
   ...[['meta[name=description]', 'content'], ...ATTRIBUTES.map(name => [`[${name}]`, name])].flatMap(([selector, name]) =>
     [...document.querySelectorAll(selector)].filter(el => !el.closest(SKIP))
       .map(el => ({ key: el.getAttribute(name), set: message => el.setAttribute(name, message) }))),
 ];
-export const translatePage = (document, t) => messages(document).forEach(({ key, set }) => set(t(key)));
+// A message `missing` from the catalogue stays in English, and says so to the browser.
+export const translatePage = (document, t, missing = () => false) => messages(document).forEach(({ key, set, keepEnglish }) =>
+  (missing(key) ? keepEnglish?.() : set(t(key))));

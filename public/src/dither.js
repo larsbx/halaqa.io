@@ -56,3 +56,10 @@ export const paintSpheres = (canvas, spheres) => paint(canvas, 2, (x, y, t, w, h
   });
   return [22, 32, 31, ink ? 255 : 0];
 });
+
+// Paint each [canvas, painter] now, and again whenever its size changes.
+export const keepPainted = backdrops => {
+  const painters = new Map(backdrops);
+  const observer = new ResizeObserver(entries => entries.forEach(({ target }) => painters.get(target)(target)));
+  painters.forEach((_, canvas) => observer.observe(canvas));
+};

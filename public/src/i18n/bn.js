@@ -1,8 +1,11 @@
 // Bengali. Draft, awaiting review by a native speaker. Format: ../i18n.js
 export default {
-  'Objective Intake Draft': 'উদ্দেশ্য নথিভুক্তির খসড়া',
-  'Mathematics and Fiqh': 'গণিত ও ফিকহ',
-  'Protocol Verification': 'প্রোটোকল যাচাই',
+  'Objective Intake Draft':
+    'উদ্দেশ্য নথিভুক্তির খসড়া',
+  'Mathematics and Fiqh':
+    'গণিত ও ফিকহ',
+  'Protocol Verification':
+    'প্রোটোকল যাচাই',
   'Skip to main content':
     'মূল অংশে যান',
   'Verify':
@@ -69,8 +72,6 @@ export default {
     'গবেষণা অংশে যান; প্রেক্ষাপট নিয়ে যেসব আনুষ্ঠানিক তত্ত্ব আমরা তুলনা করছি, সেগুলো সেখানে আছে।',
   'Verify First.<0></0>Then Transmit.':
     'আগে যাচাই।<0></0>তারপর প্রচার।',
-  'Hadith scholars didn’t set out simply to pass words along. Their work was to establish which reports are authentic, and to transmit knowledge that had been verified. A sound report has to meet five conditions.':
-    'হাদিসবিশারদদের উদ্দেশ্য কেবল কথা পৌঁছে দেওয়া ছিল না। তাঁদের কাজ ছিল কোন বর্ণনা প্রামাণ্য তা নির্ণয় করা এবং যাচাই করা জ্ঞান পৌঁছে দেওয়া। সহিহ বর্ণনাকে পাঁচটি শর্ত পূরণ করতে হয়।',
   'What makes a report sound, ṣaḥīḥ':
     'বর্ণনা কখন সহিহ, অর্থাৎ বিশুদ্ধ হয়',
   'Condition':
@@ -109,8 +110,6 @@ export default {
     'বাইরে থেকে সহিহ দেখালেও বিশেষজ্ঞের পর্যালোচনায় কি ভেতরের কোনো ত্রুটি ধরা পড়ে?',
   'Whether a review was done, by whom and what it found':
     'পর্যালোচনা হয়েছে কি না, কে করেছেন এবং কী পেয়েছেন',
-  'The conditions are from Ibn al-Ṣalāḥ, <0>Muqaddima</0>, type 1, and are also used by Ibn Ḥajar in <1>Nukhbat al-Fikar</1>. Our sister project gives them a formal reading in Lean. The software column is our proposal and awaits a scholar’s review.':
-    'শর্তগুলো ইবনুস সালাহর <0>মুকাদ্দিমা</0> গ্রন্থের প্রথম প্রকার থেকে নেওয়া; ইবনে হাজারও <1>নুখবাতুল ফিকার</1> গ্রন্থে এগুলো ব্যবহার করেছেন। আমাদের সহযোগী প্রকল্প Lean-এ এগুলোর একটি আনুষ্ঠানিক পাঠ দিয়েছে। সফটওয়্যারের কলামটি আমাদের প্রস্তাব; একজন আলেমের পর্যালোচনা এখনো বাকি।',
   'Fixed Standards.<0></0>Certain Ground.':
     'স্থির মানদণ্ড।<0></0>নিশ্চিত ভিত্তি।',
   'Verification needs something steady to measure against. Scholars across centuries and continents could check each other’s work because they shared the same sources, values and tests.':
@@ -133,8 +132,6 @@ export default {
     'সহিহ (বিশুদ্ধ) অথবা হাসান (উত্তম)',
   'Not accepted':
     'অগ্রহণযোগ্য',
-  'Ḍaʿīf, weak: a condition fails':
-    'যঈফ (দুর্বল): কোনো একটি শর্ত পূরণ হয় না',
   'Not known':
     'জানা নেই',
   'Wait and look further':
@@ -173,8 +170,6 @@ export default {
     'প্রস্তাবিত: বর্ণনা উপস্থাপন করা',
   '1. Chain':
     '1. সূত্র',
-  'Who it came from, link by link and narrator by narrator':
-    'কার কাছ থেকে এসেছে, প্রতিটি সংযোগ ও প্রত্যেক বর্ণনাকারী ধরে ধরে',
   '2. Content':
     '2. বক্তব্য',
   'Compared with stronger reports and reviewed for hidden defects':
@@ -933,4 +928,70 @@ export default {
     'শ্রেণি-নির্দেশকটির মেয়াদ শেষ। এটি তখন প্রযোজ্য ছিল, এখন নয়।',
   'Recognised issuers disagree. Someone with authority has to settle it.':
     'স্বীকৃত প্রদানকারীরা একমত নয়। এখতিয়ার আছে এমন কাউকে এর মীমাংসা করতে হবে।',
+  'Hadith scholars didn’t set out simply to pass words along. Their work was to establish which reports are authentic, and to transmit knowledge that had been verified. A sound report has to meet five conditions. The first three are asked of each route it came by, and one route that meets them all is enough.':
+    'হাদিসবিশারদদের উদ্দেশ্য কেবল কথা পৌঁছে দেওয়া ছিল না। তাঁদের কাজ ছিল কোন বর্ণনা প্রামাণ্য তা নির্ণয় করা এবং যাচাই করা জ্ঞান পৌঁছে দেওয়া। সহিহ বর্ণনাকে পাঁচটি শর্ত পূরণ করতে হয়। প্রথম তিনটি শর্ত বর্ণনাটি যে যে সূত্রপথে এসেছে তার প্রতিটির ক্ষেত্রে আলাদা করে দেখা হয়; সব কটি শর্ত পূরণ করে এমন একটি সূত্রপথই যথেষ্ট।',
+  'The conditions are from Ibn al-Ṣalāḥ, <0>Muqaddima</0>, type 1, where he adds that a report called “not sound” may still be true. They are also used by Ibn Ḥajar in <1>Nukhbat al-Fikar</1>. Our sister project gives them a formal reading in Lean. The software column is our proposal and awaits a scholar’s review.':
+    'শর্তগুলো ইবনুস সালাহর <0>মুকাদ্দিমা</0> গ্রন্থের প্রথম প্রকার থেকে নেওয়া; সেখানে তিনি আরও বলেছেন, যে বর্ণনাকে “সহিহ নয়” বলা হয়, সেটিও সত্য হতে পারে। ইবনে হাজারও <1>নুখবাতুল ফিকার</1> গ্রন্থে শর্তগুলো ব্যবহার করেছেন। আমাদের সহযোগী প্রকল্প Lean-এ এগুলোর একটি আনুষ্ঠানিক পাঠ দিয়েছে। সফটওয়্যারের কলামটি আমাদের প্রস্তাব; একজন আলেমের পর্যালোচনা এখনো বাকি।',
+  'Ḍaʿīf, weak: a condition isn’t met. That doesn’t make it false':
+    'যঈফ (দুর্বল): কোনো একটি শর্ত পূরণ হয়নি। তাতে বর্ণনাটি মিথ্যা হয়ে যায় না',
+  'Who it came from, link by link and narrator by narrator. Each route is examined by itself':
+    'কার কাছ থেকে এসেছে, প্রতিটি সংযোগ ও প্রত্যেক বর্ণনাকারী ধরে ধরে। প্রতিটি সূত্রপথ আলাদাভাবে পরীক্ষা করা হয়',
+  'What the proofs cover so far':
+    'গাণিতিক প্রমাণগুলো এ পর্যন্ত যা যা আওতায় এনেছে',
+  'Part':
+    'অংশ',
+  'What is proved in Lean':
+    'Lean-এ যা প্রমাণিত',
+  'Where it stops':
+    'কোথায় গিয়ে থামে',
+  'Context algebra':
+    'প্রেক্ষাপটের বীজগণিত',
+  'The eight rules above, and that the premise circuit always matches the decision rule':
+    'ওপরের আটটি নিয়ম, এবং আশ্রয়বাক্যের সার্কিট যে সব সময় সিদ্ধান্তের নিয়মের সঙ্গে মেলে',
+  'Verified reports are taken as given':
+    'যাচাই করা বর্ণনাকে আগে থেকেই পাওয়া বলে ধরে নেওয়া হয়',
+  'Joining a circle':
+    'হালাকায় যোগ দেওয়া',
+  'Nobody is let in without an authenticated session and a key someone vouches for. What an agent declares limits what it can be delegated later':
+    'পরিচয়-প্রমাণিত সেশন এবং কারও নিশ্চয়তা দেওয়া চাবি ছাড়া কাউকে ঢুকতে দেওয়া হয় না। এজেন্ট যা ঘোষণা করে, তা-ই পরে তাকে কতটা ক্ষমতা অর্পণ করা যাবে তার সীমা বেঁধে দেয়',
+  'The authentication exchange itself is not modelled':
+    'পরিচয় প্রমাণের আদান-প্রদানটি নিজে মডেলে ধরা হয়নি',
+  'A report between two circles':
+    'দুই হালাকার মধ্যে একটি বর্ণনা',
+  'A pending review ends in a discharge or a referral, as long as the reviewer eventually gets a turn':
+    'ঝুলে থাকা পর্যালোচনা শেষ হয় দায়িত্ব আদায়ে অথবা অন্যত্র প্রেরণে, যদি পর্যালোচক শেষ পর্যন্ত কাজের পালা পান',
+  'One report, one reviewer and two contexts. A full comparison with running software is still open':
+    'একটি বর্ণনা, একজন পর্যালোচক ও দুটি প্রেক্ষাপট। চলমান সফটওয়্যারের সঙ্গে পূর্ণাঙ্গ তুলনা এখনো বাকি',
+  'Shared and individual duties':
+    'সম্মিলিত ও ব্যক্তিগত দায়িত্ব',
+  'One sufficient performance can release everyone the rule covers. An order naming one agent stays open if a different agent performs':
+    'একবার যথেষ্টভাবে কাজটি সম্পাদিত হলে নিয়মের আওতাভুক্ত সবাই দায়মুক্ত হতে পারে। নির্দিষ্ট একটি এজেন্টের নামে দেওয়া আদেশ কিন্তু অন্য এজেন্ট কাজটি করলেও অপূর্ণ থেকে যায়',
+  'A research draft awaiting specialist review':
+    'একটি গবেষণা-খসড়া, বিশেষজ্ঞ পর্যালোচনার অপেক্ষায়',
+  'Objective intake':
+    'উদ্দেশ্য নথিভুক্তি',
+  'Renaming a rule’s terms doesn’t change its result, and an outdated view of the evidence is refused':
+    'কোনো নিয়মের পদগুলোর নাম বদলালে তার ফল বদলায় না, আর প্রমাণের পুরোনো হয়ে যাওয়া চিত্র প্রত্যাখ্যান করা হয়',
+  'Simple yes-or-no rules and two invented cases':
+    'সরল হ্যাঁ-না ধরনের নিয়ম এবং দুটি কল্পিত ক্ষেত্র',
+  'These are proofs about models. They don’t show that running software behaves the same way, and they issue no religious ruling.':
+    'এগুলো মডেল সম্পর্কে গাণিতিক প্রমাণ। চলমান সফটওয়্যারও একইভাবে আচরণ করে, তা এগুলো দেখায় না, আর এগুলো কোনো ধর্মীয় ফতোয়াও দেয় না।',
+  'Is a report false if its chain has a liar or a gap?':
+    'সূত্রে মিথ্যাবাদী বা ফাঁক থাকলে কি বর্ণনাটি মিথ্যা?',
+  'No. That route fails, so you can’t rely on the report by it. The report may still be true and may have reached someone else by a sound route (Ibn al-Ṣalāḥ, <0>Muqaddima</0>, types 1 and 22). It stays unresolved until a sound route is found, or a finding on the report itself settles it.':
+    'না। সেই সূত্রপথটি টেকে না, তাই সেটির ভিত্তিতে বর্ণনাটির ওপর নির্ভর করা যায় না। বর্ণনাটি তবু সত্য হতে পারে, এবং অন্য কারও কাছে সহিহ সূত্রপথে পৌঁছে থাকতে পারে (ইবনুস সালাহ, <0>মুকাদ্দিমা</0>, প্রকার 1 ও 22)। সহিহ কোনো সূত্রপথ না পাওয়া পর্যন্ত, কিংবা খোদ বর্ণনাটি সম্পর্কে কোনো যাচাইয়ের ফল বিষয়টির মীমাংসা না করা পর্যন্ত, তা অমীমাংসিত থাকে।',
+  'Stops at:':
+    'যেখানে থামে:',
+  'Also':
+    'আরও',
+  'Agent B is found to have lied':
+    'এজেন্ট B মিথ্যা বলেছে বলে ধরা পড়েছে',
+  'The report also reaches you soundly through Agent D':
+    'বর্ণনাটি এজেন্ট D-র মাধ্যমেও সহিহ সূত্রে আপনার কাছে পৌঁছেছে',
+  'Agent D':
+    'এজেন্ট D',
+  'A narrator in the chain is known to get reports wrong. This route fails, but the report may still be true. Look for another route.':
+    'সূত্রের একজন বর্ণনাকারী বর্ণনায় ভুল করেন বলে জানা আছে। এই সূত্রপথ টেকে না, তবে বর্ণনাটি সত্য হতে পারে। অন্য সূত্রপথ খুঁজুন।',
+  'A narrator in the chain is not trustworthy. This route fails, but the report may still be true. Look for another route.':
+    'সূত্রের একজন বর্ণনাকারী বিশ্বস্ত নন। এই সূত্রপথ টেকে না, তবে বর্ণনাটি সত্য হতে পারে। অন্য সূত্রপথ খুঁজুন।',
 };

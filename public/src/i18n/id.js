@@ -1,8 +1,11 @@
 // Indonesian. Draft, awaiting review by a native speaker. Format: ../i18n.js
 export default {
-  'Objective Intake Draft': 'Draf Pencatatan Tujuan',
-  'Mathematics and Fiqh': 'Matematika dan Fikih',
-  'Protocol Verification': 'Verifikasi Protokol',
+  'Objective Intake Draft':
+    'Draf Pencatatan Tujuan',
+  'Mathematics and Fiqh':
+    'Matematika dan Fikih',
+  'Protocol Verification':
+    'Verifikasi Protokol',
   'Skip to main content':
     'Lompat ke isi utama',
   'Verify':
@@ -69,8 +72,6 @@ export default {
     'Buka bagian riset untuk melihat teori-teori formal tentang konteks yang sedang kami bandingkan.',
   'Verify First.<0></0>Then Transmit.':
     'Verifikasi Dulu.<0></0>Baru Sampaikan.',
-  'Hadith scholars didn’t set out simply to pass words along. Their work was to establish which reports are authentic, and to transmit knowledge that had been verified. A sound report has to meet five conditions.':
-    'Para ulama hadis tidak sekadar meneruskan perkataan. Tugas mereka adalah menetapkan khabar mana yang sahih, lalu menyampaikan pengetahuan yang sudah diverifikasi. Khabar yang sahih harus memenuhi lima syarat.',
   'What makes a report sound, ṣaḥīḥ':
     'Apa yang membuat khabar menjadi sahih',
   'Condition':
@@ -109,8 +110,6 @@ export default {
     'Apakah tinjauan ahli menemukan cacat di balik penampilan yang tampak sahih?',
   'Whether a review was done, by whom and what it found':
     'Apakah tinjauan sudah dilakukan, oleh siapa, dan apa temuannya',
-  'The conditions are from Ibn al-Ṣalāḥ, <0>Muqaddima</0>, type 1, and are also used by Ibn Ḥajar in <1>Nukhbat al-Fikar</1>. Our sister project gives them a formal reading in Lean. The software column is our proposal and awaits a scholar’s review.':
-    'Syarat-syarat ini berasal dari Ibnu ash-Shalah, <0>Muqaddimah</0>, jenis ke-1, dan juga dipakai Ibnu Hajar dalam <1>Nukhbah al-Fikar</1>. Proyek pendamping kami memberinya pembacaan formal dalam Lean. Kolom perangkat lunak adalah usulan kami dan menunggu tinjauan ulama.',
   'Fixed Standards.<0></0>Certain Ground.':
     'Standar yang Tetap.<0></0>Pijakan yang Pasti.',
   'Verification needs something steady to measure against. Scholars across centuries and continents could check each other’s work because they shared the same sources, values and tests.':
@@ -133,8 +132,6 @@ export default {
     'Sahih atau hasan (baik)',
   'Not accepted':
     'Tidak diterima',
-  'Ḍaʿīf, weak: a condition fails':
-    'Dhaif (lemah): ada syarat yang tidak terpenuhi',
   'Not known':
     'Belum diketahui',
   'Wait and look further':
@@ -173,8 +170,6 @@ export default {
     'Usulan: membawa khabar',
   '1. Chain':
     '1. Sanad',
-  'Who it came from, link by link and narrator by narrator':
-    'Dari siapa asalnya, mata rantai demi mata rantai, perawi demi perawi',
   '2. Content':
     '2. Isi',
   'Compared with stronger reports and reviewed for hidden defects':
@@ -933,4 +928,70 @@ export default {
     'Penandanya sudah kedaluwarsa. Dulu berlaku, sekarang tidak.',
   'Recognised issuers disagree. Someone with authority has to settle it.':
     'Para penerbit yang diakui berbeda pendapat. Harus ada pihak berwenang yang memutuskannya.',
+  'Hadith scholars didn’t set out simply to pass words along. Their work was to establish which reports are authentic, and to transmit knowledge that had been verified. A sound report has to meet five conditions. The first three are asked of each route it came by, and one route that meets them all is enough.':
+    'Para ulama hadis tidak sekadar meneruskan perkataan. Tugas mereka adalah menetapkan khabar mana yang sahih, lalu menyampaikan pengetahuan yang sudah diverifikasi. Khabar yang sahih harus memenuhi lima syarat. Tiga syarat pertama ditanyakan pada setiap jalur yang dilaluinya, dan satu jalur yang memenuhi semuanya sudah cukup.',
+  'The conditions are from Ibn al-Ṣalāḥ, <0>Muqaddima</0>, type 1, where he adds that a report called “not sound” may still be true. They are also used by Ibn Ḥajar in <1>Nukhbat al-Fikar</1>. Our sister project gives them a formal reading in Lean. The software column is our proposal and awaits a scholar’s review.':
+    'Syarat-syarat ini berasal dari Ibnu ash-Shalah, <0>Muqaddimah</0>, jenis ke-1. Di sana ia menambahkan bahwa khabar yang disebut “tidak sahih” bisa saja tetap benar. Syarat-syarat ini juga dipakai Ibnu Hajar dalam <1>Nukhbah al-Fikar</1>. Proyek pendamping kami memberinya pembacaan formal dalam Lean. Kolom perangkat lunak adalah usulan kami dan menunggu tinjauan ulama.',
+  'Ḍaʿīf, weak: a condition isn’t met. That doesn’t make it false':
+    'Dhaif (lemah): ada syarat yang tidak terpenuhi. Itu tidak berarti isinya salah',
+  'Who it came from, link by link and narrator by narrator. Each route is examined by itself':
+    'Dari siapa asalnya, mata rantai demi mata rantai, perawi demi perawi. Setiap jalur diperiksa tersendiri',
+  'What the proofs cover so far':
+    'Cakupan pembuktian sejauh ini',
+  'Part':
+    'Bagian',
+  'What is proved in Lean':
+    'Apa yang dibuktikan dalam Lean',
+  'Where it stops':
+    'Di mana batasnya',
+  'Context algebra':
+    'Aljabar konteks',
+  'The eight rules above, and that the premise circuit always matches the decision rule':
+    'Delapan aturan di atas, dan bahwa rangkaian premis selalu sesuai dengan aturan keputusannya',
+  'Verified reports are taken as given':
+    'Khabar terverifikasi dianggap sebagai masukan yang sudah tersedia',
+  'Joining a circle':
+    'Bergabung dengan halaqah',
+  'Nobody is let in without an authenticated session and a key someone vouches for. What an agent declares limits what it can be delegated later':
+    'Tidak ada yang diterima masuk tanpa sesi yang terautentikasi dan kunci yang dijamin oleh seseorang. Apa yang dideklarasikan agen membatasi apa yang bisa didelegasikan kepadanya kemudian',
+  'The authentication exchange itself is not modelled':
+    'Pertukaran autentikasinya sendiri tidak dimodelkan',
+  'A report between two circles':
+    'Khabar antara dua halaqah',
+  'A pending review ends in a discharge or a referral, as long as the reviewer eventually gets a turn':
+    'Tinjauan yang tertunda berakhir dengan penunaian atau pelimpahan, asalkan peninjau pada akhirnya mendapat giliran',
+  'One report, one reviewer and two contexts. A full comparison with running software is still open':
+    'Satu khabar, satu peninjau, dan dua konteks. Perbandingan lengkap dengan perangkat lunak yang berjalan belum dilakukan',
+  'Shared and individual duties':
+    'Kewajiban bersama dan kewajiban perorangan',
+  'One sufficient performance can release everyone the rule covers. An order naming one agent stays open if a different agent performs':
+    'Satu pelaksanaan yang mencukupi dapat membebaskan semua orang yang dicakup aturan. Perintah yang menyebut satu agen tetap belum tertunaikan jika yang melaksanakannya agen lain',
+  'A research draft awaiting specialist review':
+    'Draf riset yang menunggu tinjauan ahli',
+  'Objective intake':
+    'Pencatatan tujuan',
+  'Renaming a rule’s terms doesn’t change its result, and an outdated view of the evidence is refused':
+    'Mengganti nama istilah dalam suatu aturan tidak mengubah hasilnya, dan tampilan bukti yang sudah usang ditolak',
+  'Simple yes-or-no rules and two invented cases':
+    'Aturan ya-atau-tidak yang sederhana dan dua kasus rekaan',
+  'These are proofs about models. They don’t show that running software behaves the same way, and they issue no religious ruling.':
+    'Ini adalah pembuktian tentang model. Pembuktian ini tidak menunjukkan bahwa perangkat lunak yang berjalan berperilaku sama, dan tidak mengeluarkan ketetapan hukum agama.',
+  'Is a report false if its chain has a liar or a gap?':
+    'Apakah suatu khabar salah jika sanadnya memuat pendusta atau terputus?',
+  'No. That route fails, so you can’t rely on the report by it. The report may still be true and may have reached someone else by a sound route (Ibn al-Ṣalāḥ, <0>Muqaddima</0>, types 1 and 22). It stays unresolved until a sound route is found, or a finding on the report itself settles it.':
+    'Tidak. Jalur itu gugur, jadi Anda tidak bisa mengandalkan khabar tersebut melalui jalur itu. Khabarnya bisa saja tetap benar dan mungkin sampai kepada orang lain melalui jalur yang sahih (Ibnu ash-Shalah, <0>Muqaddimah</0>, jenis ke-1 dan ke-22). Statusnya tetap belum jelas sampai ditemukan jalur yang sahih, atau sampai ada temuan tentang khabar itu sendiri yang memutuskannya.',
+  'Stops at:':
+    'Batasnya:',
+  'Also':
+    'Juga',
+  'Agent B is found to have lied':
+    'Agen B terbukti pernah berdusta',
+  'The report also reaches you soundly through Agent D':
+    'Khabar ini juga sampai kepada Anda secara sahih melalui Agen D',
+  'Agent D':
+    'Agen D',
+  'A narrator in the chain is known to get reports wrong. This route fails, but the report may still be true. Look for another route.':
+    'Ada perawi dalam sanad yang dikenal keliru dalam menyampaikan khabar. Jalur ini gugur, tetapi khabarnya bisa saja tetap benar. Carilah jalur lain.',
+  'A narrator in the chain is not trustworthy. This route fails, but the report may still be true. Look for another route.':
+    'Ada perawi dalam sanad yang tidak tepercaya. Jalur ini gugur, tetapi khabarnya bisa saja tetap benar. Carilah jalur lain.',
 };
