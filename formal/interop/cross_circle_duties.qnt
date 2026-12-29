@@ -27,12 +27,12 @@ module cross_circle_duties {
   pure def referCell(cell: Cell): Cell =
     if (cell.phase == "Pending") { ...cell, phase: "Referred" } else cell
 
-  pure def rotateLedger(ledger: Ledger, next: State): Ledger = {
+  pure def rotateLedger(ledger: Ledger, rotatedContext: State): Ledger = {
     val index = epochIndex(ledger.context.epoch)
     val first = 2 * index
     val second = first + 1
     {
-      context: next,
+      context: rotatedContext,
       communal: ledger.communal.replaceAt(index, referCell(ledger.communal[index])),
       personal: ledger.personal.replaceAt(first, referCell(ledger.personal[first]))
         .replaceAt(second, referCell(ledger.personal[second]))

@@ -73,11 +73,11 @@ def test_source(scenarios, checkpoints):
     lines = [
         "module cross_circle_duties_replay {",
         '  import cross_circle_duties.* from "./cross_circle_duties"',
-        "  pure def history(events: List[LedgerEvent]): List[LedgerAttempt] = {",
+        "  pure def ledgerHistory(events: List[LedgerEvent]): List[LedgerAttempt] = {",
         "    val start = { ledger: ledgerInitial, observed: List() }",
         "    events.foldl(start, (trace, event) => {",
-        "      val next = ledgerAttempt(trace.ledger, event)",
-        "      { ledger: next.ledger, observed: trace.observed.append(next) }",
+        "      val observedStep = ledgerAttempt(trace.ledger, event)",
+        "      { ledger: observedStep.ledger, observed: trace.observed.append(observedStep) }",
         "    }).observed",
         "  }",
     ]
@@ -87,7 +87,7 @@ def test_source(scenarios, checkpoints):
         if not re.fullmatch(r"[a-z][A-Za-z0-9]+", name):
             raise ValueError(f"Invalid scenario name: {name!r}")
         events = ", ".join(map(literal, scenario["events"]))
-        lines.append(f"  run {name}Test = history(List({events})) == {quint_literal(observed)}")
+        lines.append(f"  run {name}Test = ledgerHistory(List({events})) == {quint_literal(observed)}")
     return "\n".join([*lines, "}", ""])
 
 
