@@ -17,17 +17,17 @@
       "title": "Objective Intake",
       "description": "Halaqa’s draft standard for turning documented instructions into typed objectives, concerns, and scoped rule proposals.",
       "url": "https://halaqa.io/objective-intake.html",
-      "sha256": "42e7a5be3658315c7dd2d432e3981fc8fa1199418ec3a0ad2a5d8eadbf05151c",
+      "sha256": "35c29c60ce6ba9690deed71f7db88987cbb12fc7da773f57008be9611d258235",
       "markdown": "https://halaqa.io/objective-intake.md",
-      "markdownSha256": "ca5b42b2b69caecce331dac4b6d3c8c62d39a2f4d6a39eafdf49903aaeeeaa9b"
+      "markdownSha256": "db0a06be14dc25fb7902d7f593f3747db5164a2fe3552141accbf52caa5970eb"
     },
     {
       "title": "Mathematics and Fiqh",
       "description": "A Halaqa research draft comparing type theory, category theory, sheaves, and institutions with practices in Islamic legal scholarship.",
       "url": "https://halaqa.io/mathematics-and-fiqh.html",
-      "sha256": "fe63f372e4790e406986e64c83fa69dc42fe389566ec8021a24a8bd8063c707f",
+      "sha256": "861958bd3751223853d71d5f4e9c75c63510e9a939dd8dda5ffe0100df477e69",
       "markdown": "https://halaqa.io/mathematics-and-fiqh.md",
-      "markdownSha256": "cc4445056ae6a07808ec3b6d8e05cee43e73cc99ea089af92da3e33bccf0d21b"
+      "markdownSha256": "e669528b19e1286043fdf464557ee06c6b3ebb1ba2fd1690d77859001dc960bc"
     },
     {
       "title": "Protocol Verification",
@@ -257,7 +257,7 @@
       ]
     },
     {
-      "id": "sha256:789a4705c05ed1f6d2ea8a3b584ef0db2ca65646cc54b046a1c325f95e3eb7bf",
+      "id": "sha256:681a4686dfba7692ab0b808ab9291f49e4c97a2acbd94db2fa55cdb44dc46860",
       "claimId": "sha256:19c8de105ce2e0f7bc11b291cbd294540f3294986715893a94d5e8b2c9afa328",
       "claim": {
         "scope": "Objective intake model, renaming atoms of a conjunctive guard.",
@@ -265,7 +265,7 @@
       },
       "source": {
         "url": "https://halaqa.io/objective-intake.html#claim-guard",
-        "sha256": "42e7a5be3658315c7dd2d432e3981fc8fa1199418ec3a0ad2a5d8eadbf05151c",
+        "sha256": "35c29c60ce6ba9690deed71f7db88987cbb12fc7da773f57008be9611d258235",
         "language": "en"
       },
       "evidence": [
@@ -278,7 +278,7 @@
       ]
     },
     {
-      "id": "sha256:65d3287ea34505b37572075f9444b3d330ff24314537d71d9f68f508da2fe6ea",
+      "id": "sha256:b60531e6c66038ef9beed6bf0e7961b6727f383a6f0bbcfcd389f1705ed9d56c",
       "claimId": "sha256:91f976bdc9918ae80a2cb35400a80a321c86b476b9ba99e62918118d3c2905ed",
       "claim": {
         "scope": "Individual mode of the scoped duty model. Release requires a direct performance for that bearer.",
@@ -286,7 +286,7 @@
       },
       "source": {
         "url": "https://halaqa.io/mathematics-and-fiqh.html#claim-release",
-        "sha256": "fe63f372e4790e406986e64c83fa69dc42fe389566ec8021a24a8bd8063c707f",
+        "sha256": "861958bd3751223853d71d5f4e9c75c63510e9a939dd8dda5ffe0100df477e69",
         "language": "en"
       },
       "evidence": [

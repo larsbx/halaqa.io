@@ -10,13 +10,13 @@
       ]
     },
     {
-      "id": "touch-study",
+      "id": "sale-study",
       "revision": "1",
       "premises": [
-        "touch",
-        "intent",
-        "felt-pleasure",
-        "concurrent-shahwa"
+        "fault",
+        "found-first-day",
+        "seller-disputes",
+        "present-at-sale"
       ]
     }
   ]

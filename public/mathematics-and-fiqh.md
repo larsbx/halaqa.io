@@ -10,9 +10,13 @@ Fiqh concerns practical rulings. *Uṣūl al-fiqh* studies how legal evidence su
 
 [Follow these abstractions into multi-agent protocol verification](https://halaqa.io/protocol-verification.html)
 
-## One touch, four questions
+## One sale, four questions
 
-Suppose a witness reports direct skin contact in a case about *wuḍūʾ* (ablution). A second report records intent. Which facts would a reviewer still need? In al-Mughnī, Ibn Qudāma describes the well-known view attributed to Aḥmad using the qualification *li-shahwa* (لشهوة, with desire) and discusses other views. Halaqa’s synthetic fixture records intent, felt pleasure, and *shahwa* at contact in separate fields. Its mixed cases stay in review when the last field is unrecorded. The fixture gives reviewers a way to ask whether those observations support the source’s qualification. [Al-Mughnī, the discussion of contact with desire](https://babelmadina.com/livre/s_fmughni/172) · [Halaqa’s fixtures](https://halaqa.io/objective-intake.html#cases)
+A customer buys a coat and finds a tear on the first day. The seller says it left the shop whole. Was the tear there at the time of sale? The same question comes up when a file arrives corrupted, a report turns out wrong or work is delivered late. Someone has to decide when the fault arose and whose word to take.
+
+In al-Mughnī, Ibn Qudāma discusses this dispute with a torn garment. A buyer who finds a defect (*ʿayb*, عيب) they didn’t know about may keep the item or cancel the sale. If the defect could have arisen before or after the sale, he records two transmitted positions. One takes the buyer’s word and the other the seller’s, each on oath and each from a different presumption. [Ibn Qudāma on a disputed defect](https://halaqa.io/mathematics-and-fiqh.html#source-defect)
+
+Halaqa’s synthetic fixture keeps four facts apart: there is a fault, it was found on the first day, the seller disputes it, and it was present at sale. Finding it early doesn’t show when it arose, so a case stays in review until the last fact is settled. The fixture tests that separation. It does not state the classical rule. [Halaqa’s fixtures](https://halaqa.io/objective-intake.html#cases)
 
 Type theory asks what kind of claim each report makes. Category theory asks what survives moving that claim to a specified case or vocabulary. Sheaf theory asks whether accounts of overlapping sets of cases fit together. Institution theory asks whether a claim holds under equivalent presentations of the same facts.
 
@@ -33,7 +37,7 @@ Candidate correspondences between formal theories and Islamic legal scholarship
 
 ## Type theory asks what can be claimed
 
-“The contact occurred” is an observation. “The contact meets this rule’s conditions” is a judgment under a profile. “This act is permissible” is a normative claim. A type records which sort of judgment is being made. A dependent type can also tie the claim to the particular case, as in “evidence of direct contact in this case,” so a witness for another case cannot fill that slot.
+“The coat is torn” is an observation. “The tear meets this rule’s conditions” is a judgment under a profile. “This act is permissible” is a normative claim. A type records which sort of judgment is being made. A dependent type can also tie the claim to the particular case, as in “evidence that this coat was torn at this sale,” so a witness for another sale cannot fill that slot.
 
 Halaqa’s Lean model indexes proposals by authorization, normative ruling, or validity. It uses separate result types. The uṣūl distinction between *ḥukm taklīfī* (حكم تكليفي, a ruling concerning conduct) and *ḥukm waḍʿī* (حكم وضعي, which includes such relations as cause, condition, and impediment) helps explain why the formal questions should be distinct. Agent authorization is a Halaqa protocol judgment of its own. [Lean on dependent types](https://halaqa.io/mathematics-and-fiqh.html#source-lean-types) · [Source on *ḥukm waḍʿī*](https://halaqa.io/mathematics-and-fiqh.html#source-wadi)
 
@@ -51,15 +55,15 @@ In ḥadīth criticism, an *isnād* (إسناد, chain of transmission) suggests
 
 Fix a profile and revision. A cover is a collection of sets of cases whose union is the scope being reviewed. A local assignment gives one result to each case in one of those sets. Restriction keeps only the results for a smaller set. A set-valued sheaf requires every family of local assignments that agrees on each overlap to have exactly one combined assignment on the covered scope. Restriction alone gives the starting structure, a presheaf, once restriction in stages agrees with restriction in one step. [Stacks Project, sheaves](https://halaqa.io/mathematics-and-fiqh.html#source-sheaves)
 
-Suppose two reviewers report proposed validity results for overlapping sets of *wuḍūʾ* scenarios. If their assignments agree on every shared scenario, the combined table can use the value supplied by any reviewer covering each scenario. If they give opposite results for the same aligned scenario, a single-valued table extending both cannot exist. If the reports use different school profiles, keep the profile in the case key until there is a justified alignment. Scholarly disagreement can be represented explicitly by keeping each position and its source. [Halaqa’s point-claim result](https://halaqa.io/mathematics-and-fiqh.html#source-halaqa)
+Suppose two reviewers report proposed validity results for overlapping sets of disputed sales. If their assignments agree on every shared scenario, the combined table can use the value supplied by any reviewer covering each scenario. If they give opposite results for the same aligned scenario, a single-valued table extending both cannot exist. If the reports use different school profiles, keep the profile in the case key until there is a justified alignment. Scholarly disagreement can be represented explicitly by keeping each position and its source. [Halaqa’s point-claim result](https://halaqa.io/mathematics-and-fiqh.html#source-halaqa)
 
 *Takhṣīṣ* gives a point of comparison for scope. Ibn Qudāma discusses how particular evidence can delimit the reach of general wording. Mathematical restriction takes a smaller scope as given. Juristic specification supplies an argument for which scope the wording should have. Gluing a table of aligned results also leaves the admission of reports and the authority of a ruling to their own procedures. [Ibn Qudāma on specification](https://halaqa.io/mathematics-and-fiqh.html#source-takhsis)
 
 ## Institution theory asks what a translation preserves
 
-A signature supplies symbols such as “direct contact.” A sentence uses those symbols. A model interprets them, and satisfaction says whether the sentence holds in the model. Under a signature map, translate sentences forward and read models back in the source vocabulary. The satisfaction condition says that the translated sentence holds in the target model exactly when the original holds in that model read back. [Goguen and Burstall on institutions](https://halaqa.io/mathematics-and-fiqh.html#source-institutions)
+A signature supplies symbols such as “torn at sale.” A sentence uses those symbols. A model interprets them, and satisfaction says whether the sentence holds in the model. Under a signature map, translate sentences forward and read models back in the source vocabulary. The satisfaction condition says that the translated sentence holds in the target model exactly when the original holds in that model read back. [Goguen and Burstall on institutions](https://halaqa.io/mathematics-and-fiqh.html#source-institutions)
 
-Consider renaming the atom for “direct skin contact” and evaluating it against the same observations under its new name. Lean verifies the satisfaction law for such Boolean guard translations. Substituting “touch with intent” for *li-shahwa* would demand a different justification. An unchanged sentence can also have different support under different school profiles, even when the profiles share its vocabulary. A translation of symbols leaves each profile’s accepted premises and rules of interpretation to be checked. [Halaqa’s satisfaction theorem](https://halaqa.io/mathematics-and-fiqh.html#source-halaqa)
+Consider renaming the atom for “torn at sale” and evaluating it against the same observations under its new name. Lean verifies the satisfaction law for such Boolean guard translations. Substituting “found on the first day” for “torn at sale” would demand a different justification. An unchanged sentence can also have different support under different school profiles, even when the profiles share its vocabulary. A translation of symbols leaves each profile’s accepted premises and rules of interpretation to be checked. [Halaqa’s satisfaction theorem](https://halaqa.io/mathematics-and-fiqh.html#source-halaqa)
 
 ## What do the four accounts share?
 
@@ -237,6 +241,7 @@ Candidate comparisons for uncertain and revisable judgments
 - Ibn al-Qayyim, Iʿlām al-muwaqqiʿīn, on changing fatwā. [Arabic text](https://ketabonline.com/ar/books/2353/read?index=2522812&page=1706&part=4)
 - Al-Zamakhsharī, Al-Kashshāf, on *iltifāt* in al-Fātiḥa and al-Baqara. [Arabic text](https://www.islamicbook.ws/qbook/alkshaf-.pdf#page=40)
 - Ḍawābiṭ al-ʿamal bi-fiqh al-muwāzanāt, a study of the principles governing the weighing of benefits and harms. [Arabic text](https://bwu.edu.ly/wp-content/uploads/%D8%A7%D9%84%D8%B9%D8%AF%D8%AF-%D8%A7%D9%84%D8%B3%D8%A7%D8%AF%D8%B3.pdf#page=33)
+- Ibn Qudāma, al-Mughnī, Book of Sales, on a defect that may have arisen before or after the purchase, and on the buyer’s choice. [Arabic text](https://ar.wikisource.org/wiki/%D8%A7%D9%84%D9%85%D8%BA%D9%86%D9%8A_-_%D9%83%D8%AA%D8%A7%D8%A8_%D8%A7%D9%84%D8%A8%D9%8A%D9%88%D8%B9_2)
 - Ibn Qudāma, al-Mughnī, on established ablution followed by uncertainty about what nullifies it. [Arabic text](https://www.islamicbook.ws/asol/hanbali/almgni-.pdf#page=123)
 - [Halaqa’s Lean model](https://github.com/larsbx/halaqa.io/blob/421bb13bba39d7f6f01b6b66d4fdf7dd7a1b3141/formal/ObjectiveIntake.lean). See `Guard.rename_comp`, `Guard.resolve_rename`, `Guard.satisfaction_rename`, `point_claims_glue_iff`, and `point_glue_unique_on_coverage`. The last result gives uniqueness on the covered cases. Evidence-bearing receipts remain a separate proof obligation.
 

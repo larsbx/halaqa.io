@@ -65,7 +65,7 @@ In Lean, a CwF presentation puts the primary substitution laws on types and term
 
 Take a set Γ of case records at a fixed profile and revision. A type assigns a set of possible evidence records to each case. A term picks an evidence record for each case. Reindexing along a case map γ evaluates those choices at the cases selected by γ. The extended context consists of pairs of a case and a record of the specified type. The projection returns the case, the generic term returns the record, and pairing forms exactly that pair.
 
-In School Ops, the type could index a recorded consent observation by learner, circle, and epoch. Reindexing can carry that observation into a view of the recorded case. Delivery still requires current admission, so a later withdrawal can block it. In the wuḍūʾ fixture, a type for an observation of concurrent *shahwa* records which contact the observation concerns. An unknown observation leaves that evidence slot unfilled and the mixed case open for review.
+In School Ops, the type could index a recorded consent observation by learner, circle, and epoch. Reindexing can carry that observation into a view of the recorded case. Delivery still requires current admission, so a later withdrawal can block it. In the sale fixture, a type for evidence that a fault was present at sale records which sale the evidence concerns. An unknown observation leaves that evidence slot unfilled and the case open for review.
 
 The research CwF specifies laws for substitution and comprehension, with checked results for dependent products and sums. The intake model proves guard renaming and stale-view refusal. Connecting the two models remains open, along with gluing evidence over a cover and preserving satisfaction across vocabularies. [Objective intake in Lean](https://github.com/larsbx/halaqa.io/blob/main/formal/ObjectiveIntake.lean) · [Ḥanbalī uṣūl comparison](https://halaqa.io/mathematics-and-fiqh.html#hanbali-cwf) · [Discharge proofs and countermodel](https://halaqa.io/mathematics-and-fiqh.html#discharge-evidence)
 
@@ -85,9 +85,9 @@ At one scope and guard, the processor intersects the proposals’ answer sets ac
 
 Two reminders can have identical consent histories at scheduling and different decisions at delivery. A later withdrawal denies the synthetic delivery rule. An old evidence view is refused. Missing and contested evidence have different results.
 
-### Wuḍūʾ
+### A disputed sale
 
-The validity fixture records intent, felt pleasure, and concurrent *shahwa* separately. It leaves two mixed cases for review when the concurrent observation is missing. Differing verdicts on an aligned situation yield a gluing obstruction. These are synthetic tests of the intake model.
+A buyer reports a fault. The fixture records separately whether it was found on the first day, whether the seller disputes it, and whether it was present at sale. It leaves two cases for review when the last observation is missing. Differing verdicts on the same situation yield a gluing obstruction. These are synthetic tests of the intake model.
 
 The Lean proofs cover the stated model. The reference processor checks annotated JSON. Source interpretation, adoption, and live authorization remain with the circle and its host.
 

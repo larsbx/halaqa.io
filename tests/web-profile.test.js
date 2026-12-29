@@ -24,14 +24,14 @@ test('checked-in web profile matches a clean generation', () => {
 test('discovery and Markdown are reachable from every English article', () => {
   const index = read('public/llms.txt');
   assert.ok(index.startsWith('# Halaqa\n\n> '));
-  assert.ok(index.includes('(https://halaqa.io/halaqa.json)'));
+  assert.ok(index.includes('(/halaqa.json)'));
   assert.equal(documents.length, 4);
   for (const doc of documents) {
     const html = page(doc.url);
     const link = rel => new URL(html.querySelector('link[rel=' + rel + ']').getAttribute('href'), doc.url).href;
     assert.equal(link('alternate'), doc.markdown);
     assert.equal(link('describedby'), profile.discovery);
-    assert.ok(index.includes('](' + doc.markdown + ')'));
+    assert.ok(index.includes('](' + new URL(doc.markdown).pathname + ')'));
     const body = read(local(doc.markdown));
     assert.equal(sha(read(local(doc.url))), doc.sha256);
     assert.equal(sha(body), doc.markdownSha256);
@@ -43,7 +43,7 @@ test('discovery and Markdown are reachable from every English article', () => {
   }
   for (const body of [index, ...documents.map(doc => read(local(doc.markdown)))]) {
     for (const [, href] of body.matchAll(/\]\(([^)]+)\)/g)) {
-      const url = new URL(href);
+      const url = new URL(href, profile.site);
       if (url.origin !== 'https://halaqa.io') continue;
       assert.ok(read(local(url)).length, href);
       if (url.hash) assert.ok(page(url).getElementById(url.hash.slice(1)), href);

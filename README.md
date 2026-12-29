@@ -19,6 +19,7 @@ npm start                                             # http://localhost:8787
 | [`public/objective-intake.html`](public/objective-intake.html) | The objective-intake exposition and comparison of theories |
 | [`public/mathematics-and-fiqh.html`](public/mathematics-and-fiqh.html) | Draft exposition comparing formal theories with terms and practices in Islamic legal scholarship |
 | [`public/protocol-verification.html`](public/protocol-verification.html) | Research exposition on context, temporal action, and deontic obligations in agent interoperability |
+| [`public/llms.txt`](public/llms.txt) | A guide to the site and design for AI agents, in English. Edit [the guide](spec/web/guide.txt) when a page or status claim changes, then run `npm run profile` |
 | `public/src/i18n.js` | Languages and how the page is translated |
 | `public/src/i18n/` | One catalogue per language, keyed by the English text. `research/` adds what only the research pages say |
 | `public/src/prefs.js` | Applies the saved theme and language before first paint |
@@ -36,7 +37,7 @@ npm start                                             # http://localhost:8787
 | `migrations/` | Database schema |
 | [`formal/`](formal/README.md) | The context algebra and circle entry in Lean, with a guide to their theorems |
 | [`spec/`](spec/principles.md) | The design: [principles](spec/principles.md), [reports](spec/report.md), [entry](spec/entry.md), [delegation](spec/delegation.md), [resolution](spec/resolution.md), [terms](spec/terms.md) |
-| [Objective intake](spec/intake/README.md) | Draft standard, reference processor, and synthetic School Ops and wuḍūʾ cases |
+| [Objective intake](spec/intake/README.md) | Draft standard, reference processor, and synthetic School Ops and sale cases |
 | [Interoperability verification](spec/verification.md) | Draft model, Islamic-sciences comparisons, scenario families, and verification claims |
 | `spec/federation/` | Draft contracts for exchange over Iroh, [unsigned](spec/federation/draft-0.md) and [signed](spec/federation/signed-draft-2.md), with test vectors and reference decoders |
 | [`map/`](map/CONTEXT.md) | Every concept, what exists for it and where the missing parts go, plus its flows as staged scaffolds |

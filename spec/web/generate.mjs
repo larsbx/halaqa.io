@@ -83,13 +83,10 @@ export function build(load = read, catalog = selection) {
   };
   files.set('halaqa.json', JSON.stringify(profile, null, 2) + '\n');
   files.set('llms.txt', [
-    '# ' + documents[0].title, '', '> ' + documents[0].description, '',
-    'This is a proposed design. The research drafts compare models and issue no rulings.', '',
-    '## English pages', '',
-    ...documents.map(doc => '- [' + doc.title + '](' + doc.markdown + '): ' + doc.description),
-    '', '## Draft resources', '',
-    '- [Objective intake standard](' + site + 'standards/objective-intake-0.1.md)',
-    '- [Halaqa Web Profile 0.1](' + site + 'halaqa.json): ' + profile.coverage, '',
+    load('spec/web/guide.txt').trimEnd(), '',
+    '## English Markdown and claim evidence', '',
+    ...documents.map(doc => '- [' + doc.title + '](' + new URL(doc.markdown).pathname + '): ' + doc.description),
+    '- [Halaqa Web Profile 0.1](/halaqa.json): ' + profile.coverage, '',
   ].join('\n'));
   return files;
 }

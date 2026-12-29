@@ -10,9 +10,10 @@ Proposed and non-normative.
 | *Isnād* | The source, provenance and citations that belong to a piece of information. Examined, not authenticated. |
 | Proof | What supports a claim. Separate from authentication and from the *isnād*. |
 | Narration | One link in an *isnād*: from whom, by whom, when, and where to check it. |
+| Route | One *isnād* of a report. A report may have several, each judged by itself. |
 | Finding | A reviewer's answer on one of the five conditions of a sound report. |
 | Standard | A source, value or test, fixed by the hash of its text. |
-| Judgement | Findings on a report, naming the standards used. |
+| Judgement | Findings on a report or on one of its routes, naming the standards used. |
 | Qualifier | An issuer's signed claim about the status of an act on a report. Not a ruling. |
 
 Two words have a second sense here. A protocol *gate* is a rule's conditions and
