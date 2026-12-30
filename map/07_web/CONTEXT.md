@@ -10,7 +10,7 @@ One card per concept, copied from [the template](../_templates/concept.md). A ca
 | [Checkpoint](checkpoint.md) | What had the site published, and how recent is my copy? |
 | [Sync](sync.md) | How do two hosts end up holding the same records? |
 
-**A proposal, not adopted.** The [unsigned web draft](../../spec/web/profile.md) exercises W1 and selected W2 claims. The remaining stages are planned.
+**A proposal, not adopted.** The [unsigned web draft](../../spec/web/profile.md) exercises W1 and selected W2 claims. The [W3 pilot](../../spec/web/publisher.md) checks detached signatures offline. Later stages are planned.
 
 ## Milestones
 
