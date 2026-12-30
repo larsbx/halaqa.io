@@ -307,22 +307,18 @@ type Attestation = {
       <div class="dots">
         <h3 class="tab" translate="no" lang="en">premise.circuit</h3>
         <div class="window circuit"><h4>One premise, three wires, five lamps</h4>
-          <fieldset id="premise-switches"><legend class="sr">What do you know about this premise?</legend></fieldset>
-          <svg id="premise" viewBox="0 0 460 402" aria-hidden="true"></svg>
-          <p id="premise-state" aria-live="polite"></p>
+          <div id="premise" role="group" aria-label="What do you know about this premise?"></div>
         </div>
       </div>
       <h3>Why three wires</h3>
-      <p>With one wire, “refused”, “unknown” and “disputed” all look like zero. Your agent couldn’t tell whether to stop, ask for evidence or call a person. This circuit is <a href="https://github.com/larsbx/halaqa.io/blob/main/formal/ContextAlgebra.lean">proved</a> to match the decision rule for any number of premises.</p>
+      <p>With one wire, “refused”, “unknown” and “disputed” all look like zero. Your agent couldn’t tell whether to stop, ask for evidence or call a person. This circuit is <a href="https://github.com/larsbx/halaqa.io/blob/main/formal/ContextCircuits.lean">proved</a> to match the decision rule, and so is the larger one for any number of premises.</p>
     </div>
     <div class="wide">
       <div class="dots">
         <h3 class="tab" translate="no" lang="en">rule.circuit</h3>
         <div class="window circuit"><h4>A rule as a gate</h4>
           <label class="sr" for="rule">Rule</label><select id="rule"></select>
-          <svg id="gate" viewBox="0 0 460 288" aria-hidden="true"></svg>
-          <div id="gate-inputs"></div>
-          <p id="gate-state" aria-live="polite"></p>
+          <div id="gate"></div>
         </div>
       </div>
       <h3>Impediments cross the wires</h3>

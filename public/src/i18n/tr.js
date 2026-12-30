@@ -334,8 +334,8 @@ export default {
     'Bu öncül hakkında ne biliyorsunuz?',
   'Why three wires':
     'Neden üç tel?',
-  'With one wire, “refused”, “unknown” and “disputed” all look like zero. Your agent couldn’t tell whether to stop, ask for evidence or call a person. This circuit is <0>proved</0> to match the decision rule for any number of premises.':
-    'Tek tel olsaydı “reddedildi”, “bilinmiyor” ve “ihtilaflı” hep sıfır gibi görünürdü. Ajanınız durması mı, delil istemesi mi, yoksa bir insana başvurması mı gerektiğini bilemezdi. Bu devrenin, öncül sayısı ne olursa olsun karar kuralıyla örtüştüğü <0>ispatlanmıştır</0>.',
+  'With one wire, “refused”, “unknown” and “disputed” all look like zero. Your agent couldn’t tell whether to stop, ask for evidence or call a person. This circuit is <0>proved</0> to match the decision rule, and so is the larger one for any number of premises.':
+    'Tek tel olsaydı “reddedildi”, “bilinmiyor” ve “ihtilaflı” hep sıfır gibi görünürdü. Ajanınız durması mı, delil istemesi mi, yoksa bir insana başvurması mı gerektiğini bilemezdi. Bu devrenin karar kuralıyla örtüştüğü <0>ispatlanmıştır</0>; öncül sayısı ne olursa olsun daha büyük devre için de aynısı geçerlidir.',
   'A rule as a gate':
     'Kapı olarak bir kural',
   'Rule':
@@ -768,6 +768,8 @@ export default {
     'Parmak izleri için güvenli (HTTPS) bağlantı gerekir.',
   'Something went wrong and you haven’t been signed up. Please try again.':
     'Bir sorun oluştu ve kaydınız yapılamadı. Lütfen yeniden deneyin.',
+  'Play':
+    'Oynat',
   'by maxim 11':
     '11. kaide gereği',
   'gate|Open':

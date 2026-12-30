@@ -334,8 +334,8 @@ export default {
     'इस आधार-वाक्य के बारे में आप क्या जानते हैं?',
   'Why three wires':
     'तीन तार क्यों',
-  'With one wire, “refused”, “unknown” and “disputed” all look like zero. Your agent couldn’t tell whether to stop, ask for evidence or call a person. This circuit is <0>proved</0> to match the decision rule for any number of premises.':
-    'एक ही तार हो तो “मना”, “अज्ञात” और “विवादित”, तीनों शून्य जैसे दिखते हैं। आपका एजेंट तय नहीं कर पाएगा कि रुके, सबूत माँगे या किसी इंसान को बुलाए। <0>साबित किया जा चुका है</0> कि आधार-वाक्य कितने भी हों, यह सर्किट फ़ैसले के नियम से मेल खाता है।',
+  'With one wire, “refused”, “unknown” and “disputed” all look like zero. Your agent couldn’t tell whether to stop, ask for evidence or call a person. This circuit is <0>proved</0> to match the decision rule, and so is the larger one for any number of premises.':
+    'एक ही तार हो तो “मना”, “अज्ञात” और “विवादित”, तीनों शून्य जैसे दिखते हैं। आपका एजेंट तय नहीं कर पाएगा कि रुके, सबूत माँगे या किसी इंसान को बुलाए। <0>साबित किया जा चुका है</0> कि यह सर्किट फ़ैसले के नियम से मेल खाता है, और आधार-वाक्य कितने भी हों, बड़ा सर्किट भी।',
   'A rule as a gate':
     'गेट के रूप में नियम',
   'Rule':
@@ -768,6 +768,8 @@ export default {
     'फ़िंगरप्रिंट के लिए सुरक्षित (HTTPS) कनेक्शन चाहिए।',
   'Something went wrong and you haven’t been signed up. Please try again.':
     'कुछ गड़बड़ हो गई और आपका साइन अप नहीं हुआ। कृपया फिर कोशिश करें।',
+  'Play':
+    'चलाएँ',
   'by maxim 11':
     'क़ायदा 11 से',
   'gate|Open':

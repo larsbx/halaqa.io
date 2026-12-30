@@ -27,7 +27,8 @@ npm start                                             # http://localhost:8787
 | `public/src/research.js` | The research pages: the shell and their dithered backdrops |
 | `public/styles.css` | Design tokens at the top, then layout |
 | `public/src/report.js` | The example report: how it is verified, then how its status is resolved, as pure functions |
-| `public/src/circuit.js` | The deontic circuits: one table drives both the logic and the drawing |
+| `public/src/circuits/` | The library of proved circuits and their player. `nets.js` is generated from [`formal/ContextCircuits.lean`](formal/ContextCircuits.lean) |
+| `public/src/circuit.js` | The rules shown as circuits, and the words for their answers |
 | `public/src/dither.js` | The dithered sky and spheres |
 | `public/src/page.js` | Connects the home page to the modules above |
 | `public/fonts/` | Host Grotesk, Departure Mono, Reem Kufi and four Noto families, under the SIL Open Font License |

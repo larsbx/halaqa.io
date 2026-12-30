@@ -18,6 +18,7 @@ LEAN_PATH=build lean -DwarningAsError=true formal/Entry.lean
 | Carrying, Summary | `descends_iff`, `not_descends` |
 | Agreement | `agree_iff_no_clash` |
 | The premise circuit | `circuit_correct` |
+| Every drawn circuit and its animation | `scenes_correct`, `no_frame_is_taken_back`, `no_lamp_misleads`, `scenes_settle` |
 | Joining a circle | `check_permit_iff`, `authentication_required`, `offer_alone_is_not_entry`, `delegation_stays_under_ceiling`, `standing_does_not_authorize` |
 | Defaults from maxims | `evidence_beats_default`, `presumed_absent_iff` |
 
@@ -26,6 +27,31 @@ LEAN_PATH=build lean -DwarningAsError=true formal/Entry.lean
 **What it doesn't show.** The model leaves out signatures, time, revocation as an event, and how reports are admitted. It says nothing about running software. Which maxim supplies a default is an input, so the file proves nothing about Islamic law and issues no ruling.
 
 Labels such as `P1` and `C3` in the comments number the protocol's [proof obligations](../docs/obligations.md). "In this model" marks results that cover only part of one.
+
+[`ContextCircuits.lean`](ContextCircuits.lean) holds the circuits the site draws. Each is a
+netlist, proved to light the lamps `ContextAlgebra` says it should in every setting, with
+no frame of its animation showing a value it later takes back. `LEAN=lean formal/circuits.sh`
+writes the site's copy and the frames its tests replay. The tests also read each drawing
+back into a netlist. That step, and the player, are tested and not proved.
+
+To show a circuit in any section of a page:
+
+```js
+import { mount } from './circuits/play.js';
+mount(element, 'verdict', { t });
+```
+
+| Scene | Shows | Law |
+| --- | --- | --- |
+| `premise` | One premise, five lamps | `circuit_correct` |
+| `verdict` | Two premises: the worst status decides | `circuit_correct`, `permit_iff` |
+| `gate-2-1`, `gate-2-0`, `gate-1-1` | Conditions and impediments, with maxim 11 | `gate_open_with_defaults` |
+| `presumption` | An unreported impediment, with and without a cited maxim | `presumed_absent_iff`, `evidence_beats_default` |
+| `pooling` | Two agents' reports join | `support_append` |
+| `delegation` | Passing authority on only narrows it | `authority_narrows` |
+
+The gates take every premise as in scope. A new scene starts as a `Scene` in the Lean file,
+then gets a layout in `public/src/circuits/scenes.js`.
 
 [`ObjectiveIntake.lean`](ObjectiveIntake.lean) adds the typed proposal model and
 the laws for scoped links, substitution, fresh admission, exact reuse, point

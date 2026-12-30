@@ -1,76 +1,107 @@
+// The chain from proof to picture. Lean proves each netlist and prints every frame of it.
+// These tests hold the site to that: the player to the frames, and the picture to the netlist.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { DECODER, EVIDENCE, RULES, WIRES, decode, drawGate, drawPremise, openGate, presumed, resolve, statusOf } from '../public/src/circuit.js';
+import { readFileSync } from 'node:fs';
+import { parseHTML } from 'linkedom';
+import { MEANING, REASON, RULES, answerOf, isPresumed, sceneOf } from '../public/src/circuit.js';
+import { draw, framesOf } from '../public/src/circuits/draw.js';
+import { mount } from '../public/src/circuits/play.js';
+import { SCENES } from '../public/src/circuits/scenes.js';
+import { readCircuit } from './support/read-circuit.js';
 
-const product = lists => lists.reduce((rows, list) => rows.flatMap(row => list.map(x => [...row, x])), [[]]);
-const allWires = product([[false, true], [false, true], [false, true]]).map(([scope, pro, con]) => ({ scope, pro, con }));
+const read = path => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8');
+const LEAN = JSON.parse(read('tests/fixtures/circuit-frames.json'));
+const scenes = Object.values(SCENES);
+// What a netlist says each cell computes, in the reader's terms.
+const formulas = ({ net, at }) => net.reduce((made, [kind, ...from], i) =>
+  [...made, kind === 'in' ? `y${at[i]}` : `${kind}(${from.map(j => made[j]).sort()})`], []);
 
-test('exactly one lamp lights for every setting of the three wires', () => {
-  for (const wires of allWires) assert.deepEqual(decode(wires).filter(l => l.on).map(l => l.kind), [statusOf(wires)]);
+test('the site draws exactly the scenes Lean proves', () => {
+  assert.deepEqual(scenes.map(s => s.id).sort(), Object.keys(LEAN).sort());
 });
 
-test('the rule: no premise is out of scope, and the worst status decides', () => {
-  assert.equal(resolve([]), 'out_of_scope');
-  assert.equal(resolve(['permit', 'permit']), 'permit');
-  assert.equal(resolve(['unresolved', 'permit']), 'unresolved');
-  assert.equal(resolve(['unresolved', 'conflict']), 'conflict');
-  assert.equal(resolve(['conflict', 'deny']), 'deny');
-  assert.equal(resolve(['deny', 'out_of_scope']), 'out_of_scope');
+for (const scene of scenes) {
+  test(`${scene.id}: the player shows Lean’s frames, in every setting`, () => {
+    for (const [x, { frames }] of Object.entries(LEAN[scene.id])) assert.deepEqual(framesOf(scene, x), frames, x);
+  });
+
+  test(`${scene.id}: the picture, read back, is the proved netlist, in every frame`, () => {
+    const means = formulas(scene);
+    for (const { frames } of Object.values(LEAN[scene.id])) for (const frame of frames) {
+      const seen = readCircuit(draw(scene, frame));
+      assert.deepEqual(seen.lamps, scene.lamps.map(([, i]) => means[i]));
+      assert.deepEqual(seen.levels, Object.fromEntries(means.map((m, i) => [m, frame[i]])));
+      assert.equal(seen.gates, scene.net.filter(([kind]) => kind !== 'in').length);
+    }
+  });
+
+  test(`${scene.id}: it starts from a proved setting, and its switches reach only proved ones`, () => {
+    assert.ok(LEAN[scene.id][scene.start]);
+    const reach = scene.groups.reduce((rows, { kind, cells }) => rows.flatMap(row => (
+      kind === 'toggle' ? ['0', '1'] : kind === 'evidence' ? ['10', '01', '11', '00'] : cells.map((_, k) => cells.map((_, j) => +(j === k)).join(''))
+    ).map(v => cells.reduce((x, i, k) => Object.assign([...x], { [i]: v[k] }), row))), [[...scene.start]]).map(x => x.join(''));
+    assert.deepEqual(reach.sort(), Object.keys(LEAN[scene.id]).sort());
+  });
+}
+
+test('the reader notices a wrong picture', () => {
+  const scene = SCENES['gate-2-1'];
+  const frame = framesOf(scene, scene.start).at(-1);
+  const good = draw(scene, frame);
+  const same = svg => { try { assert.deepEqual(readCircuit(svg), readCircuit(good)); return true; } catch { return false; } };
+  const edit = (from, to) => { const svg = good.replace(from, to); assert.notEqual(svg, good, `${from}`); return svg; };
+  assert.ok(same(good));
+  assert.ok(!same(edit(/<circle class="dot[^>]*>/, '')), 'a missing dot');
+  assert.ok(!same(edit('</text>', '</text><circle class="dot on" cx="12" cy="44" r="5"/><path class="wire on" d="M12 44V70"/>')), 'a short circuit');
+  assert.ok(!same(edit(/q12 ([\d.]+) 0 ([\d.]+)q30 0 44 -[\d.]+q-14 -[\d.]+ -44 -[\d.]+z/, 'h20a22 $1 0 0 1 0 $2h-20z')), 'OR drawn as AND');
+  assert.ok(!same(edit('class="lamp on"', 'class="lamp"')), 'a dark lamp on a live wire');
+  assert.ok(!same(edit('class="wire on"', 'class="wire"')), 'a dead wire that should be live');
+  // Reading the wrong wire of the impediment changes the rule.
+  const crossed = { ...scene, id: 'crossed', net: scene.net.map((c, i) => (i === 12 ? ['and', '0', '6', '2', '7', '11', '9'] : c)) };
+  assert.ok(!same(draw(crossed, frame)), 'a gate reading the wrong wire');
 });
 
-test('a gate opens exactly when conditions are shown and impediments are ruled out or unreported', () => {
-  const kinds = EVIDENCE.map(e => e.id);
-  for (const { inputs } of RULES) for (const evidence of product(inputs.map(() => kinds))) {
-    const open = inputs.every(({ impediment }, i) => (impediment ? ['against', 'none'] : ['for']).includes(evidence[i]));
-    assert.equal(openGate(inputs, evidence) === 'permit', open, evidence.join());
-  }
-});
-
-test('only an unreported impediment is presumed, and evidence always beats the default', () => {
-  const inputs = [{ impediment: false }, { impediment: true }];
-  assert.deepEqual(presumed(inputs, ['none', 'none']), [false, true]);
-  for (const { id } of EVIDENCE.filter(e => e.id !== 'none')) assert.deepEqual(presumed(inputs, [id, id]), [false, false]);
-  assert.equal(openGate(inputs, ['for', 'both']), 'conflict');
-  assert.equal(openGate(inputs, ['for', 'for']), 'deny');
-});
-
-test('drawings have no stray values and light only what is on', () => {
-  for (const wires of allWires) {
-    const svg = drawPremise(wires);
-    assert.doesNotMatch(svg, /undefined|NaN/);
-    assert.equal(svg.match(/class="lamp on"/g)?.length, 1);
-  }
-  for (const { inputs } of RULES) assert.doesNotMatch(drawGate(inputs, inputs.map(() => 'none')), /undefined|NaN/);
-});
-
-test('reading the drawn gate as an AND, with bubbles as inverters, gives the lamp', () => {
-  for (const { id, inputs } of RULES) for (const evidence of product(inputs.map(() => EVIDENCE.map(e => e.id)))) {
-    const svg = drawGate(inputs, evidence);
-    const bubbles = new Set([...svg.matchAll(/<circle class="gate" cx="[^"]+" cy="([^"]+)"/g)].map(m => m[1]));
-    const ports = [...svg.matchAll(/<path class="(wire[^"]*)" d="M12 [^"]*V([\d.]+)H\d+"/g)].map(m => ({ live: m[1].includes(' on'), y: m[2] }));
-    assert.equal(ports.length, 2 * inputs.length);
-    assert.equal(bubbles.size, inputs.length);
-    const drawn = ports.every(({ live, y }) => live !== bubbles.has(y));
-    assert.equal(drawn, openGate(inputs, evidence) === 'permit', `${id} ${evidence}`);
-    assert.equal(svg.includes('class="lamp on"'), drawn, `${id} ${evidence}`);
-  }
-});
-
-test('reading the drawn premise circuit gives the lamps', () => {
-  for (const wires of allWires) {
-    const svg = drawPremise(wires);
-    const gates = [...svg.matchAll(/class="gate( on)?" d="M234 ([\d.]+)h22a/g)].map(m => ({ on: !!m[1], top: +m[2] }));
-    const inputs = [...svg.matchAll(/class="wire( on)?" d="M\d+ ([\d.]+)H234"/g)].map(m => ({ on: !!m[1], y: +m[2] }));
-    assert.equal(gates.length, DECODER.length);
-    for (const { on, top } of gates) {
-      const own = inputs.filter(({ y }) => y > top && y < top + 42);
-      assert.ok(own.length);
-      assert.equal(own.every(i => i.on), on);
+test('a rule’s stated answer is Lean’s, and the lamp is lit exactly when it is open', () => {
+  for (const rule of RULES) {
+    const scene = SCENES[sceneOf(rule)];
+    assert.deepEqual(scene.groups.map(g => g.label === 'Impediment'), rule.inputs.map(i => i.impediment), rule.id);
+    for (const [x, { frames, answer }] of Object.entries(LEAN[scene.id])) {
+      assert.equal(answerOf(rule.inputs, x), answer, `${rule.id} ${x}`);
+      assert.equal(frames.at(-1)[scene.lamps[0][1]] === '1', answer === 'permit');
+      assert.ok(answer === 'permit' || REASON[answer]);
+      // The dashed wire is live exactly when maxim 11, not evidence, clears the impediment.
+      if (scene.presumed) assert.equal(frames.at(-1)[scene.presumed] === '1', isPresumed(rule.inputs, x));
     }
   }
 });
 
-test('every decoder gate reads known wires', () => {
-  const names = new Set(WIRES.map(w => w.id));
-  for (const { taps } of DECODER) for (const { wire } of taps) assert.ok(names.has(wire));
+test('exactly one lamp lights on a verdict, and every premise answer has words', () => {
+  for (const id of ['premise', 'verdict']) for (const { frames } of Object.values(LEAN[id])) {
+    assert.equal(SCENES[id].lamps.filter(([, i]) => frames.at(-1)[i] === '1').length, 1);
+  }
+  assert.deepEqual(SCENES.premise.lamps.map(([name]) => name).sort(), Object.keys(MEANING).sort());
+});
+
+test('every law a scene cites is stated in the algebra', () => {
+  const algebra = read('formal/ContextAlgebra.lean');
+  for (const { laws } of scenes) for (const law of laws) assert.match(algebra, new RegExp(`(def|theorem) (\\w+\\.)?${law.split('.').at(-1)}\\b`), law);
+});
+
+test('mounting puts a scene on a page, and playing runs Lean’s frames in order', t => {
+  t.mock.timers.enable({ apis: ['setTimeout'] });
+  const { document } = parseHTML('<html><body><div></div></body></html>');
+  for (const scene of scenes) {
+    const host = document.querySelector('div');
+    const shown = () => host.querySelector('svg').innerHTML;
+    const as = frame => { const svg = document.createElement('svg'); svg.innerHTML = draw(scene, frame); return svg.innerHTML; };
+    const { play } = mount(host, scene.id);
+    const { frames } = LEAN[scene.id][scene.start];
+    assert.equal(shown(), as(frames.at(-1)), scene.id);
+    assert.doesNotMatch(host.innerHTML, /undefined|NaN/);
+    play();
+    for (const frame of frames) { assert.equal(shown(), as(frame), scene.id); t.mock.timers.tick(450); }
+    assert.equal(shown(), as(frames.at(-1)));
+  }
+  assert.throws(() => mount(document.querySelector('div'), 'no-such-scene'), /No circuit/);
 });
