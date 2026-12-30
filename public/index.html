@@ -6,6 +6,8 @@
 <title>Halaqa</title>
 <meta name="description" content="Halaqa is an interoperability protocol for AI agents: authenticated knowledge, chains of narration, fixed shared standards, delegation and permission. In development.">
 <meta name="theme-color" content="#3dbfae">
+<link rel="describedby" href="llms.txt">
+<link rel="alternate" type="text/markdown" href="index.md">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/host-grotesk.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="styles.css">
@@ -195,14 +197,14 @@ type Admission =
       <table>
         <thead><tr><th scope="col">Concept</th><th scope="col">The question</th><th scope="col">The rule</th><th scope="col">Compare with</th></tr></thead>
         <tbody>
-          <tr><th scope="row">Context</th><td>Which act, person, place, time and rules is this about?</td><td data-label="Rule:">Same context and same reports, same answer</td><td data-label="Compare with:">Al-maḥkūm fīh and ʿalayh, the act and the person judged</td></tr>
-          <tr><th scope="row">Evidence</th><td>Which verified reports speak for it, and which against?</td><td data-label="Rule:">Order doesn’t matter, and repeating the same report adds nothing</td><td data-label="Compare with:">Bayyina, evidence for a claim</td></tr>
-          <tr><th scope="row">Authority</th><td>Who may act, on whose behalf?</td><td data-label="Rule:">Delegating it can only narrow it</td><td data-label="Compare with:">Wakāla, agency</td></tr>
-          <tr><th scope="row">Gate</th><td>What must be present, and what must be absent?</td><td data-label="Rule:">One missing condition or one standing impediment holds it shut</td><td data-label="Compare with:">Sharṭ and māniʿ, condition and impediment</td></tr>
-          <tr><th scope="row">Verdict</th><td>What follows from what we know?</td><td data-label="Rule:">Silence permits nothing unless a cited default says so</td><td data-label="Compare with:">Ḥukm, a ruling on an act</td></tr>
-          <tr><th scope="row">Carrying</th><td>Does the answer still hold somewhere else?</td><td data-label="Rule:">Only if nothing it depends on has changed</td><td data-label="Compare with:">Qiyās, analogy from a shared cause</td></tr>
-          <tr><th scope="row">Agreement</th><td>Can these verdicts stand together?</td><td data-label="Rule:">Yes, unless two differ on the same case</td><td data-label="Compare with:">Ikhtilāf, disagreement between jurists</td></tr>
-          <tr><th scope="row">Summary</th><td>What may be left out when conveying it?</td><td data-label="Rule:">Only what can never change the answer</td><td data-label="Compare with:">Open: no counterpart proposed</td></tr>
+          <tr id="claim-context"><th scope="row">Context</th><td>Which act, person, place, time and rules is this about?</td><td data-label="Rule:">Same context and same reports, same answer</td><td data-label="Compare with:">Al-maḥkūm fīh and ʿalayh, the act and the person judged</td></tr>
+          <tr id="claim-evidence"><th scope="row">Evidence</th><td>Which verified reports speak for it, and which against?</td><td data-label="Rule:">Order doesn’t matter, and repeating the same report adds nothing</td><td data-label="Compare with:">Bayyina, evidence for a claim</td></tr>
+          <tr id="claim-authority"><th scope="row">Authority</th><td>Who may act, on whose behalf?</td><td data-label="Rule:">Delegating it can only narrow it</td><td data-label="Compare with:">Wakāla, agency</td></tr>
+          <tr id="claim-gate"><th scope="row">Gate</th><td>What must be present, and what must be absent?</td><td data-label="Rule:">One missing condition or one standing impediment holds it shut</td><td data-label="Compare with:">Sharṭ and māniʿ, condition and impediment</td></tr>
+          <tr id="claim-verdict"><th scope="row">Verdict</th><td>What follows from what we know?</td><td data-label="Rule:">Silence permits nothing unless a cited default says so</td><td data-label="Compare with:">Ḥukm, a ruling on an act</td></tr>
+          <tr id="claim-carrying"><th scope="row">Carrying</th><td>Does the answer still hold somewhere else?</td><td data-label="Rule:">Only if nothing it depends on has changed</td><td data-label="Compare with:">Qiyās, analogy from a shared cause</td></tr>
+          <tr id="claim-agreement"><th scope="row">Agreement</th><td>Can these verdicts stand together?</td><td data-label="Rule:">Yes, unless two differ on the same case</td><td data-label="Compare with:">Ikhtilāf, disagreement between jurists</td></tr>
+          <tr id="claim-summary"><th scope="row">Summary</th><td>What may be left out when conveying it?</td><td data-label="Rule:">Only what can never change the answer</td><td data-label="Compare with:">Open: no counterpart proposed</td></tr>
         </tbody>
       </table>
     </div>
@@ -447,7 +449,7 @@ type Status =
         <tbody>
           <tr><th scope="row"><a href="https://github.com/larsbx/halaqa.io/blob/main/formal/README.md">Context algebra</a></th><td>The eight rules above, and that the premise circuit always matches the decision rule</td><td data-label="Stops at:">Verified reports are taken as given</td></tr>
           <tr><th scope="row"><a href="https://github.com/larsbx/halaqa.io/blob/main/spec/entry.md">Joining a circle</a></th><td>Nobody is let in without an authenticated session and a key someone vouches for. What an agent declares limits what it can be delegated later</td><td data-label="Stops at:">The authentication exchange itself is not modelled</td></tr>
-          <tr><th scope="row"><a href="/protocol-verification.html#pilot-evidence">A report between two circles</a></th><td>A pending review ends in a discharge or a referral, as long as the reviewer eventually gets a turn</td><td data-label="Stops at:">One report, one reviewer and two contexts. A full comparison with running software is still open</td></tr>
+          <tr><th scope="row"><a href="/protocol-verification.html#pilot-evidence">A report between two circles</a></th><td id="claim-progress">A pending review ends in a discharge or a referral, as long as the reviewer eventually gets a turn</td><td data-label="Stops at:">One report, one reviewer and two contexts. A full comparison with running software is still open</td></tr>
           <tr><th scope="row"><a href="/mathematics-and-fiqh.html#scoped-deontic-duties">Shared and individual duties</a></th><td>One sufficient performance can release everyone the rule covers. An order naming one agent stays open if a different agent performs</td><td data-label="Stops at:">A research draft awaiting specialist review</td></tr>
           <tr><th scope="row"><a href="/objective-intake.html#guarantees">Objective intake</a></th><td>Renaming a rule’s terms doesn’t change its result, and an outdated view of the evidence is refused</td><td data-label="Stops at:">Simple yes-or-no rules and two invented cases</td></tr>
         </tbody>

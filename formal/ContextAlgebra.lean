@@ -389,4 +389,115 @@ theorem agree_iff_no_clash {X V : Type} [DecidableEq X] (cs : List (Claim X V)) 
         h ⟨d, List.mem_of_find?_eq_some hf, c, hc, hd, hv⟩
       simp [hf, hv]
 
+
+/-! ## Temporal histories and duty transitions -/
+
+namespace Temporal
+
+abbrev Trace (State : Type) := Nat → State
+
+def Always {State : Type} (trace : Trace State) (holds : State → Prop) : Prop :=
+  ∀ n, holds (trace n)
+
+def LeadsTo {State : Type} (trace : Trace State) (starts ends : State → Prop) : Prop :=
+  ∀ n, starts (trace n) → ∃ m, n ≤ m ∧ ends (trace m)
+
+def WeakFair {State : Type} (trace : Trace State)
+    (enabled : State → Prop) (taken : State → State → Prop) : Prop :=
+  ∀ n, (∀ m, n ≤ m → enabled (trace m)) →
+    ∃ m, n ≤ m ∧ taken (trace m) (trace (m + 1))
+
+theorem leadsTo_of_fair_service {State : Type} {trace : Trace State}
+    {pending disposed : State → Prop} {service : State → State → Prop}
+    (fair : WeakFair trace pending service)
+    (continues : ∀ n, pending (trace n) → pending (trace (n + 1)) ∨ disposed (trace (n + 1)))
+    (finishes : ∀ n, service (trace n) (trace (n + 1)) → disposed (trace (n + 1))) :
+    LeadsTo trace pending disposed := by
+  classical
+  intro n opened
+  apply Classical.byContradiction
+  intro noDisposition
+  have absent : ∀ m, n ≤ m → ¬ disposed (trace m) :=
+    fun m hm done => noDisposition ⟨m, hm, done⟩
+  have stays : ∀ offset, pending (trace (n + offset)) := by
+    intro offset
+    induction offset with
+    | zero => exact opened
+    | succ offset ih =>
+      rcases continues (n + offset) ih with still | done
+      · exact still
+      · exact False.elim (absent (n + offset + 1) (by omega) done)
+  have ready : ∀ m, n ≤ m → pending (trace m) := by
+    intro m hm
+    have same : n + (m - n) = m := by omega
+    exact same ▸ stays (m - n)
+  obtain ⟨m, hm, taken⟩ := fair n ready
+  exact absent (m + 1) (by omega) (finishes m taken)
+
+/-- An earlier verified observation remains available in the history. -/
+def EstablishedBy (observed : Nat → Prop) (n : Nat) : Prop :=
+  ∃ m, m ≤ n ∧ observed m
+
+theorem establishedBy_mono {observed : Nat → Prop} {n k : Nat} (le : n ≤ k) :
+    EstablishedBy observed n → EstablishedBy observed k :=
+  fun ⟨m, hm, evidence⟩ => ⟨m, Nat.le_trans hm le, evidence⟩
+
+inductive Entry (Assignment Receipt : Type)
+  | absent
+  | pending (assignment : Assignment)
+  | completed (assignment : Assignment) (receipt : Receipt)
+  | referred (assignment : Assignment)
+  deriving DecidableEq, Repr
+
+namespace Entry
+
+variable {A R : Type}
+
+def start (a : A) : Entry A R → Entry A R
+  | .absent => .pending a
+  | entry => entry
+
+def record (receipt : R) : Entry A R → Entry A R
+  | .pending a => .completed a receipt
+  | entry => entry
+
+def refer : Entry A R → Entry A R
+  | .pending a => .referred a
+  | entry => entry
+
+def isPending : Entry A R → Bool
+  | .pending _ => true
+  | _ => false
+
+def isDisposed : Entry A R → Bool
+  | .completed _ _ | .referred _ => true
+  | _ => false
+
+inductive Advances : Entry A R → Entry A R → Prop where
+  | same (e : Entry A R) : Advances e e
+  | opened (a : A) : Advances .absent (.pending a)
+  | recorded (a : A) (r : R) : Advances (.pending a) (.completed a r)
+  | referred (a : A) : Advances (.pending a) (.referred a)
+
+theorem advances_start (a : A) (e : Entry A R) : Advances e (start a e) := by
+  cases e <;> first | exact .opened _ | exact .same _
+
+theorem advances_record (r : R) (e : Entry A R) : Advances e (record r e) := by
+  cases e <;> first | exact .recorded _ _ | exact .same _
+
+theorem advances_refer (e : Entry A R) : Advances e (refer e) := by
+  cases e <;> first | exact .referred _ | exact .same _
+
+theorem pending_continues {before after : Entry A R} (h : Advances before after)
+    (active : before.isPending = true) : after.isPending = true ∨ after.isDisposed = true := by
+  cases h <;> simp_all [isPending, isDisposed]
+
+theorem completed_persists {before after : Entry A R} {a : A} {r : R}
+    (h : Advances before after) (done : before = .completed a r) :
+    after = .completed a r := by
+  cases h <;> simp_all
+
+end Entry
+end Temporal
+
 end Halaqa.ContextAlgebra

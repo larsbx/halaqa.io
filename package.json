@@ -4,6 +4,7 @@
   "license": "Apache-2.0",
   "type": "module",
   "scripts": {
+    "profile": "node spec/web/generate.mjs",
     "test": "node --test",
     "start": "wrangler dev",
     "deploy": "wrangler d1 migrations apply halaqa-io --remote && wrangler deploy"

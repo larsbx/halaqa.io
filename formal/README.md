@@ -30,7 +30,7 @@ Labels such as `P1` and `C3` in the comments number the protocol's [proof obliga
 [`ObjectiveIntake.lean`](ObjectiveIntake.lean) adds the typed proposal model and
 the laws for scoped links, substitution, fresh admission, exact reuse, point
 agreement, and satisfaction under renaming. [`ObjectiveIntakeCases.lean`](ObjectiveIntakeCases.lean)
-contains the School Ops and wuḍūʾ fixtures. The [intake draft](../public/standards/objective-intake-0.1.md#5-state-the-guarantee-for-reuse)
+contains the School Ops and sale fixtures. The [intake draft](../public/standards/objective-intake-0.1.md#5-state-the-guarantee-for-reuse)
 names the theorem for each guarantee. The [replay instructions](../spec/intake/README.md)
 check that the reference processor and Lean agree on the three fixture rule projections.
 
@@ -50,5 +50,18 @@ readings and the open review question.
 `lean -DwarningAsError=true formal/Halaqa.lean`. It copies the context algebra and the
 `HanbaliCwF` modules up to scoped rulings, and leaves out the later vector quorums and witness
 designation. The modules are the source. `npm test` fails when a copy differs from its module.
+
+[Witness designation](HanbaliCwFWitnessDesignation.lean) proves when discharge
+evidence transfers between the communal and generic judgments. The context
+algebra defines temporal histories and receipt-preserving transitions. The
+[ADR 0001 ledger](CrossCircleDuties.lean) uses those transitions for separate
+communal and personal entries. The
+[bearer-specific model](HanbaliCwFWitnessObligations.lean) takes the governing
+rule, the required act, and the applicable release judgments as inputs.
+[Finite-set checks](HanbaliCwFWitnessObligationsCases.lean) cover a unique
+coalition, an indispensable bearer with multiple feasible teams, and the
+difference between arranging sufficient performance and personally performing.
+The CwF history retains a verified release at its original observation time
+as later readiness and authority change.
 
 Licensed under [Apache 2.0](../LICENSE).

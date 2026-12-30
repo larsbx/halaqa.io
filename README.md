@@ -4,7 +4,7 @@ Halaqa is an interoperability protocol for AI agents. This repository holds its 
 proofs and its public website. **The design is a proposal**: start with
 [`spec/principles.md`](spec/principles.md).
 
-The website, with its wait list and newsletter signup, runs as one Cloudflare Worker: static files from `public/`, signups in a D1 database. There is no build step, and pages make no third-party requests.
+The website, with its wait list and newsletter signup, runs as one Cloudflare Worker: static files from `public/`, signups in a D1 database. Pages make no third-party requests. The [Web Profile 0.1 draft](spec/web/profile.md) ships as static files. After editing English content or its evidence, run `npm run profile` and commit the generated files with the source.
 
 ```sh
 npm ci
@@ -19,6 +19,7 @@ npm start                                             # http://localhost:8787
 | [`public/objective-intake.html`](public/objective-intake.html) | The objective-intake exposition and comparison of theories |
 | [`public/mathematics-and-fiqh.html`](public/mathematics-and-fiqh.html) | Draft exposition comparing formal theories with terms and practices in Islamic legal scholarship |
 | [`public/protocol-verification.html`](public/protocol-verification.html) | Research exposition on context, temporal action, and deontic obligations in agent interoperability |
+| [`public/llms.txt`](public/llms.txt) | A guide to the site and design for AI agents, in English. Edit [the guide](spec/web/guide.txt) when a page or status claim changes, then run `npm run profile` |
 | `public/src/i18n.js` | Languages and how the page is translated |
 | `public/src/i18n/` | One catalogue per language, keyed by the English text. `research/` adds what only the research pages say |
 | `public/src/prefs.js` | Applies the saved theme and language before first paint |
@@ -36,9 +37,10 @@ npm start                                             # http://localhost:8787
 | `migrations/` | Database schema |
 | [`formal/`](formal/README.md) | The context algebra and circle entry in Lean, with a guide to their theorems |
 | [`spec/`](spec/principles.md) | The design: [principles](spec/principles.md), [reports](spec/report.md), [entry](spec/entry.md), [delegation](spec/delegation.md), [resolution](spec/resolution.md), [terms](spec/terms.md) |
-| [Objective intake](spec/intake/README.md) | Draft standard, reference processor, and synthetic School Ops and wuḍūʾ cases |
+| [Objective intake](spec/intake/README.md) | Draft standard, reference processor, and synthetic School Ops and sale cases |
 | [Interoperability verification](spec/verification.md) | Draft model, Islamic-sciences comparisons, scenario families, and verification claims |
 | `spec/federation/` | Draft contracts for exchange over Iroh, [unsigned](spec/federation/draft-0.md) and [signed](spec/federation/signed-draft-2.md), with test vectors and reference decoders |
+| [`map/`](map/CONTEXT.md) | Every concept, what exists for it and where the missing parts go, plus its flows as staged scaffolds |
 | [`docs/obligations.md`](docs/obligations.md) | What must be proved, what is, and the order of work |
 | [`docs/decisions.md`](docs/decisions.md) | What is settled, what is open and who decides, and where the page differs from the design |
 | [ADR 0001](docs/adr/0001-protocol-verification.md) | Proposed verification toolchain, alternatives, trade-offs, and evaluation criteria |

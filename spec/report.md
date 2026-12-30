@@ -16,7 +16,8 @@ Qualifier  = (act, subject, constraint C, scope, basis, issuer)
 Standard   = (id, text, kind)          kind ∈ {source, value, test}, id = hash(text)
 Finding    = (condition, value, grounds)
                                        value ∈ {established, refuted, unresolved}
-Judgement  = (report, standards, findings, by, sig_by)
+Judgement  = (about, standards, findings, by, sig_by)
+                                       about = a report, or one of its isnads
 View_n     = (reports, isnads, judgements, annotations) held by node n
 ```
 
@@ -55,7 +56,7 @@ later.
 
 | Step | Question |
 |---|---|
-| 1. Chain (*isnād*) | Whom did it come from, link by link and narrator by narrator? |
+| 1. Chain (*isnād*) | Whom did it come from, link by link and narrator by narrator? Each route is examined by itself |
 | 2. Content (*matn*) | Does it stand against stronger reports, and on review for hidden defects? |
 | 3. Grade | Certain, accepted, not accepted or not known? |
 | 4. Use | What may be done with it, no further than its grade allows? |
@@ -66,19 +67,49 @@ The conditions are Ibn al-Ṣalāḥ's for a *ṣaḥīḥ* report, also used by
 as recorded with their sources in the *uṣūl* repository. The right-hand
 column is this project's proposal and awaits a scholar's review.
 
-| Condition | What must be found | What software can show |
-|---|---|---|
-| *Ittiṣāl* | Each narrator received it from the one before, with no gap | The *isnād* names each source and handover; whether each took place must be assessed |
-| *ʿAdāla* | Every narrator is known to be upright | Nothing by signature; it takes testimony the circle recognises |
-| *Ḍabṭ* | Every narrator preserves and conveys accurately | Nothing from an unchanged copy; a narrator's record must be assessed |
-| Free of *shudhūdh* | It does not contradict more reliable reports | Which reports disagree; weighing them is a judgement |
-| Free of *ʿilla* | Expert review finds no hidden defect | Whether a review was done, by whom, and what it found |
+| Condition | Asked of | What must be found | What software can show |
+|---|---|---|---|
+| *Ittiṣāl* | Each route | Each narrator received it from the one before, with no gap | The *isnād* names each source and handover; whether each took place must be assessed |
+| *ʿAdāla* | Each route | Every narrator is known to be upright | Nothing by signature; it takes testimony the circle recognises |
+| *Ḍabṭ* | Each route | Every narrator preserves and conveys accurately | Nothing from an unchanged copy; a narrator's record must be assessed |
+| Free of *shudhūdh* | The report | It does not contradict more reliable reports | Which reports disagree; weighing them is a judgement |
+| Free of *ʿilla* | The report | Expert review finds no hidden defect | Whether a review was done, by whom, and what it found |
 
-Take `Req` to be these five conditions. Authentication is not one of them: a
-copy whose signature fails is refused before this step, and an unsigned report
-is not refuted for lacking one. Then [`resolve`](resolution.md#result-types) gives the verdict on the report: a refuted condition
-rejects it, an unresolved one leaves it `Unresolved`, and admitted findings that
-disagree are a `Conflict`.
+A route is one `Isnad`. A report may have several, and each is judged by itself.
+Write `vᵢ` for the statuses of the first three conditions on route `i`, and use
+[`resolve`](resolution.md#result-types):
+
+```text
+route = holds       if some resolve(vᵢ) = Derived permit
+      | contested   if some resolve(vᵢ) = Conflict
+      | unresolved  otherwise, including when there is no route
+
+Req    = {route, free of shudhūdh, free of ʿilla}
+```
+
+`resolve` over `Req` then gives the verdict on the report. `route` is a
+requirement with alternatives, so it has this definition of its own, and it is never `fails`:
+
+| Found | Verdict on the report |
+|---|---|
+| Some route meets all three, and the report meets the other two | `permit`: it is verified |
+| No route meets all three, because of a liar, an error-prone narrator, a gap or something unknown; or one of the report's own two conditions is still unknown | `Unresolved`, unless a row below applies |
+| Admitted findings disagree, on the report or on a route with no sound route beside it | `Conflict`, unless the row below applies |
+| The report contradicts more reliable ones, or has a hidden defect | Rejected, however sound its routes |
+
+- **A failed route is not a failed report.** It cannot be relied on by that
+  route. It may still be true, and may have a sound route nobody here has
+  brought (Ibn al-Ṣalāḥ, *Muqaddima*, types 1 and 22).
+- **One sound route is enough,** whatever is wrong with the others.
+- **Routes are never pooled.** Uprightness found on one route and connection on
+  another do not make a sound route.
+
+These rules are the open obligation [V5](../docs/obligations.md). Two points are not
+modelled and need specialists in *ḥadīth*: whether several weak routes strengthen
+one another, and how to treat *shudhūdh* or an *ʿilla* confined to one route.
+
+Authentication is not one of the five: a copy whose signature fails is refused
+before this step, and an unsigned report is not refuted for lacking one.
 
 - **Verification comes before status.** Unless the verdict is `permit`, no
   qualifier and no default gives the report a status.
@@ -159,7 +190,7 @@ Design consequences:
   view, whatever the arrival order. The *resolved* status can still change as
   records arrive, and can differ between nodes with different contexts.
 - **Repetition is not corroboration.** Many paths from one author remain one
-  report.
+  report. A further route counts only by its own findings.
 - **Withdrawal is another report.** It cannot recall copies, and a node cannot
   infer from silence that nothing was withdrawn.
 - **Relaying is itself a qualified act.** A node resolves `relay` before it

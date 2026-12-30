@@ -1,0 +1,230 @@
+[
+  {
+    "name": "anotherPerformerLeavesExecutiveOrder",
+    "events": [
+      "Receive",
+      "Authenticate",
+      "Align",
+      "AdmitFor",
+      "GrantSummary",
+      "open:First",
+      "assign:First:One:A:Executive:Perform:true:false",
+      "community:First:B:true",
+      "personal:First:One:B:Perform",
+      "community:First:B:true"
+    ],
+    "refused": [
+      9,
+      10
+    ],
+    "expect": [
+      {
+        "step": 7,
+        "communal": {
+          "0": {
+            "phase": "Pending"
+          }
+        },
+        "personal": {
+          "0": {
+            "phase": "Pending",
+            "bearer": "A"
+          }
+        }
+      },
+      {
+        "step": 10,
+        "communal": {
+          "0": {
+            "phase": "Completed",
+            "actor": "B"
+          }
+        },
+        "personal": {
+          "0": {
+            "phase": "Pending",
+            "bearer": "A",
+            "actor": ""
+          }
+        }
+      }
+    ]
+  },
+  {
+    "name": "factualApprovalRevocationAndReceiptHistory",
+    "events": [
+      "Receive",
+      "Authenticate",
+      "Align",
+      "AdmitFor",
+      "GrantSummary",
+      "open:First",
+      "assign:First:One:A:Factual:Perform:false:true",
+      "assign:First:One:A:Factual:Perform:true:false",
+      "assign:First:One:A:Factual:Perform:true:true",
+      "personal:First:One:A:Ensure",
+      "RevokeSummary",
+      "personal:First:One:A:Perform",
+      "GrantSummary",
+      "personal:Next:One:A:Perform",
+      "personal:First:One:A:Perform",
+      "personal:First:One:A:Perform",
+      "Rotate",
+      "personal:First:One:A:Perform"
+    ],
+    "refused": [
+      7,
+      8,
+      10,
+      12,
+      14,
+      16,
+      18
+    ],
+    "expect": [
+      {
+        "step": 12,
+        "personal": {
+          "0": {
+            "phase": "Pending",
+            "basis": "Factual"
+          }
+        }
+      },
+      {
+        "step": 18,
+        "communal": {
+          "0": {
+            "phase": "Referred"
+          }
+        },
+        "personal": {
+          "0": {
+            "phase": "Completed",
+            "actor": "A"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "name": "ensureAndPerformHaveDifferentReceipts",
+    "events": [
+      "Receive",
+      "Authenticate",
+      "Align",
+      "AdmitFor",
+      "GrantSummary",
+      "open:First",
+      "assign:First:One:A:Executive:Ensure:true:false",
+      "assign:First:Two:A:Executive:Perform:true:false",
+      "personal:First:One:A:Ensure",
+      "community:First:B:true",
+      "personal:First:One:B:Ensure",
+      "personal:First:One:A:Ensure",
+      "Rotate",
+      "personal:First:Two:A:Perform",
+      "Align",
+      "AdmitFor",
+      "GrantSummary",
+      "open:Next",
+      "assign:Next:One:B:Executive:Perform:true:false",
+      "personal:Next:One:B:Perform"
+    ],
+    "refused": [
+      9,
+      11,
+      14
+    ],
+    "expect": [
+      {
+        "step": 12,
+        "communal": {
+          "0": {
+            "phase": "Completed",
+            "actor": "B"
+          }
+        },
+        "personal": {
+          "0": {
+            "phase": "Completed",
+            "actor": "A",
+            "work": "Ensure"
+          },
+          "1": {
+            "phase": "Pending",
+            "work": "Perform"
+          }
+        }
+      },
+      {
+        "step": 20,
+        "communal": {
+          "0": {
+            "phase": "Completed",
+            "actor": "B"
+          },
+          "1": {
+            "phase": "Pending"
+          }
+        },
+        "personal": {
+          "0": {
+            "phase": "Completed",
+            "actor": "A"
+          },
+          "1": {
+            "phase": "Referred"
+          },
+          "2": {
+            "phase": "Completed",
+            "actor": "B"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "name": "authorityAndReferralKeepReceiptsSeparate",
+    "events": [
+      "Receive",
+      "Authenticate",
+      "Align",
+      "AdmitFor",
+      "GrantSummary",
+      "open:First",
+      "RevokeSummary",
+      "assign:First:One:A:Executive:Perform:true:false",
+      "community:First:B:true",
+      "GrantSummary",
+      "assign:First:One:A:Executive:Perform:true:false",
+      "community:First:B:false",
+      "refer:First:One",
+      "personal:First:One:A:Perform",
+      "refer:First"
+    ],
+    "refused": [
+      8,
+      9,
+      12,
+      14
+    ],
+    "expect": [
+      {
+        "step": 15,
+        "communal": {
+          "0": {
+            "phase": "Referred",
+            "actor": ""
+          }
+        },
+        "personal": {
+          "0": {
+            "phase": "Referred",
+            "actor": ""
+          }
+        }
+      }
+    ]
+  }
+]

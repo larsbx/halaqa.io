@@ -35,11 +35,12 @@ binds.
 | M2 *Isnād* well-formed | In an `Isnad`, each narration after the first has as `from` the previous `by`, and the last `by` is whoever conveyed it | none | not represented |
 | M3 Convergence | Nodes with the same records and the same context resolve every act identically | `same_reports_same_answer` | proved for the model; no report format yet |
 | M4 Relay discipline | A conforming node forwards only on `Derived permit` for `relay` | P1 | not represented |
-| M5 No false corroboration | Adding narrations or duplicate copies never changes a premise's status | `repetition_adds_nothing`, for exact duplicates | duplicates proved for the model; extra narrations not represented |
-| V1 Verification first | A report has a status only if all five conditions hold, and a copy whose signature fails gets none | `permit_iff` once verification is stated as an instance; the site's example tests it | not represented |
+| M5 No false corroboration | Repeating a route, or adding duplicate copies, never changes a premise's status. A new route can, by its own findings | `repetition_adds_nothing`, for exact duplicates | duplicates proved for the model; routes not represented |
+| V1 Verification first | A report has a status only if some route meets the three conditions asked of a route and the report meets the other two, and a copy whose signature fails gets none | `permit_iff` once verification is stated as an instance; the site's example tests it | not represented |
 | V2 Separation | Authentication alone never changes a finding or a proof, and neither a sound *isnād* nor a proof authenticates a sender | none | not represented |
 | V3 Fixed standards | A judgement names every standard it used, and equal ids mean equal text | collision-resistance assumption needed | not represented |
 | V4 Standards bind | No term a circle adds yields `permit` for an act its standards forbid | none | not represented |
+| V5 Routes judged separately | A report is rejected only for its own *shudhūdh* or *ʿilla*, never for its routes; one sound route suffices whatever the others show; conditions met on different routes are never combined ([report](../spec/report.md#verification)) | none; the site's example tests it | not represented |
 | F1 Duty binding and disposition | A discharge, breach, or escalation is bound to its exact adopted duty, bearer or eligible group, and applicable context. A duty supplies no authorization for its means. | [Authorization and normative resolution](../spec/resolution.md), [single-reviewer pilot](../formal/interop/README.md) | open, with pilot evidence for discharge and referral |
 | F2 Progress under assumptions | For each selected review duty, state the conditions on scheduling, availability, and delivery that suffice for a disposition, and prove the proposed progress property under those conditions. | `Schedule.eventual_disposition`, [scheduled pilot](../formal/interop/README.md#progress-under-fair-service) | proved for the model with fair service, host scheduling open |
 | F3 Behavioral and host correspondence | Relate behavioral evaluations to the semantic model and show that covered host steps preserve each abstract invariant under explicit adapter and environment assumptions. | [Shared Lean and Quint trace replay](../formal/interop/README.md#replay), [host overlap and capture checker](../formal/interop/README.md#host-replay-and-correspondence) | cross-circle host correspondence open |
@@ -66,7 +67,7 @@ an obligation.
 2. ~~Bind each delegation to its recipient, circle and period in
    `BuzzBridge` (D1).~~ Done for `resolve/1` in [PR #571][bind], and
    at commitment in PRs [#573][commit] and [#574][record].
-3. Settle the records in [`spec/`](../spec/); prove V1 to V4, M1 to M3, M5, D2
+3. Settle the records in [`spec/`](../spec/); prove V1 to V5, M1 to M3, M5, D2
    and D3 with signatures as an explicit assumption. Decide how a
    proposal refers to its evidence, so that a certificate can name it.
 4. ~~Specify `Status` and `resolve` in Lean; prove P1 to P3 and C1.~~ Done for
@@ -82,7 +83,7 @@ an obligation.
 describe the concepts as a *design* and the theories as *candidates under
 comparison*. Do not say the protocol "implements" or "is verified by" any of
 them. The same rule covers the Islamic terms: say "counterpart" or "compare
-with", never "equivalent". It covers V1 to V4 too: until they hold, do not say
+with", never "equivalent". It covers V1 to V5 too: until they hold, do not say
 that Halaqa verifies reports, only that it is designed to.
 
 [fix]: https://github.com/larsbx/biz-kit/pull/568

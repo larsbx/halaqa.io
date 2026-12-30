@@ -94,7 +94,7 @@ def factualRuling : ScopedRuling policy designates Unit where
 def soloCommunalEvidence : soloDuty.Discharged SetPi SetSigma :=
   fun _ => ⟨(0 : Fin 1), ()⟩
 
-def soloActiveEvidence : (factualRuling.activeDuty SetUnit).Discharged SetPi SetSigma :=
+def soloActiveEvidence : factualRuling.Evidence SetUnit SetPi SetSigma :=
   factualRuling.communalToActive_of_factual SetUnit SetPi SetSigma soloWitness rfl
     soloCommunalEvidence
 
@@ -124,7 +124,7 @@ def executiveRuling (who : Fin 3) : ScopedRuling policy designates Unit where
   basis := .executive ⟨agent who, agent who⟩
   approved := rfl
 
-def agentZeroActive : ((executiveRuling 0).activeDuty SetUnit).Discharged SetPi SetSigma :=
+def agentZeroActive : (executiveRuling 0).Evidence SetUnit SetPi SetSigma :=
   fun _ _ => ()
 
 def executiveClearsCommunal : multiAgentDuty.Discharged SetPi SetSigma :=
@@ -145,7 +145,7 @@ def otherAgentsReleased :
   ⟨fullDischargeReleasesAll SetPi SetSigma communityCoverage executiveClearsCommunal (agent 1),
     fullDischargeReleasesAll SetPi SetSigma communityCoverage executiveClearsCommunal (agent 2)⟩
 
-theorem no_factual_taayyun (w : TaayyunWitness SetCwF multiAgentDuty.Qualified) : False := by
+theorem no_stable_unique_unit (w : TaayyunWitness SetCwF multiAgentDuty.Qualified) : False := by
   have unique : StableUnique (C := SetCwF) w.unit :=
     (stableUnique_iff_generic w.unit).mpr w.generic
   have equal := (witness_eq_of_stableUnique unique (agent 0)).trans
@@ -154,7 +154,7 @@ theorem no_factual_taayyun (w : TaayyunWitness SetCwF multiAgentDuty.Qualified) 
   exact (show (0 : Fin 3) ≠ 1 from by decide) atPoint
 
 theorem other_performance_leaves_order_outstanding
-    (ev : ((executiveRuling 1).activeDuty SetUnit).Discharged SetPi SetSigma) : False :=
+    (ev : (executiveRuling 1).Evidence SetUnit SetPi SetSigma) : False :=
   (ev () () : Empty).elim
 
 end Executive

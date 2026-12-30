@@ -153,28 +153,29 @@ def TaayyunWitness.subst {Δ Γ : C.Ctx} {A : C.Hukm Γ} (w : TaayyunWitness C A
     exact eq_of_heq
       (throughLift.trans (alongProjection.trans (substDalil_comp_heq w.unit γ pPull).symm))
 
-/-- A governing rule approves a promotion for the particular duty and context. -/
+/-- A governing rule approves using stable-witness evidence in this context. -/
 structure Taayyun {Γ : C.Ctx} (D : Duty C Γ)
     (adopted : {Δ : C.Ctx} → Duty C Δ → Prop) where
   communal : D.mode = .fardKifayah
   witness : TaayyunWitness C D.Qualified
   approved : adopted D
 
-def Taayyun.promoted {Γ : C.Ctx} {D : Duty C Γ}
-    {adopted : {Δ : C.Ctx} → Duty C Δ → Prop} (_r : Taayyun D adopted) : Duty C Γ :=
-  { D with mode := .fardAyn }
+def Taayyun.evidenceType {Γ : C.Ctx} {D : Duty C Γ}
+    {adopted : {Δ : C.Ctx} → Duty C Δ → Prop} (_r : Taayyun D adopted)
+    (P : HanbaliPi C) : C.Hukm Γ :=
+  P.pi D.Qualified D.Discharge
 
-def Taayyun.communalToPromotedAyn {Γ : C.Ctx} {D : Duty C Γ}
+def Taayyun.communalToGeneric {Γ : C.Ctx} {D : Duty C Γ}
     {adopted : {Δ : C.Ctx} → Duty C Δ → Prop} (r : Taayyun D adopted)
     (P : HanbaliPi C) (S : HanbaliSigma C) (d : D.Discharged P S) :
-    r.promoted.Discharged P S := by
+    C.Dalil Γ (r.evidenceType P) := by
   have ev : C.Dalil Γ (S.sigma D.Qualified D.Discharge) :=
     transport (D.evidenceType_of_communal P S r.communal) d
   exact communalToIndividualOfGeneric P S r.witness.unit r.witness.generic ev
 
-def Taayyun.promotedAynToCommunal {Γ : C.Ctx} {D : Duty C Γ}
+def Taayyun.genericToCommunal {Γ : C.Ctx} {D : Duty C Γ}
     {adopted : {Δ : C.Ctx} → Duty C Δ → Prop} (r : Taayyun D adopted)
-    (P : HanbaliPi C) (S : HanbaliSigma C) (f : r.promoted.Discharged P S) :
+    (P : HanbaliPi C) (S : HanbaliSigma C) (f : C.Dalil Γ (r.evidenceType P)) :
     D.Discharged P S :=
   transport (D.evidenceType_of_communal P S r.communal).symm
     (individualToCommunal P S r.witness.unit f)
@@ -187,12 +188,11 @@ def Taayyun.subst {Δ Γ : C.Ctx} {D : Duty C Γ}
     Taayyun (D.subst γ) adopted :=
   ⟨r.communal, r.witness.subst γ, approved⟩
 
-theorem Taayyun.promoted_subst {Δ Γ : C.Ctx} {D : Duty C Γ}
+theorem Taayyun.evidenceType_subst {Δ Γ : C.Ctx} {D : Duty C Γ}
     {adopted : {Θ : C.Ctx} → Duty C Θ → Prop} (r : Taayyun D adopted)
-    (γ : C.Subst Δ Γ) (approved : adopted (D.subst γ)) :
-    (r.subst γ approved).promoted = r.promoted.subst γ := by
-  cases D
-  rfl
+    (γ : C.Subst Δ Γ) (approved : adopted (D.subst γ)) (P : HanbaliPi C) :
+    C.substHukm (r.evidenceType P) γ = (r.subst γ approved).evidenceType P :=
+  P.pi_subst γ D.Qualified D.Discharge
 
 theorem no_promotion_without_approval {Γ : C.Ctx} {D : Duty C Γ}
     {adopted : {Δ : C.Ctx} → Duty C Δ → Prop} (refused : ¬ adopted D)

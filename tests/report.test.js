@@ -97,3 +97,10 @@ test('events never edit the original report', () => {
   after(new Set(EVENTS.map(e => e.id)));
   assert.deepEqual(REPORT, before);
 });
+
+test('missing or unrecognized findings leave a report unresolved', () => {
+  for (const findings of [undefined, {}, { ...REPORT.findings, sound: 'unknown' }]) {
+    assert.equal(resolve({ ...REPORT, findings }, 'act_on').kind, 'unresolved');
+  }
+  assert.match(verify({ ...REPORT, routes: [{ findings: {} }] }).why, /gap/);
+});

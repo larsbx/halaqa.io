@@ -11,7 +11,7 @@ import intake
 
 
 FIXTURES = Path(__file__).with_name("fixtures")
-BUNDLE = FIXTURES / "school-wudu.json"
+BUNDLE = FIXTURES / "school-sale.json"
 PROFILES = FIXTURES / "profiles.json"
 
 
@@ -38,12 +38,12 @@ class IntakeTests(unittest.TestCase):
             {"concern": "contact-after-withdrawal", "role": "guards"},
             {"concern": "missed-support", "role": "informs"},
         ])
-        wudu = candidate["rules"]["touch-with-shahwa"]
-        self.assertEqual(wudu["deontic"]["plane"], "validity")
-        self.assertEqual(wudu["deontic"]["conditions"], ["concurrent-shahwa", "touch"])
-        self.assertEqual(wudu["deontic"]["verdicts"], ["nullifies"])
+        sale = candidate["rules"]["fault-at-sale"]
+        self.assertEqual(sale["deontic"]["plane"], "validity")
+        self.assertEqual(sale["deontic"]["conditions"], ["fault", "present-at-sale"])
+        self.assertEqual(sale["deontic"]["verdicts"], ["nullifies"])
         self.assertEqual({item["records"][0] for item in candidate["review_queue"]}, {
-            "school-live-authority", "intent-without-pleasure", "pleasure-without-intent",
+            "school-live-authority", "early-and-undisputed", "late-and-disputed",
         })
         self.assertTrue(all(item["decision"] is None for item in candidate["review_queue"]))
 
@@ -132,7 +132,7 @@ class IntakeTests(unittest.TestCase):
         deontic["conditions"].append("withdrawal-in-force")
         with self.assertRaisesRegex(intake.InvalidIntake, "both a condition and an impediment"):
             self.candidate()
-        deontic["conditions"][-1] = "concurrent-shahwa"
+        deontic["conditions"][-1] = "present-at-sale"
         with self.assertRaisesRegex(intake.InvalidIntake, "unknown premise"):
             self.candidate()
         deontic["conditions"] = []
@@ -141,7 +141,7 @@ class IntakeTests(unittest.TestCase):
             self.candidate()
 
     def test_answer_planes_have_distinct_payloads(self):
-        mapping = self.clause("touch-with-shahwa")["mapping"]["deontic"]
+        mapping = self.clause("fault-at-sale")["mapping"]["deontic"]
         mapping["rulings"] = ["M"]
         with self.assertRaisesRegex(intake.InvalidIntake, "expected exactly"):
             self.candidate()
@@ -151,23 +151,23 @@ class IntakeTests(unittest.TestCase):
             self.candidate()
 
     def test_identical_guard_validity_conflict_names_both_clauses(self):
-        counter = deepcopy(self.clause("touch-with-shahwa"))
+        counter = deepcopy(self.clause("fault-at-sale"))
         counter["id"] = "counterproposal"
         counter["mapping"]["deontic"]["conditions"].reverse()
         counter["mapping"]["deontic"]["verdicts"] = ["preserves"]
         self.bundle["documents"][1]["clauses"].append(counter)
         conflicts = [item for item in self.candidate()["review_queue"] if item["case"] == "validity-conflict"]
         self.assertEqual(len(conflicts), 1)
-        records = ["counterproposal", "touch-with-shahwa"]
+        records = ["counterproposal", "fault-at-sale"]
         self.assertEqual(conflicts[0]["id"], f"doc-intake:validity-conflict:{intake.digest(records)}")
         self.assertEqual(conflicts[0]["records"], records)
         self.assertEqual([source["clause"] for source in conflicts[0]["evidence"]], records)
-        counter["mapping"]["deontic"]["conditions"].append("intent")
+        counter["mapping"]["deontic"]["conditions"].append("found-first-day")
         self.assertFalse(any(item["case"] == "validity-conflict" for item in self.candidate()["review_queue"]))
 
     def test_pairwise_compatible_normative_group_can_conflict(self):
         for i, rulings in enumerate((["W", "N"], ["N", "M"], ["W", "M"])):
-            rule = deepcopy(self.clause("touch-with-shahwa"))
+            rule = deepcopy(self.clause("fault-at-sale"))
             rule["id"] = f"hypothetical-{i}"
             rule["mapping"]["deontic"] = {
                 "plane": "normative", "conditions": [], "impediments": [], "rulings": rulings,
@@ -177,13 +177,13 @@ class IntakeTests(unittest.TestCase):
         self.assertEqual(conflict["records"], ["hypothetical-0", "hypothetical-1", "hypothetical-2"])
 
     def test_same_looking_rule_in_distinct_profile_not_grouped(self):
-        context = deepcopy(self.clause("wudu-assessment"))
-        context["id"] = "wudu-assessment-rev2"
+        context = deepcopy(self.clause("sale-assessment"))
+        context["id"] = "sale-assessment-rev2"
         context["mapping"]["profile_revision"] = "2"
         self.profiles["profiles"].append({**deepcopy(self.profiles["profiles"][1]), "revision": "2"})
-        wudu = self.bundle["documents"][1]["clauses"]
-        wudu.append(context)
-        for rid in ("assess-touch", "keep-observations-distinct", "conflation", "touch-with-shahwa"):
+        sale = self.bundle["documents"][1]["clauses"]
+        sale.append(context)
+        for rid in ("assess-fault", "keep-observations-distinct", "conflation", "fault-at-sale"):
             record = deepcopy(self.clause(rid))
             record["id"] += "-rev2"
             mapping = record["mapping"]
@@ -193,7 +193,7 @@ class IntakeTests(unittest.TestCase):
             if "links" in mapping:
                 mapping["links"][0]["concern"] += "-rev2"
                 mapping["deontic"]["verdicts"] = ["preserves"]
-            wudu.append(record)
+            sale.append(record)
         self.assertFalse(any(item["case"] == "validity-conflict" for item in self.candidate()["review_queue"]))
 
     def test_authority_and_concern_reviews_route_to_named_records(self):

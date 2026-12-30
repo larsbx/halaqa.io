@@ -80,3 +80,33 @@ proves disposition under weak fairness of an explicit review turn.
 Supporting that turn on a running host and extending it to more participants
 remain open. The [host replay note](../../formal/interop/README.md#host-replay-and-correspondence)
 records the verified overlap and the missing cross-circle interface.
+
+## Scoped duties and time
+
+The [context algebra](../../formal/ContextAlgebra.lean) defines histories,
+receipt-preserving duty transitions, and the implication from weakly fair
+service to eventual disposition. The [CwF model](../../formal/HanbaliCwFWitnessObligations.lean)
+checks a release against the rule at the time of its observation and retains
+that result in the history. Approval for a named assignment and its
+performance evidence are separate premises.
+
+The [duty ledger](../../formal/CrossCircleDuties.lean) extends the context
+pilot. Each epoch has a communal entry and separate personal order slots.
+The same bearer can hold multiple orders. Factual admission requires
+explicit approval and evidence of an indispensable contribution. An
+executive order names a bearer and an act. A sufficient performance receipt
+changes the communal entry alone. Personal performance requires the named
+bearer's own receipt, while an assurance receipt also cites an already
+recorded communal completion. Receipt admission checks current authority,
+scope, and the recorded assignment.
+
+Revocation blocks new effects. Duplicate or stale receipts leave the ledger
+as it was. Rotation refers unresolved entries from the old epoch and
+preserves completed entries. A pending order can reach fulfillment or
+referral through a review turn. Lean proves eventual disposition under
+weakly fair service for that order. The finite Quint model checks receipt
+persistence and progress for the first order under the stated fairness
+assumption. The replay script checks the temporal model's discrete events
+in both languages. The adapter still supplies independently admitted
+approval, feasibility, and receipt evidence. The modeled review schedule
+remains an assumption about a real host.

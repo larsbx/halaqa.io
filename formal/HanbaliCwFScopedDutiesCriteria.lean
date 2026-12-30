@@ -26,12 +26,12 @@ def Taayyun.carry {Δ Γ : C.Ctx} {D : Duty C Γ}
     (inScope : charter.inScope D γ) : Taayyun (D.subst γ) adopted :=
   r.subst γ (charter.preserves D γ r.approved inScope)
 
-theorem Taayyun.carried_promotion {Δ Γ : C.Ctx} {D : Duty C Γ}
+theorem Taayyun.carried_evidence {Δ Γ : C.Ctx} {D : Duty C Γ}
     {adopted : {Θ : C.Ctx} → Duty C Θ → Prop}
     (r : Taayyun D adopted) (charter : CharterApproval C adopted) (γ : C.Subst Δ Γ)
-    (inScope : charter.inScope D γ) :
-    (r.carry charter γ inScope).promoted = r.promoted.subst γ :=
-  r.promoted_subst γ (charter.preserves D γ r.approved inScope)
+    (inScope : charter.inScope D γ) (P : HanbaliPi C) :
+    C.substHukm (r.evidenceType P) γ = (r.carry charter γ inScope).evidenceType P :=
+  r.evidenceType_subst γ (charter.preserves D γ r.approved inScope) P
 
 /-- Participation is available to clients that need it. Constructing a duty
 uses the type of sufficient units and its performance evidence. -/
