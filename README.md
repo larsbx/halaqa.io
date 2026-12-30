@@ -36,7 +36,7 @@ npm start                                             # http://localhost:8787
 | `worker/index.js` | HTTP routes, confirmation email and the confirm/leave page |
 | `migrations/` | Database schema |
 | [`formal/`](formal/README.md) | The context algebra and circle entry in Lean, with a guide to their theorems |
-| [`spec/`](spec/principles.md) | The design: [principles](spec/principles.md), [reports](spec/report.md), [entry](spec/entry.md), [delegation](spec/delegation.md), [resolution](spec/resolution.md), [terms](spec/terms.md) |
+| [`spec/`](spec/principles.md) | The design: [principles](spec/principles.md), [reports](spec/report.md), [entry](spec/entry.md), [delegation](spec/delegation.md), [resolution](spec/resolution.md), [consultation](spec/consultation.md), [terms](spec/terms.md) |
 | [Objective intake](spec/intake/README.md) | Draft standard, reference processor, and synthetic School Ops and sale cases |
 | [Interoperability verification](spec/verification.md) | Draft model, Islamic-sciences comparisons, scenario families, and verification claims |
 | `spec/federation/` | Draft contracts for exchange over Iroh, [unsigned](spec/federation/draft-0.md) and [signed](spec/federation/signed-draft-2.md), with test vectors and reference decoders |

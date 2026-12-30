@@ -1,0 +1,394 @@
+{
+  "note": "Synthetic. A software incident: a service is failing and an agent must act.",
+  "inquiry": {
+    "rules": [
+      {
+        "option": "roll-back",
+        "conditions": [
+          "recent-release"
+        ],
+        "impediments": [
+          {
+            "requirement": "data-migrated",
+            "absent_by_maxim": 11
+          }
+        ],
+        "source": "runbook-1"
+      }
+    ],
+    "options": {
+      "roll-back": {
+        "requires": [
+          "on-call"
+        ],
+        "strength": 1,
+        "offered": false
+      },
+      "restart": {
+        "requires": [
+          "on-call"
+        ],
+        "strength": 1
+      },
+      "fail-over": {
+        "requires": [
+          "on-call",
+          "replica-current"
+        ],
+        "strength": 1
+      }
+    },
+    "members": {
+      "agent-a": "model-x",
+      "agent-b": "model-y",
+      "agent-c": "model-x",
+      "agent-d": "model-z"
+    },
+    "needed": 2
+  },
+  "cases": [
+    {
+      "name": "the runbook plainly applies, so it is followed without asking",
+      "reports": [
+        [
+          "on-call",
+          true
+        ],
+        [
+          "recent-release",
+          true
+        ]
+      ],
+      "responses": [],
+      "course": {
+        "follow": "roll-back"
+      },
+      "accepted": {
+        "roll-back": true,
+        "restart": false
+      }
+    },
+    {
+      "name": "an impediment is present, so the options are weighed",
+      "reports": [
+        [
+          "on-call",
+          true
+        ],
+        [
+          "recent-release",
+          true
+        ],
+        [
+          "data-migrated",
+          true
+        ],
+        [
+          "replica-current",
+          true
+        ]
+      ],
+      "responses": [],
+      "course": {
+        "choose": [
+          "restart",
+          "fail-over"
+        ]
+      },
+      "accepted": {
+        "restart": false
+      }
+    },
+    {
+      "name": "a cited preference settles equals",
+      "reports": [
+        [
+          "on-call",
+          true
+        ],
+        [
+          "replica-current",
+          true
+        ]
+      ],
+      "responses": [
+        {
+          "member": "agent-b",
+          "about": "restart",
+          "stance": "prefer",
+          "better": "fail-over",
+          "maxim": 33,
+          "grounds": [
+            "postmortem-7"
+          ]
+        }
+      ],
+      "course": {
+        "choose": [
+          "fail-over"
+        ]
+      },
+      "accepted": {
+        "fail-over": false
+      }
+    },
+    {
+      "name": "concurrence from two origins accepts it",
+      "reports": [
+        [
+          "on-call",
+          true
+        ],
+        [
+          "replica-current",
+          true
+        ]
+      ],
+      "responses": [
+        {
+          "member": "agent-b",
+          "about": "restart",
+          "stance": "prefer",
+          "better": "fail-over",
+          "maxim": 33,
+          "grounds": [
+            "postmortem-7"
+          ]
+        },
+        {
+          "member": "agent-d",
+          "about": "fail-over",
+          "stance": "concur",
+          "grounds": []
+        },
+        {
+          "member": "agent-a",
+          "about": "fail-over",
+          "stance": "concur",
+          "grounds": []
+        }
+      ],
+      "course": {
+        "choose": [
+          "fail-over"
+        ]
+      },
+      "accepted": {
+        "fail-over": true,
+        "restart": false
+      }
+    },
+    {
+      "name": "two members of one origin count once",
+      "reports": [
+        [
+          "on-call",
+          true
+        ]
+      ],
+      "responses": [
+        {
+          "member": "agent-a",
+          "about": "restart",
+          "stance": "concur",
+          "grounds": []
+        },
+        {
+          "member": "agent-c",
+          "about": "restart",
+          "stance": "concur",
+          "grounds": []
+        }
+      ],
+      "course": {
+        "choose": [
+          "restart"
+        ]
+      },
+      "accepted": {
+        "restart": false
+      }
+    },
+    {
+      "name": "preferences both ways leave the choice open",
+      "reports": [
+        [
+          "on-call",
+          true
+        ],
+        [
+          "replica-current",
+          true
+        ]
+      ],
+      "responses": [
+        {
+          "member": "agent-b",
+          "about": "restart",
+          "stance": "prefer",
+          "better": "fail-over",
+          "maxim": 33,
+          "grounds": [
+            "postmortem-7"
+          ]
+        },
+        {
+          "member": "agent-c",
+          "about": "fail-over",
+          "stance": "prefer",
+          "better": "restart",
+          "maxim": 33,
+          "grounds": [
+            "postmortem-8"
+          ]
+        }
+      ],
+      "course": {
+        "choose": [
+          "restart",
+          "fail-over"
+        ]
+      }
+    },
+    {
+      "name": "a cited objection removes that option only",
+      "reports": [
+        [
+          "on-call",
+          true
+        ],
+        [
+          "replica-current",
+          true
+        ]
+      ],
+      "responses": [
+        {
+          "member": "agent-b",
+          "about": "restart",
+          "stance": "prefer",
+          "better": "fail-over",
+          "maxim": 33,
+          "grounds": [
+            "postmortem-7"
+          ]
+        },
+        {
+          "member": "agent-d",
+          "about": "fail-over",
+          "stance": "object",
+          "requirement": "replica-current",
+          "maxim": 10,
+          "grounds": [
+            "replica-lag-9"
+          ]
+        }
+      ],
+      "course": {
+        "choose": [
+          "restart"
+        ]
+      }
+    },
+    {
+      "name": "an objection without grounds changes nothing",
+      "reports": [
+        [
+          "on-call",
+          true
+        ],
+        [
+          "replica-current",
+          true
+        ]
+      ],
+      "responses": [
+        {
+          "member": "agent-d",
+          "about": "fail-over",
+          "stance": "object",
+          "requirement": "replica-current",
+          "maxim": 10,
+          "grounds": []
+        }
+      ],
+      "course": {
+        "choose": [
+          "restart",
+          "fail-over"
+        ]
+      }
+    },
+    {
+      "name": "a stranger to the circle changes nothing",
+      "reports": [
+        [
+          "on-call",
+          true
+        ],
+        [
+          "replica-current",
+          true
+        ]
+      ],
+      "responses": [
+        {
+          "member": "agent-z",
+          "about": "fail-over",
+          "stance": "object",
+          "requirement": "replica-current",
+          "maxim": 10,
+          "grounds": [
+            "replica-lag-9"
+          ]
+        }
+      ],
+      "course": {
+        "choose": [
+          "restart",
+          "fail-over"
+        ]
+      }
+    },
+    {
+      "name": "missing authority is not supplied by agreement",
+      "reports": [
+        [
+          "recent-release",
+          true
+        ],
+        [
+          "replica-current",
+          true
+        ]
+      ],
+      "responses": [
+        {
+          "member": "agent-a",
+          "about": "restart",
+          "stance": "concur",
+          "grounds": []
+        },
+        {
+          "member": "agent-b",
+          "about": "restart",
+          "stance": "concur",
+          "grounds": []
+        }
+      ],
+      "course": {
+        "refer": {
+          "restart": {
+            "on-call": "unresolved"
+          },
+          "fail-over": {
+            "on-call": "unresolved"
+          }
+        }
+      },
+      "accepted": {
+        "restart": false
+      }
+    }
+  ]
+}

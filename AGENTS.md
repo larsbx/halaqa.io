@@ -6,6 +6,8 @@ use the [map](map/CONTEXT.md).
 
 - **Never answer an open decision.** [`docs/decisions.md`](docs/decisions.md) names
   who may. Prepare questions and evidence, and leave the answer to them.
+- **An open decision doesn't stop work.** Use a cited working default, or a parameter, and go on.
+  Human review comes once, at the [final stage](docs/decisions.md#final-review).
 - **Never issue or imply a religious ruling.** Working defaults cite their maxim and
   stay labelled as candidates.
 - **Follow the claim rule** in [`docs/obligations.md`](docs/obligations.md). A

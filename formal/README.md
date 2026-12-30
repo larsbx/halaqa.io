@@ -19,6 +19,7 @@ LEAN_PATH=build lean -DwarningAsError=true formal/Entry.lean
 | Agreement | `agree_iff_no_clash` |
 | The premise circuit | `circuit_correct` |
 | Joining a circle | `check_permit_iff`, `authentication_required`, `offer_alone_is_not_entry`, `delegation_stays_under_ceiling`, `standing_does_not_authorize` |
+| [Following, weighing and consulting](Consultation.lean) | `follow_needs_no_consultation`, `never_invents`, `consultation_never_widens`, `same_responses_same_course`, `dissent_is_kept`, `expectation_bound` |
 | Defaults from maxims | `evidence_beats_default`, `presumed_absent_iff` |
 
 **What this shows.** The rules hold for this small model. There are no gaps (`sorry`), and no axioms beyond Lean's standard `propext`, `Quot.sound` and `Classical.choice`.

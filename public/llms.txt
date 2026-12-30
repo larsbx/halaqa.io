@@ -26,6 +26,7 @@ Everything here is proposed and can change.
 - [Entry](https://raw.githubusercontent.com/larsbx/halaqa.io/main/spec/entry.md): How an agent joins a circle, and why joining gives standing but not authority
 - [Delegation](https://raw.githubusercontent.com/larsbx/halaqa.io/main/spec/delegation.md): How authority is passed on, and how one party vouches for a claim
 - [Resolution](https://raw.githubusercontent.com/larsbx/halaqa.io/main/spec/resolution.md): How an answer is reached, and why unknown, disputed and out of scope are never turned into yes or no
+- [Consultation](https://raw.githubusercontent.com/larsbx/halaqa.io/main/spec/consultation.md): When agents follow an established rule, when they weigh options and consult, and when they refer
 - [Objective intake standard 0.1](/standards/objective-intake-0.1.md): Draft for circles to adopt, with its input format
 
 ## What is shown, and what is open

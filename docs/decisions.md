@@ -19,6 +19,18 @@ questions and evidence for an open decision. It never answers one.
 | The protocol lives in this repository, in public. The private `halaqa` repository is retired | 2026-12-26 |
 | *Ittiṣāl*, *ʿadāla* and *ḍabṭ* are judged for each route. A failed route leaves the report unresolved, and one sound route is enough | 2026-12-29 |
 | Retiring ICM-H covers that earlier implementation only. Organising this repository's concepts in folders, as in [`map/`](../map/CONTEXT.md), goes ahead | 2026-12-29 |
+| Halaqa is also the deontic layer: the possible decisions, the acceptable ones and the principles that agents apply. Choosing among several acts is in scope | 2026-12-29 |
+| A circle follows or weighs what is established, as in [three levels](../spec/consultation.md#three-levels). It derives no new ruling | 2026-12-29 |
+| Agents consult the circle briefly, with cited reasons and recorded disagreement. The result is acceptance, not only consistency | 2026-12-29 |
+| Human review comes once, at the final stage. It holds up no step of development | 2026-12-29 |
+
+## Final review
+
+Open questions do not hold up development. Each one gets a cited working default, or a parameter
+if no default can be cited, and work continues on it. What waits for the end is the review itself: until then
+readings stay labelled as candidates, and nothing is presented as reviewed or adopted. The open
+questions below, the [working defaults](../spec/resolution.md#circuit-form) and those for
+[consultation](../spec/consultation.md#working-defaults) are what the reviewers receive.
 
 ## Open
 
@@ -32,7 +44,7 @@ charter empowers; *Sharīʿah authority* is a qualified, authorized scholar;
 |---|---|---|
 | Q1 | Are the working defaults sound readings of their maxims, and do they apply to agents? | Sharīʿah authority |
 | Q2 | Is this algebra enough, or must it take in more of the source theory or another [theory of context](research.md#theories-of-context-to-compare)? | Owner, after the comparison |
-| Q3 | Is an accepted verdict one ruling or a set, and are paths of action in scope? | Owner |
+| Q3 | Is an accepted verdict one ruling or a set, and are sequences of acts in scope? | Owner |
 | Q4 | Which fields must a delegation and an attestation carry? | Owner for the shape; governance and the attestation subsystem owner for the rules |
 | Q5 | Are the pairings with Islamic terms sound? | Qualified specialists in *uṣūl al-fiqh* and *ḥadīth* |
 | Q6 | What must a charter require for entry, who may accept, does entry start with probation, do members get a period of grace when the charter or epoch changes, and how does a member leave or re-enter? | Governance |
@@ -49,6 +61,7 @@ charter empowers; *Sharīʿah authority* is a qualified, authorized scholar;
 | Q17 | Who may vouch for whose key it is? | Governance |
 | Q18 | Which sources, values and tests are a circle's standards? | Governance and Sharīʿah authority |
 | Q19 | Which behavioral specification and verification toolchain should Halaqa adopt after the comparative evaluation? | Owner, after reviewing [ADR 0001](adr/0001-protocol-verification.md) |
+| Q20 | Are the three levels a sound comparison, when may an agent follow without weighing, and does judging that a case falls under a rule need more than checked conditions? | Sharīʿah authority |
 
 ### Normative topics
 

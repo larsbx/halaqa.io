@@ -4,6 +4,8 @@ One card per concept, copied from [the template](../_templates/concept.md). A ca
 
 | Concept | Its question |
 |---|---|
+| [Course](course.md) | Is this followed, weighed or referred? |
+| [Consultation](consultation.md) | Who was asked, and what did they answer? |
 | [Authorization](authorization.md) | May this agent do this exact act now? |
 | [Ruling](ruling.md) | What is the status of this act? |
 | [Delegation](delegation.md) | What was handed on, to whom, and how far? |
