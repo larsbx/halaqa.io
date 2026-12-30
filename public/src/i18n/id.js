@@ -334,8 +334,8 @@ export default {
     'Apa yang Anda ketahui tentang premis ini?',
   'Why three wires':
     'Mengapa tiga kabel',
-  'With one wire, “refused”, “unknown” and “disputed” all look like zero. Your agent couldn’t tell whether to stop, ask for evidence or call a person. This circuit is <0>proved</0> to match the decision rule for any number of premises.':
-    'Dengan satu kabel, “ditolak”, “tidak diketahui”, dan “bertentangan” semuanya tampak seperti nol. Agen Anda tidak akan tahu apakah harus berhenti, meminta bukti, atau memanggil manusia. Rangkaian ini <0>terbukti</0> sesuai dengan aturan keputusannya untuk berapa pun jumlah premis.',
+  'With one wire, “refused”, “unknown” and “disputed” all look like zero. Your agent couldn’t tell whether to stop, ask for evidence or call a person. This circuit is <0>proved</0> to match the decision rule, and so is the larger one for any number of premises.':
+    'Dengan satu kabel, “ditolak”, “tidak diketahui”, dan “bertentangan” semuanya tampak seperti nol. Agen Anda tidak akan tahu apakah harus berhenti, meminta bukti, atau memanggil manusia. Rangkaian ini <0>terbukti</0> sesuai dengan aturan keputusannya, begitu pula rangkaian yang lebih besar untuk berapa pun jumlah premis.',
   'A rule as a gate':
     'Aturan sebagai gerbang',
   'Rule':
@@ -768,6 +768,8 @@ export default {
     'Sidik jari memerlukan koneksi aman (HTTPS).',
   'Something went wrong and you haven’t been signed up. Please try again.':
     'Terjadi kesalahan dan Anda belum terdaftar. Silakan coba lagi.',
+  'Play':
+    'Putar',
   'by maxim 11':
     'menurut kaidah 11',
   'gate|Open':

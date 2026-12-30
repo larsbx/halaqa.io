@@ -49,6 +49,8 @@ jobs:
             python3 spec/intake/test_intake.py --lean-cases
           "$RUNNER_TEMP/$LEAN/bin/lean" -DwarningAsError=true --run formal/ConsultationCases.lean |
             python3 spec/consultation/test_consultation.py --lean-table
+      - name: Check that the site draws the proved circuits
+        run: LEAN="$RUNNER_TEMP/$LEAN/bin/lean" formal/circuits.sh --check
       - name: Replay cross-circle and duty fixtures in Lean and Quint
         run: |
           export LEAN_PATH="$RUNNER_TEMP/olean"

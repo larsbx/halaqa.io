@@ -334,8 +334,8 @@ export default {
     'ماذا تعرف عن هذه المقدمة؟',
   'Why three wires':
     'لماذا ثلاثة أسلاك',
-  'With one wire, “refused”, “unknown” and “disputed” all look like zero. Your agent couldn’t tell whether to stop, ask for evidence or call a person. This circuit is <0>proved</0> to match the decision rule for any number of premises.':
-    'بسلك واحد تبدو «مرفوض» و«غير معلوم» و«متنازع فيه» كلها صفراً. فلا يعرف وكيلك هل يتوقف أم يطلب دليلاً أم يستدعي إنساناً. وهذه الدائرة <0>مبرهن</0> على مطابقتها لقاعدة القرار مهما كان عدد المقدمات.',
+  'With one wire, “refused”, “unknown” and “disputed” all look like zero. Your agent couldn’t tell whether to stop, ask for evidence or call a person. This circuit is <0>proved</0> to match the decision rule, and so is the larger one for any number of premises.':
+    'بسلك واحد تبدو «مرفوض» و«غير معلوم» و«متنازع فيه» كلها صفراً. فلا يعرف وكيلك هل يتوقف أم يطلب دليلاً أم يستدعي إنساناً. وهذه الدائرة <0>مبرهن</0> على مطابقتها لقاعدة القرار، وكذلك الدائرة الأكبر مهما كان عدد المقدمات.',
   'A rule as a gate':
     'القاعدة في صورة بوابة',
   'Rule':
@@ -768,6 +768,8 @@ export default {
     'تحتاج البصمات إلى اتصال آمن (HTTPS).',
   'Something went wrong and you haven’t been signed up. Please try again.':
     'حدث خطأ ولم يُسجَّل اشتراكك. حاول مرة أخرى.',
+  'Play':
+    'تشغيل',
   'by maxim 11':
     'بالقاعدة 11',
   'gate|Open':

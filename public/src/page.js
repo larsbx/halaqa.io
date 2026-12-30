@@ -1,5 +1,6 @@
 import { ACTS, EVENTS, PEERS, REPORT_CONDITIONS, ROUTE_CONDITIONS, after, resolve, taught, verify } from './report.js';
-import { EVIDENCE, MEANING, RULES, REASON, WIRES, drawGate, drawPremise, labelOf, openGate, presumed, statusOf } from './circuit.js';
+import { MEANING, REASON, RULES, answerOf, isPresumed, sceneOf } from './circuit.js';
+import { mount } from './circuits/play.js';
 import { keepPainted, paintSky, paintSpheres } from './dither.js';
 import { direction } from './i18n.js';
 import { lang, t } from './shell.js';
@@ -73,41 +74,23 @@ $('reset').addEventListener('click', () => {
 restart();
 
 // Circuits -------------------------------------------------------------------
-$('premise-switches').innerHTML = WIRES.map(({ id, label }) =>
-  `<label><input type="checkbox" id="wire-${id}"${id === 'con' ? '' : ' checked'}><span>${t(label)}</span></label>`).join('');
-const renderPremise = () => {
-  const wires = Object.fromEntries(WIRES.map(({ id }) => [id, $(`wire-${id}`).checked]));
-  const kind = statusOf(wires);
-  $('premise').innerHTML = drawPremise(wires, t);
-  $('premise-state').textContent = t('{status}. {meaning}', { status: t(labelOf(kind)), meaning: t(MEANING[kind]) });
-};
-$('premise-switches').addEventListener('change', renderPremise);
-renderPremise();
+mount($('premise'), 'premise', { t, say: (x, [{ name, label }]) => t('{status}. {meaning}', { status: label, meaning: t(MEANING[name]) }) });
 
-const ruleNow = () => RULES.find(r => r.id === $('rule').value);
-const renderGate = () => {
-  const { inputs, result, note } = ruleNow();
-  const evidence = [...$('gate-inputs').querySelectorAll('select')].map(s => s.value);
-  const kind = openGate(inputs, evidence);
-  $('gate').setAttribute('viewBox', `0 0 460 ${inputs.length * 92 + 12}`);
-  $('gate').innerHTML = drawGate(inputs, evidence, t);
-  const byDefault = kind === 'permit' && presumed(inputs, evidence).some(Boolean);
-  const values = { result: t(result), reason: t(REASON[kind] ?? '').toLocaleLowerCase(lang) };
-  const answer = byDefault ? t('{result}: yes, by default. No impediment is reported, so it is presumed absent (maxim 11).', values)
-    : kind === 'permit' ? t('{result}: yes.', values)
-    : kind === 'deny' ? t('{result}: no.', values)
-    : t('{result}: {reason}.', values);
-  $('gate-state').textContent = `${answer} ${t(note)}`;
-};
 const renderRule = () => {
-  $('gate-inputs').innerHTML = ruleNow().inputs.map(({ label, impediment }) =>
-    `<label><span>${t(label)}</span><select>${EVIDENCE.map(e =>
-      `<option value="${e.id}"${e.id === (impediment ? 'none' : 'for') ? ' selected' : ''}>${t(e.label)}</option>`).join('')}</select></label>`).join('');
-  renderGate();
+  const rule = RULES.find(r => r.id === $('rule').value);
+  const { inputs, result, note } = rule;
+  mount($('gate'), sceneOf(rule), { t, labels: inputs.map(i => i.label), say: x => {
+    const kind = answerOf(inputs, x);
+    const values = { result: t(result), reason: t(REASON[kind] ?? '').toLocaleLowerCase(lang) };
+    const answer = kind === 'permit' && isPresumed(inputs, x) ? t('{result}: yes, by default. No impediment is reported, so it is presumed absent (maxim 11).', values)
+      : kind === 'permit' ? t('{result}: yes.', values)
+      : kind === 'deny' ? t('{result}: no.', values)
+      : t('{result}: {reason}.', values);
+    return `${answer} ${t(note)}`;
+  } });
 };
 $('rule').innerHTML = RULES.map(r => `<option value="${r.id}">${t(r.label)}</option>`).join('');
 $('rule').addEventListener('change', renderRule);
-$('gate-inputs').addEventListener('change', renderGate);
 renderRule();
 
 // Test cases -----------------------------------------------------------------

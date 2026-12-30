@@ -256,9 +256,17 @@ A delegation names who gave it, what it covers and how far it can be delegated a
 
 Halaqa’s rules are designed as deontic circuits. Simple gates check the facts. What comes out is a verdict with five possible values, never a bare “allowed”. Flip the switches and follow the wires.
 
+### premise.circuit
+
+#### One premise, three wires, five lamps
+
 ### Why three wires
 
-With one wire, “refused”, “unknown” and “disputed” all look like zero. Your agent couldn’t tell whether to stop, ask for evidence or call a person. This circuit is [proved](https://github.com/larsbx/halaqa.io/blob/main/formal/ContextAlgebra.lean) to match the decision rule for any number of premises.
+With one wire, “refused”, “unknown” and “disputed” all look like zero. Your agent couldn’t tell whether to stop, ask for evidence or call a person. This circuit is [proved](https://github.com/larsbx/halaqa.io/blob/main/formal/ContextCircuits.lean) to match the decision rule, and so is the larger one for any number of premises.
+
+### rule.circuit
+
+#### A rule as a gate
 
 ### Impediments cross the wires
 

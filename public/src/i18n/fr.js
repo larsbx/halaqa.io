@@ -334,8 +334,8 @@ export default {
     'Que savez-vous de cette prémisse ?',
   'Why three wires':
     'Pourquoi trois fils',
-  'With one wire, “refused”, “unknown” and “disputed” all look like zero. Your agent couldn’t tell whether to stop, ask for evidence or call a person. This circuit is <0>proved</0> to match the decision rule for any number of premises.':
-    'Avec un seul fil, « refusé », « inconnu » et « contesté » ressemblent tous à zéro. Votre agent ne saurait pas s’il doit s’arrêter, demander des preuves ou appeler quelqu’un. Il est <0>démontré</0> que ce circuit correspond à la règle de décision, quel que soit le nombre de prémisses.',
+  'With one wire, “refused”, “unknown” and “disputed” all look like zero. Your agent couldn’t tell whether to stop, ask for evidence or call a person. This circuit is <0>proved</0> to match the decision rule, and so is the larger one for any number of premises.':
+    'Avec un seul fil, « refusé », « inconnu » et « contesté » ressemblent tous à zéro. Votre agent ne saurait pas s’il doit s’arrêter, demander des preuves ou appeler quelqu’un. Il est <0>démontré</0> que ce circuit correspond à la règle de décision, tout comme le circuit plus grand, quel que soit le nombre de prémisses.',
   'A rule as a gate':
     'Une règle sous forme de porte',
   'Rule':
@@ -768,6 +768,8 @@ export default {
     'Les empreintes nécessitent une connexion sécurisée (HTTPS).',
   'Something went wrong and you haven’t been signed up. Please try again.':
     'Une erreur est survenue et votre inscription n’a pas été enregistrée. Veuillez réessayer.',
+  'Play':
+    'Lancer',
   'by maxim 11':
     'par la maxime 11',
   'gate|Open':

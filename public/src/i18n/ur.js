@@ -334,8 +334,8 @@ export default {
     'آپ اس منطقی مقدمے کے بارے میں کیا جانتے ہیں؟',
   'Why three wires':
     'تین تار کیوں',
-  'With one wire, “refused”, “unknown” and “disputed” all look like zero. Your agent couldn’t tell whether to stop, ask for evidence or call a person. This circuit is <0>proved</0> to match the decision rule for any number of premises.':
-    'ایک ہی تار ہو تو ”انکار“، ”نامعلوم“ اور ”متنازع“ سب صفر دکھائی دیتے ہیں۔ آپ کا ایجنٹ یہ نہ جان پاتا کہ رک جائے، دلیل مانگے یا کسی انسان کو بلائے۔ یہ <0>ثابت ہو چکا</0> ہے کہ مقدمات کی تعداد جو بھی ہو، یہ سرکٹ فیصلے کے اصول کے عین مطابق ہے۔',
+  'With one wire, “refused”, “unknown” and “disputed” all look like zero. Your agent couldn’t tell whether to stop, ask for evidence or call a person. This circuit is <0>proved</0> to match the decision rule, and so is the larger one for any number of premises.':
+    'ایک ہی تار ہو تو ”انکار“، ”نامعلوم“ اور ”متنازع“ سب صفر دکھائی دیتے ہیں۔ آپ کا ایجنٹ یہ نہ جان پاتا کہ رک جائے، دلیل مانگے یا کسی انسان کو بلائے۔ یہ <0>ثابت ہو چکا</0> ہے کہ یہ سرکٹ فیصلے کے اصول کے عین مطابق ہے، اور مقدمات کی تعداد جو بھی ہو، بڑا سرکٹ بھی۔',
   'A rule as a gate':
     'اصول بطور گیٹ',
   'Rule':
@@ -768,6 +768,8 @@ export default {
     'فنگر پرنٹ کے لیے محفوظ (HTTPS) کنکشن درکار ہے۔',
   'Something went wrong and you haven’t been signed up. Please try again.':
     'کوئی خرابی پیش آئی اور آپ کا اندراج نہیں ہوا۔ براہِ کرم دوبارہ کوشش کریں۔',
+  'Play':
+    'چلائیں',
   'by maxim 11':
     'بموجب قاعدہ 11',
   'gate|Open':

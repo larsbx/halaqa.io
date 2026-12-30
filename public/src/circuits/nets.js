@@ -1,0 +1,11 @@
+// Generated from formal/ContextCircuits.lean by formal/circuits.sh. Do not edit.
+export default [
+  {"id":"premise","lamps":[["permit",6],["deny",7],["conflict",8],["unresolved",9],["out_of_scope",3]],"laws":["Wires.status","circuit_correct"],"net":[["in","0"],["in","1"],["in","2"],["not","0"],["not","1"],["not","2"],["and","0","1","5"],["and","0","4","2"],["and","0","1","2"],["and","0","4","5"]],"steps":3},
+  {"id":"verdict","lamps":[["permit",10],["deny",18],["conflict",19],["unresolved",20],["out_of_scope",14]],"laws":["resolve","circuit_correct","permit_iff"],"net":[["in","0"],["in","1"],["in","2"],["in","3"],["in","4"],["in","5"],["in","6"],["in","7"],["in","8"],["in","9"],["and","0","5"],["or","1","6"],["or","2","7"],["or","3","8"],["or","4","9"],["not","14"],["not","11"],["not","12"],["and","11","15"],["and","12","15","16"],["and","13","15","16","17"]],"steps":4},
+  {"id":"gate-2-1","lamps":[["open",12]],"laws":["gate","Wires.presume","gate_open_with_defaults"],"net":[["in","0"],["in","1"],["in","2"],["in","3"],["in","4"],["in","5"],["not","1"],["not","3"],["not","4"],["not","5"],["and","8","9"],["or","5","10"],["and","0","6","2","7","11","8"]],"steps":5},
+  {"id":"gate-2-0","lamps":[["open",6]],"laws":["gate","Wires.presume","gate_open_with_defaults"],"net":[["in","0"],["in","1"],["in","2"],["in","3"],["not","1"],["not","3"],["and","0","4","2","5"]],"steps":3},
+  {"id":"gate-1-1","lamps":[["open",9]],"laws":["gate","Wires.presume","gate_open_with_defaults"],"net":[["in","0"],["in","1"],["in","2"],["in","3"],["not","1"],["not","2"],["not","3"],["and","5","6"],["or","3","7"],["and","0","4","8","5"]],"steps":5},
+  {"id":"presumption","lamps":[["absent",7]],"laws":["Wires.presume","presumed_absent_iff","evidence_beats_default","unknown_impediment_blocks"],"net":[["in","0"],["in","1"],["in","2"],["not","0"],["not","1"],["and","3","4","2"],["or","1","5"],["and","6","3"]],"steps":5},
+  {"id":"pooling","lamps":[["pro",4],["con",5]],"laws":["Support.join","support_append"],"net":[["in","0"],["in","1"],["in","2"],["in","3"],["or","0","2"],["or","1","3"]],"steps":2},
+  {"id":"delegation","lamps":[["first",0],["second",3],["third",4]],"laws":["Authority","authority_narrows"],"net":[["in","0"],["in","1"],["in","2"],["and","0","1"],["and","3","2"]],"steps":3},
+];
