@@ -27,6 +27,8 @@ and records the scope of each proposed check.
 | 10 | What an agent or workflow produces is a candidate until the competent party accepts it | [Entry](entry.md) |
 | 11 | An effect is authorized, then durably committed, then executed, then receipted | [Obligations](../docs/obligations.md), P6 and P7 |
 | 12 | Software issues no ruling. It records who claimed what, and on what basis | [Decisions](../docs/decisions.md) |
+| 13 | What is established is followed; what is open is weighed, in consultation, by cited proofs; what neither settles is referred | [Consultation](consultation.md) |
+| 14 | Consultation can narrow what may be done, never widen it | [Consultation](consultation.md#laws) |
 
 ### Settle authority once
 

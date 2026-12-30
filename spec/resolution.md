@@ -117,7 +117,7 @@ are candidate circuit parts:
 | S1 invariance | output depends on one feature only | 58 | Carrying |
 | S4 closure | least set closed under a step | 2, 50, 53 | consequences of an accepted act |
 | S7 merge | one performance per class | 41 | duplicate requests |
-| S8 optimal | best option on one scale | 33 | not used; this design resolves single acts |
+| S8 optimal | best option on one scale | 33 | choosing among acts: [consultation](consultation.md) |
 
 Of these only S3 is in the algebra so far. The bank's gates are Boolean. Here
 an impediment is a premise with its two evidence wires crossed, so it can also
@@ -191,7 +191,8 @@ obstruction is reported before an open question.
 
 **Two differences to settle.** The boundary document wants exactly one verdict
 tag on an accepted record, while `C` here is a set. And its circuits rank paths
-of action by *mandūb* and *makrūh*; this design resolves single acts only.
+of action by *mandūb* and *makrūh*; here `resolve` answers for one act, and
+[consultation](consultation.md) chooses among several by proof, not yet by those two.
 
 **Commitment.** Only `Derived permit` can yield a certificate, and only if the
 circle's adopted normative condition is also met. Every other result blocks

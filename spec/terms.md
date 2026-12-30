@@ -14,6 +14,9 @@ Proposed and non-normative.
 | Finding | A reviewer's answer on one of the five conditions of a sound report. |
 | Standard | A source, value or test, fixed by the hash of its text. |
 | Judgement | Findings on a report or on one of its routes, naming the standards used. |
+| Course | What a circle may do next: follow a rule, choose among equals, or refer. |
+| Response | A member's cited reply about one option: concur, prefer another, or object. |
+| Concurrence | How many independent origins stand behind an option. Not authority. |
 | Qualifier | An issuer's signed claim about the status of an act on a report. Not a ruling. |
 
 Two words have a second sense here. A protocol *gate* is a rule's conditions and
