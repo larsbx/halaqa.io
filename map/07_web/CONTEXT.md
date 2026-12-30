@@ -25,6 +25,7 @@ One card per concept, copied from [the template](../_templates/concept.md). A ca
 | W7 Duties | Reviews assigned and discharged as a charter says | [duty](../05_action/duty.md) | Q6, Q12 |
 | W8 Agents | Finding, checking and citing through MCP | [MCP adapter](../06_exchange/mcp-adapter.md) | Q14 |
 
+The [individual report experiment](../../spec/web/report-auth.md) tests W3 offline with synthetic keys.
 The questions are in [decisions](../../docs/decisions.md#open).
 
 ## Where this must follow the design
