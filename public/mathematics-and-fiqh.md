@@ -131,7 +131,7 @@ The fixtures qualify one agent, reject a repeated agent in a pair, and build a f
 
 #### Charter-scoped approval for *taʿayyun*
 
-A charter can carry issuer standing and approval for using factual evidence to a refinement within its scope. Stable uniqueness supports conversion between communal and generic discharge evidence. [Scoped evidence in Lean](https://github.com/larsbx/halaqa.io/blob/main/formal/HanbaliCwFScopedRulings.lean)
+A charter can carry issuer standing and approval for using factual evidence to a refinement within its scope. Stable uniqueness supports conversion between communal and generic discharge evidence. Issuer standing and approval are premises of the modeled ruling. In the Fin 1 check with one qualified agent, communal performance evidence survives the round trip through individual performance evidence. [Scoped evidence in Lean](https://github.com/larsbx/halaqa.io/blob/main/formal/HanbaliCwFScopedRulings.lean) · [Fin 1 round-trip proof](https://github.com/larsbx/halaqa.io/blob/0db63b18edded6c89a2e1e79897141341d68a0ea/formal/HanbaliCwFWitnessDesignationSetCases.lean#L104)
 
 #### Issuer standing and scoped authority rulings
 
@@ -139,7 +139,7 @@ An issuer and governing rule establish a personal duty for a specific bearer and
 
 #### Communal and personal release
 
-Communal and personal release are tracked separately. In the finite-set check, agent 0 discharges the communal duty while agent 1 still owes personal performance. The temporal model preserves recorded releases through later transitions. [Finite-set checks](https://github.com/larsbx/halaqa.io/blob/main/formal/HanbaliCwFWitnessObligationsCases.lean) · [Temporal duty model](https://github.com/larsbx/halaqa.io/blob/main/formal/CrossCircleDuties.lean)
+Communal and personal release are tracked separately. In the Fin 3 check, agent 0 discharges the communal duty while agent 1 still owes personal performance. The temporal model preserves recorded releases through later transitions. [Fin 3 executive-order counterexample](https://github.com/larsbx/halaqa.io/blob/f1d0fe6f09e10ef4743bee161a6173021be917af/formal/HanbaliCwFWitnessObligationsCases.lean#L98) · [Temporal duty model](https://github.com/larsbx/halaqa.io/blob/main/formal/CrossCircleDuties.lean)
 
 ### Stipulations and defaults
 

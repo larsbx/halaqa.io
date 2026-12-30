@@ -25,9 +25,9 @@
       "title": "Mathematics and Fiqh",
       "description": "A Halaqa research draft comparing type theory, category theory, sheaves, and institutions with practices in Islamic legal scholarship.",
       "url": "https://halaqa.io/mathematics-and-fiqh.html",
-      "sha256": "861958bd3751223853d71d5f4e9c75c63510e9a939dd8dda5ffe0100df477e69",
+      "sha256": "1e10b11c2e77c785b78942162ac1a2356b9fd86b3eea78e3d74c4470762b597f",
       "markdown": "https://halaqa.io/mathematics-and-fiqh.md",
-      "markdownSha256": "e669528b19e1286043fdf464557ee06c6b3ebb1ba2fd1690d77859001dc960bc"
+      "markdownSha256": "be6950f5a8631058151804fa2975419384c0853bef80decad7742fe76441e0d8"
     },
     {
       "title": "Protocol Verification",
@@ -278,7 +278,7 @@
       ]
     },
     {
-      "id": "sha256:b60531e6c66038ef9beed6bf0e7961b6727f383a6f0bbcfcd389f1705ed9d56c",
+      "id": "sha256:ae4683c458ffd99994420af8c6952d69868e95572f32aff1e877ea1aa8e7ffa2",
       "claimId": "sha256:91f976bdc9918ae80a2cb35400a80a321c86b476b9ba99e62918118d3c2905ed",
       "claim": {
         "scope": "Individual mode of the scoped duty model. Release requires a direct performance for that bearer.",
@@ -286,7 +286,7 @@
       },
       "source": {
         "url": "https://halaqa.io/mathematics-and-fiqh.html#claim-release",
-        "sha256": "861958bd3751223853d71d5f4e9c75c63510e9a939dd8dda5ffe0100df477e69",
+        "sha256": "1e10b11c2e77c785b78942162ac1a2356b9fd86b3eea78e3d74c4470762b597f",
         "language": "en"
       },
       "evidence": [
