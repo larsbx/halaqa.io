@@ -35,6 +35,13 @@ class Consultation(unittest.TestCase):
             kept = c.record(self.inquiry, case["reports"], case["responses"], "restart")["dissent"]
             self.assertEqual(kept, [r for r in case["responses"] if r["stance"] != "concur"])
 
+    def test_sources_are_the_rules_followed(self):
+        case = self.cases[0]
+        unshown = {"option": "roll-back", "conditions": ["never-shown"], "impediments": [], "source": "runbook-2"}
+        inquiry = {**self.inquiry, "rules": [*self.inquiry["rules"], unshown]}
+        for option, sources in (("roll-back", ["runbook-1"]), ("restart", [])):
+            self.assertEqual(c.record(inquiry, case["reports"], [], option)["sources"], sources)
+
 
 def small(with_rule, strong_first):
     """The inquiry that `table` in formal/ConsultationCases.lean enumerates."""

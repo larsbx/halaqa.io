@@ -70,6 +70,8 @@ example : (course incident [onCall, replica] [preferFailOver]).allows .failOver 
 -- Members 0 and 2 share an origin, so their two voices count once.
 example : concurrence incident (· % 2) [0, 1] .restart
     [agree, { agree with member := 2 }] = 1 := by decide
+-- Asking one origin twice does not double its voice.
+example : concurrence incident (· % 2) [0, 0] .restart [agree] = 1 := by decide
 
 /-! ## Enumeration, for the reference code -/
 

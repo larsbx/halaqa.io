@@ -317,22 +317,28 @@ def standsBehind (q : Inquiry M O R) (o : O) (r : Response M O R) : Bool :=
 
 variable {G : Type} [DecidableEq G]
 
-/-- How many of the independent origins asked have someone standing behind `o`. -/
+/-- The independent origins asked that have someone standing behind `o`. An
+origin asked more than once is still one origin. -/
+def backers (q : Inquiry M O R) (origin : M → G) (asked : List G) (o : O)
+    (rs : List (Response M O R)) : List G :=
+  asked.eraseDups.filter fun g =>
+    rs.any fun r => decide (origin r.member = g) && standsBehind q o r
+
 def concurrence (q : Inquiry M O R) (origin : M → G) (asked : List G) (o : O)
     (rs : List (Response M O R)) : Nat :=
-  (asked.filter fun g => rs.any fun r => decide (origin r.member = g) && standsBehind q o r).length
+  (backers q origin asked o rs).length
 
 /-- L10. Silence is never counted as assent. -/
 theorem silence_is_not_assent (q : Inquiry M O R) (origin : M → G) (asked : List G) (o : O) :
     concurrence q origin asked o [] = 0 := by
-  simp [concurrence]
+  simp [concurrence, backers]
 
 /-- L11. A second voice of one origin adds nothing. -/
 theorem same_origin_counts_once (q : Inquiry M O R) (origin : M → G) (asked : List G) (o : O)
     {r r' : Response M O R} {rs : List (Response M O R)} (hr : r ∈ rs)
     (hb : standsBehind q o r = true) (hg : origin r'.member = origin r.member) :
     concurrence q origin asked o (r' :: rs) = concurrence q origin asked o rs := by
-  unfold concurrence
+  unfold concurrence backers
   congr 1
   apply List.filter_congr
   intro g _
@@ -344,6 +350,19 @@ theorem same_origin_counts_once (q : Inquiry M O R) (origin : M → G) (asked : 
     · exact ⟨r, hr, hg.symm.trans h, hb⟩
     · exact h
   · exact .inr
+
+theorem eraseDups_nodup : ∀ (n : Nat) (gs : List G), gs.length ≤ n → gs.eraseDups.Nodup
+  | _, [], _ => by simp
+  | n + 1, g :: gs, h => by
+    rw [List.eraseDups_cons, List.nodup_cons]
+    have shorter : (gs.filter fun b => !b == g).length ≤ n :=
+      Nat.le_trans (List.length_filter_le _ _) (by simpa using h)
+    exact ⟨by simp [List.mem_eraseDups], eraseDups_nodup n _ shorter⟩
+
+/-- L11, for asking. Concurrence counts distinct origins, however often each was asked. -/
+theorem backers_are_distinct (q : Inquiry M O R) (origin : M → G) (asked : List G) (o : O)
+    (rs : List (Response M O R)) : (backers q origin asked o rs).Nodup :=
+  (eraseDups_nodup _ asked (Nat.le_refl _)).filter _
 
 /-- The circle stands behind doing `o`. Following needs no one's concurrence. -/
 def Accepted (q : Inquiry M O R) (base : List (Report R)) (origin : M → G) (asked : List G)

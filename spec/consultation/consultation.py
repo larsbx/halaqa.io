@@ -30,6 +30,14 @@ def applies(rule, reports):
     return bool(rule["conditions"] or rule["impediments"]) and shown and clear
 
 
+def live(inquiry, reports):
+    """The established rules that apply here and whose act may be done."""
+    return [
+        rule for rule in inquiry["rules"]
+        if applies(rule, reports) and permitted(inquiry, reports, rule["option"])
+    ]
+
+
 def counts(inquiry, response):
     return response["member"] in inquiry["members"] and (
         response["stance"] == "concur" or bool(response["grounds"])
@@ -49,12 +57,9 @@ def outweighs(inquiry, heard, a, b):
 
 def course(inquiry, reports, responses):
     """{"follow": option}, {"choose": options} or {"refer": reasons}."""
-    live = {
-        rule["option"] for rule in inquiry["rules"]
-        if applies(rule, reports) and permitted(inquiry, reports, rule["option"])
-    }
-    if len(live) == 1:
-        return {"follow": live.pop()}
+    named = {rule["option"] for rule in live(inquiry, reports)}
+    if len(named) == 1:
+        return {"follow": named.pop()}
     heard = [r for r in responses if counts(inquiry, r)]
     pooled = reports + [[r["requirement"], False] for r in heard if r["stance"] == "object"]
     offered = [o for o in inquiry["options"] if inquiry["options"][o].get("offered", True)]
@@ -89,7 +94,7 @@ def record(inquiry, reports, responses, option):
     return {
         "option": option,
         "course": chosen,
-        "sources": sorted({r["source"] for r in inquiry["rules"] if r["option"] == option and "follow" in chosen}),
+        "sources": sorted({r["source"] for r in live(inquiry, reports)}) if chosen.get("follow") == option else [],
         "reports": reports,
         "responses": responses,
         "dissent": [r for r in responses if r["stance"] != "concur"],

@@ -116,7 +116,7 @@ Theorems in [`Consultation.lean`](../formal/Consultation.lean), about this model
 | The same responses give the same course, in any order and however often repeated | `same_responses_same_course` |
 | Whatever may be chosen has the strongest proof among the acceptable options | `choice_is_among_strongest` |
 | Merging records loses no disagreement | `dissent_is_kept` |
-| Silence is not assent, and one origin counts once | `silence_is_not_assent`, `same_origin_counts_once` |
+| Silence is not assent, and one origin counts once | `silence_is_not_assent`, `same_origin_counts_once`, `backers_are_distinct` |
 | Concurrence is not authority | `concurrence_is_not_authority` |
 | Doubt in the answer is bounded by doubt in its premises | `expectation_bound` |
 
