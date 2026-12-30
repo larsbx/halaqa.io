@@ -31,13 +31,13 @@ binds.
 | C1 Circuit agreement | The circuit in [resolution](../spec/resolution.md#circuit-form) equals `resolve` for every nonempty finite `Req` | `circuit_correct` | proved for the model |
 | C2 No collapse | No gate output is used as a verdict; every Boolean projection names the verdict it views | source fixtures for the collapse boundary | not represented |
 | C3 Gluing | `Conflict` over issuers is returned iff an obstruction exists, and `D` contains it | `agree_iff_no_clash`, for single verdicts; `no_glue_iff_obstruction`, `iglues_iff` | single verdicts proved for the model; `D` not represented |
-| M1 Qualifier integrity | If a report's signature verifies, its content and `qualifiers₀` are exactly what the author signed | signature assumption needed | not represented |
+| M1 Qualifier integrity | If a report's signature verifies, its content and `qualifiers₀` are exactly what the author signed | `origin_binding` in [W3](../spec/web/report-auth.md) | conditional on signature soundness and faithful encoding, host open |
 | M2 *Isnād* well-formed | In an `Isnad`, each narration after the first has as `from` the previous `by`, and the last `by` is whoever conveyed it | none | not represented |
 | M3 Convergence | Nodes with the same records and the same context resolve every act identically | `same_reports_same_answer` | proved for the model; no report format yet |
 | M4 Relay discipline | A conforming node forwards only on `Derived permit` for `relay` | P1 | not represented |
 | M5 No false corroboration | Repeating a route, or adding duplicate copies, never changes a premise's status. A new route can, by its own findings | `repetition_adds_nothing`, for exact duplicates | duplicates proved for the model; routes not represented |
 | V1 Verification first | A report has a status only if some route meets the three conditions asked of a route and the report meets the other two, and a copy whose signature fails gets none | `permit_iff` once verification is stated as an instance; the site's example tests it | not represented |
-| V2 Separation | Authentication alone never changes a finding or a proof, and neither a sound *isnād* nor a proof authenticates a sender | none | not represented |
+| V2 Separation | Authentication alone never changes a finding or a proof, and neither a sound *isnād* nor a proof authenticates a sender | `review_unchanged`, `review_cannot_authenticate`, `answer_unchanged` | [W3 observation model](../spec/web/report-auth.md) only, host open |
 | V3 Fixed standards | A judgement names every standard it used, and equal ids mean equal text | collision-resistance assumption needed | not represented |
 | V4 Standards bind | No term a circle adds yields `permit` for an act its standards forbid | none | not represented |
 | V5 Routes judged separately | A report is rejected only for its own *shudhūdh* or *ʿilla*, never for its routes; one sound route suffices whatever the others show; conditions met on different routes are never combined ([report](../spec/report.md#verification)) | none; the site's example tests it | not represented |
