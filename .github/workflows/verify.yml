@@ -15,6 +15,7 @@ jobs:
       - run: npx wrangler deploy --dry-run
       - run: python3 spec/federation/check.py
       - run: python3 spec/web/w3/test_publisher.py
+      - run: python3 spec/web/test_sync.py
       - run: python3 spec/intake/test_intake.py
       - run: python3 spec/consultation/test_consultation.py
       - run: python3 -m unittest discover -s formal/interop -p 'test_*.py'
@@ -45,6 +46,8 @@ jobs:
           done
           "$RUNNER_TEMP/$LEAN/bin/lean" -DwarningAsError=true --run spec/web/w3/Replay.lean |
             python3 spec/web/w3/compare.py
+          "$RUNNER_TEMP/$LEAN/bin/lean" -DwarningAsError=true --run spec/web/SyncReplay.lean |
+            python3 spec/web/compare_sync.py
           "$RUNNER_TEMP/$LEAN/bin/lean" -DwarningAsError=true --run formal/ObjectiveIntakeCases.lean |
             python3 spec/intake/test_intake.py --lean-cases
           "$RUNNER_TEMP/$LEAN/bin/lean" -DwarningAsError=true --run formal/ConsultationCases.lean |
