@@ -60,6 +60,32 @@ def replay():
         host.close()
 
 
+def edge_replays():
+    groups = [
+        [("early", 1219, ["start", "replace", "stop"], None), ("due", 1220, [], "stop"),
+         ("clockAfterWithdrawal", 1219, [], None)],
+        [("forkBeyondGap", 1220, ["replace", "other"], None), ("forkFilled", 1221, ["start"], None)],
+        [("unseenHead", 1220, ["start"], "stop"), ("matched", 1220, [], "start"),
+         ("noW5", 1220, [], None), ("lostGrant", 1220, [], None)],
+        [("empty", 1200, [], None), ("anchorOnly", 1200, [], "anchor"),
+         ("permuted", 1220, ["stop", "start", "replace", "start"], "stop")],
+        [("clockHigh", 1230, ["start"], None), ("clockEarly", 1205, ["replace"], None)],
+        [("invalidParent", 1220, ["start", "wrongParent"], None), ("lostFork", 1220, [], None)],
+    ]
+    for group in groups:
+        host, db = reports(), c.Journal(":memory:", scope, root)
+        try:
+            for name, now, names, head in group:
+                db.receive(wire[n] for n in names)
+                p = replace(policy(), grants=()) if name in ("lostGrant", "lostFork") else policy()
+                local = fixture.reader(sec=now, ms=1000*now) if name == "noW5" else reader(now)
+                advertised = root if head == "anchor" else tag(head) if head else None
+                yield name, db.assess(p, host, local, advertised=advertised)
+        finally:
+            db.close()
+            host.close()
+
+
 class Checkpoint(unittest.TestCase):
     def setUp(self):
         self.store = reports()
@@ -69,6 +95,30 @@ class Checkpoint(unittest.TestCase):
         j = c.Journal(path, stream, root)
         self.addCleanup(j.close)
         return j
+
+    def test_reader_regressions(self):
+        cases = dict(edge_replays())
+        early = cases["early"]
+        self.assertEqual((early.status, early.floor.height, early.floor.tag, early.listed),
+                         ("future", 2, tag("replace"), {b}))
+        self.assertEqual(early.pending, {tag("stop")})
+        self.assertEqual(cases["due"].retired, {a:b, b:None})
+        retained = cases["clockAfterWithdrawal"]
+        self.assertEqual((retained.status, retained.floor.height, retained.retired),
+                         ("rollback", 3, {a:b, b:None}))
+        self.assertEqual(cases["anchorOnly"].status, "unknownHead")
+        self.assertEqual(cases["invalidParent"].status, "fork")
+        self.assertEqual(cases["lostFork"].status, "fork")
+        for name in ("forkBeyondGap", "forkFilled"):
+            self.assertEqual(cases[name].status, "fork")
+            self.assertEqual(cases[name].conflicts, {tag("replace"), tag("other")})
+        self.assertEqual(cases["unseenHead"].status, "unknownHead")
+        self.assertEqual(cases["matched"].candidates, {a})
+        self.assertEqual(cases["lostGrant"].status, "unrecognised")
+        self.assertEqual(cases["clockEarly"].floor.height, 1)
+        for name, view in cases.items():
+            if name != "matched":
+                self.assertFalse(view.candidates, name)
 
     def test_boundary_and_no_refresh_by_retry(self):
         j = self.journal()
