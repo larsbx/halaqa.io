@@ -128,7 +128,14 @@ SQLite stores exact packets and reader-local memory. The reader's floor
 includes stream and anchor, highest clock, committed height and tag, observed
 tags and denied keys. Ordinary replay uses the retained database. A trusted
 external copy of this reader's floor can also be passed as `witness`.
-Restoring an older database below it fails the check, including when only
+The witness tag must be on the committed branch at the witnessed height,
+even if competing tags are also present. Recovery follows parents from
+the stored head through previously observed bodies to the anchor and
+replays their events. It checks the stored clock against the last issuance.
+Only then can newly recognised bodies advance the journal. An existing
+journal with missing tables or a missing memory row fails to open.
+
+Restoring an older database below the witness fails the check, including when only
 a pending tag or denial has been lost. Reconcile missing evidence and
 restore the trusted local context before using the result. Exchanging a
 peer's floor would import its trust decisions.
@@ -197,19 +204,75 @@ at 1220 leaves the committed height at 2. Competing height-2 bodies trigger
 a fork even when height 1 is missing. The anchor alone supplies no signed
 head. A structural fork still takes priority over lost support, and a
 reversed clock retains an already committed withdrawal for audit.
-These are finite comparisons. The
-typed model does not prove correspondence of cryptography,
-parsers, SQLite transactions or arbitrary network runs.
+These are finite comparisons.
+
+### Checked transactions
+
+The [Python adapter](check_time.py) runs a local [Lean checker](CheckTime.lean).
+Pass a live checker to each journal whose writes need validation.
+
+```python
+from check_time import LeanChecker
+from checkpoint import Journal
+
+with LeanChecker() as checker:
+    journal = Journal(path, scope, anchor, checker=checker)
+    try:
+        journal.receive(packets)
+        result = journal.assess(policy, store, reader, witness=previous)
+    finally:
+        journal.close()
+```
+
+The standalone Python mode remains available without Lean. In checked
+mode the same SQLite transaction supplies the pre-state and the proposed
+rows read back after the writes. A mismatch or checker failure aborts that
+transaction. Local denials commit separately before W5 assessment so a W5
+failure cannot undo them. The external witness is checked against that
+updated local floor. A refusal during branch recovery must also agree with
+Lean. Validation of packet bytes and input types precedes this comparison.
+
+The checker receives decoded bodies with each signing key, scoped grants,
+the stored denials, current W5 visibility, time, optional advertisement
+and the two floors. It recomputes support per copy and runs the W6 reader.
+It compares status, every floor field, the listed reports, withdrawals,
+replacement targets, candidates, pending tags and conflicts. It reopens
+the proposed state with the old floor as witness. Lists representing sets
+are compared by membership. The JSON between the two local processes is
+private to this test and supplies no protocol wire decision.
+
+| Claim | Lean proof |
+|---|---|
+| Walking parent tags succeeds exactly for a branch from the anchor. Recovery checks a legal historical replay and the witness. | [`walk_iff`, `restore_iff`, `witness_ancestor`](../../formal/WebTimeRecovery.lean) |
+| A checked result matches every typed projection field. For each report its candidate bit holds exactly under `ReadyStar`. A recovery refusal matches failed restoration. | [`check_iff`, `checked_candidates`, `refused_iff`](../../formal/WebTimeRecovery.lean) |
+| Restart recovers the committed branch followed by a legal suffix. All earlier retirements persist. | [`checked_restart`](../../formal/WebTimeRecovery.lean), [`checked_extension`, `checked_retirement`](../../formal/WebTimeTrace.lean) |
+| Each delivery unions exact packets and preserves local memory. A full round of missing packets equalises inventories. A clean extension of inventory preserves the recovered prior. | [`delivery_iff`, `repair`, `replay_same_copies`](../../formal/WebTimeRecovery.lean), [`partition_round`, `restore_after_delivery`](../../formal/WebTimeTrace.lean) |
+
+A round consists of two independent commits. If interrupted, either side
+can retry. Equal inventories can still yield different outcomes under
+different grants, W5 visibility, clocks or earlier commitments.
+[Transaction tests](test_time_recovery.py) exercise a killed writer, a
+restored backup, a lower witness on a different branch, missing evidence,
+one-sided delivery, restart and retry. Negative controls alter SQL writes
+and proposed results.
+
+The proof applies to typed inputs and accepted transitions. Trust remains
+in the Python decoder, signature checks, W5 projection, local encoding,
+Lean runtime, SQLite and independent witness storage. The tests exercise
+these boundaries without proving universal Python semantics, physical
+durability, permission to transmit or network liveness. Q14 and Q17 stay
+open.
 
 Run from the repository root with the [W5 prerequisites](sync.md).
 
 ```sh
 set -eo pipefail
 export LEAN_PATH="$(mktemp -d)"
-for m in ContextAlgebra Entry WebPublisher WebReportAuth WebSync WebTime WebTimeReader; do
+for m in ContextAlgebra Entry WebPublisher WebReportAuth WebSync WebTime WebTimeReader WebTimeRecovery WebTimeTrace; do
   lean -DwarningAsError=true -o "$LEAN_PATH/$m.olean" "formal/$m.lean"
 done
 python3 spec/web/test_checkpoint.py
+python3 spec/web/test_time_recovery.py
 lean -DwarningAsError=true --run spec/web/TimeReplay.lean | python3 spec/web/compare_time.py
 ```
 

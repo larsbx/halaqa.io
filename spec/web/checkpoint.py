@@ -153,26 +153,33 @@ def _validate(policy, stream, now):
 
 class Journal:
     """Append-only evidence. The local clock, observed tags and denials never travel."""
-    def __init__(self, path, scope, anchor):
+    def __init__(self, path, scope, anchor, *, checker=None):
+        self.checker = checker
         self.stream = stream_id(scope)
         self.scope = dict(scope)
         require(digest(anchor), "anchor")
         self.anchor = anchor
         self.db = sqlite3.connect(path)
-        self.db.executescript("""
-          CREATE TABLE IF NOT EXISTS evidence(wire BLOB PRIMARY KEY);
-          CREATE TABLE IF NOT EXISTS memory(
-            id INTEGER PRIMARY KEY CHECK(id=1), stream TEXT, anchor TEXT,
-            clock INTEGER, height INTEGER, tag TEXT);
-          CREATE TABLE IF NOT EXISTS seen(tag TEXT PRIMARY KEY);
-          CREATE TABLE IF NOT EXISTS denied(pub TEXT PRIMARY KEY);
-        """)
-        with self.db:
-            self.db.execute("INSERT OR IGNORE INTO memory VALUES(1,?,?,0,0,?)",
-                            (self.stream, anchor, anchor))
-        if self.db.execute("SELECT stream,anchor FROM memory").fetchone() != (self.stream, anchor):
+        try:
+            with self.db:
+                self.db.execute("BEGIN IMMEDIATE")
+                tables = {r[0] for r in self.db.execute(
+                    "SELECT name FROM sqlite_master WHERE type='table'")}
+                if not tables:
+                    self.db.execute("CREATE TABLE evidence(wire BLOB PRIMARY KEY)")
+                    self.db.execute("""CREATE TABLE memory(
+                        id INTEGER PRIMARY KEY CHECK(id=1), stream TEXT, anchor TEXT,
+                        clock INTEGER, height INTEGER, tag TEXT)""")
+                    self.db.execute("CREATE TABLE seen(tag TEXT PRIMARY KEY)")
+                    self.db.execute("CREATE TABLE denied(pub TEXT PRIMARY KEY)")
+                    self.db.execute("INSERT INTO memory VALUES(1,?,?,0,0,?)",
+                                    (self.stream, anchor, anchor))
+                else:
+                    require({"memory", "evidence", "seen", "denied"} <= tables, "incomplete journal")
+                self._floor()
+        except BaseException:
             self.db.close()
-            raise w.Refused("wrong journal")
+            raise
 
     def close(self):
         self.db.close()
@@ -183,15 +190,25 @@ class Journal:
     def receive(self, wires):
         with self.db:
             self.db.execute("BEGIN IMMEDIATE")
+            if self.checker is not None:
+                before, old, batch = self._floor(), self.inventory(), []
             for n, wire in enumerate(wires):
                 require(n < MAX_RECORDS, "batch")
                 decode(wire, self.scope)
+                if self.checker is not None:
+                    batch.append(wire)
                 self.db.execute("INSERT OR IGNORE INTO evidence VALUES(?)", (wire,))
             require(self.db.execute("SELECT count(*) FROM evidence").fetchone()[0] <= MAX_RECORDS,
                     "capacity")
+            if self.checker is not None:
+                self.checker.deliver(before, self._floor(), old, batch, self.inventory())
 
     def _floor(self):
         row = self.db.execute("SELECT stream,anchor,clock,height,tag FROM memory").fetchone()
+        require(row is not None, "missing floor")
+        require(row[:2] == (self.stream, self.anchor), "wrong journal")
+        require(w.number(row[2]) and w.number(row[3]) and row[3] <= MAX_RECORDS
+                and digest(row[4]), "invalid floor")
         return Floor(*row, frozenset(r[0] for r in self.db.execute("SELECT tag FROM seen")),
                      frozenset(r[0] for r in self.db.execute("SELECT pub FROM denied")))
 
@@ -208,33 +225,73 @@ class Journal:
         require(advertised is None or digest(advertised), "advertised")
         # Persist learnt denials even when another verifier is unavailable.
         with self.db:
+            self.db.execute("BEGIN IMMEDIATE")
+            before = self._floor()
+            if self.checker is not None:
+                packets = self.inventory()
             self.db.executemany("INSERT OR IGNORE INTO denied VALUES(?)",
                                 ((key,) for key in policy.revoked))
+            if self.checker is not None:
+                require(self.inventory() == packets, "journal changed")
+                self.checker.deny(before, policy.revoked, self._floor())
         view = store.assess(reader)
         with self.db:
             self.db.execute("BEGIN IMMEDIATE")
             old = self._floor()
-            if witness is not None:
-                require((witness.stream, witness.anchor) == (old.stream, old.anchor)
-                        and witness.clock <= old.clock and witness.height <= old.height
-                        and witness.observed <= old.observed and witness.revoked <= old.revoked
-                        and (witness.height < old.height or witness.tag == old.tag),
-                        "storage rollback")
-            return self._project(policy, view, old, now.value, advertised, witness)
+            inventory = self.inventory()
+            require(len(inventory) <= MAX_RECORDS, "capacity")
+            copies = [decode(wire, self.scope) for wire in inventory]
+            visible = {r.identity for r in view.visible if in_scope(self.scope, r)}
+            inputs = self.scope, old, witness, copies, policy, now.value, advertised, visible
+            known = {}
+            try:
+                for tag, b, _ in copies:
+                    require(tag != self.anchor and (tag not in known or known[tag] == b),
+                            "ambiguous checkpoint identity")
+                    known[tag] = b
+                history = self._recover(old, known, witness)
+            except w.Refused:
+                if self.checker is not None:
+                    self.checker.read(*inputs, None)
+                raise
+            result = self._project(policy, visible, old, now.value, advertised, copies, known, history)
+            require(result.floor == self._floor() and self.inventory() == inventory, "journal changed")
+            if self.checker is not None:
+                self.checker.read(*inputs, result)
+            return result
 
-    def _project(self, policy, view, old, now, advertised, witness):
-        known, accepted, conflicts = {}, set(), set()
-        for wire in self.inventory():
-            tag, b, pub = decode(wire, self.scope)
-            # Keep both envelopes but never choose an ambiguous body by iteration order.
-            require(tag not in known or known[tag] == b, "ambiguous checkpoint identity")
-            known[tag] = b
+    def _recover(self, old, known, witness):
+        # Rebuild exclusively from previously observed evidence. A new grant
+        # must not silently repair lost history before we validate the witness.
+        require(old.observed <= known.keys(), "lost evidence")
+        cursor, history = old.tag, []
+        for level in range(old.height, 0, -1):
+            require(cursor in old.observed and known[cursor]["height"] == level, "lost prefix")
+            history.append(cursor)
+            cursor = known[cursor]["parent"]
+        require(cursor == self.anchor, "lost anchor")
+        chain = [self.anchor, *reversed(history)]
+        if witness is not None:
+            require((witness.stream, witness.anchor) == (old.stream, old.anchor)
+                    and witness.clock <= old.clock and 0 <= witness.height <= old.height
+                    and witness.observed <= old.observed and witness.revoked <= old.revoked
+                    and chain[witness.height] == witness.tag, "storage rollback")
+        listed, retired, issued = set(), {}, 0
+        for tag in chain[1:]:
+            b = known[tag]
+            require(issued <= b["issued"] <= old.clock
+                    and _event(self.scope, b["event"], listed, retired), "lost history")
+            issued = b["issued"]
+        return listed, retired, chain
+
+    def _project(self, policy, visible, old, now, advertised, copies, known, history):
+        accepted, conflicts = set(), set()
+        for tag, b, pub in copies:
             if pub not in old.revoked and any(
                     g.public == pub and g.first <= b["height"] <= g.last
                     and b["event"]["kind"] in g.actions for g in policy.grants):
                 accepted.add(tag)
         seen = old.observed | accepted
-        require(seen <= known.keys(), "lost evidence")
         by_height = {}
         for tag in seen:
             by_height.setdefault(known[tag]["height"], set()).add(tag)
@@ -269,9 +326,6 @@ class Journal:
             issued, expires = b["issued"], b["expires"]
             status = "fresh" if now < min(expires, issued + policy.max_age.value) else "stale"
 
-        for prior in (old, witness):
-            if prior and prior.height < len(chain) and chain[prior.height] != prior.tag:
-                conflicts.update((prior.tag, chain[prior.height]))
         # Never lower the committed head. An earlier fork may shorten the
         # unambiguous prefix, so projections remain held for review.
         if conflicts:
@@ -289,19 +343,9 @@ class Journal:
         if conflicts or seen - accepted or len(chain) - 1 < old.height:
             # Preserve the prior ledger as history only. A newly discovered
             # earlier fork or reversed clock cannot revive a retired report.
-            listed, retired, history = set(), {}, []
-            cursor = old.tag
-            for level in range(old.height, 0, -1):
-                require(cursor in seen and known[cursor]["height"] == level, "lost prefix")
-                history.append(cursor)
-                cursor = known[cursor]["parent"]
-            require(cursor == self.anchor, "lost anchor")
-            chain = [self.anchor, *reversed(history)]
-            for tag in chain[1:]:
-                require(_event(self.scope, known[tag]["event"], listed, retired), "lost history")
+            listed, retired, chain = history
         self.db.execute("UPDATE memory SET clock=?,height=?,tag=? WHERE id=1",
                         (max(now, old.clock), height, head))
-        visible = {r.identity for r in view.visible if in_scope(self.scope, r)}
         candidates = listed & visible if status == "fresh" else set()
         return Observation(status, self._floor(), frozenset(listed), retired,
                            frozenset(candidates), frozenset(seen - set(chain)), frozenset(conflicts))

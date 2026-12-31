@@ -44,9 +44,9 @@ def reports():
     return store
 
 
-def replay():
+def replay(checker=None):
     """The compared rows include both old and successor lifecycle states."""
-    host, db = reports(), c.Journal(":memory:", scope, root)
+    host, db = reports(), c.Journal(":memory:", scope, root, checker=checker)
     try:
         for label, now, names, head in [
             ("start", 1200, ["start"], None), ("partition", 1229, [], None),
@@ -60,7 +60,7 @@ def replay():
         host.close()
 
 
-def edge_replays():
+def edge_replays(checker=None):
     groups = [
         [("early", 1219, ["start", "replace", "stop"], None), ("due", 1220, [], "stop"),
          ("clockAfterWithdrawal", 1219, [], None)],
@@ -73,7 +73,7 @@ def edge_replays():
         [("invalidParent", 1220, ["start", "wrongParent"], None), ("lostFork", 1220, [], None)],
     ]
     for group in groups:
-        host, db = reports(), c.Journal(":memory:", scope, root)
+        host, db = reports(), c.Journal(":memory:", scope, root, checker=checker)
         try:
             for name, now, names, head in group:
                 db.receive(wire[n] for n in names)
@@ -87,17 +87,19 @@ def edge_replays():
 
 
 class Checkpoint(unittest.TestCase):
+    checker = None
+
     def setUp(self):
         self.store = reports()
         self.addCleanup(self.store.close)
 
     def journal(self, path=":memory:", stream=scope):
-        j = c.Journal(path, stream, root)
+        j = c.Journal(path, stream, root, checker=self.checker)
         self.addCleanup(j.close)
         return j
 
     def test_reader_regressions(self):
-        cases = dict(edge_replays())
+        cases = dict(edge_replays(self.checker))
         early = cases["early"]
         self.assertEqual((early.status, early.floor.height, early.floor.tag, early.listed),
                          ("future", 2, tag("replace"), {b}))
