@@ -61,7 +61,7 @@ charter empowers; *Sharīʿah authority* is a qualified, authorized scholar;
 | Q17 | Who may vouch for whose key it is? | Governance |
 | Q18 | Which sources, values and tests are a circle's standards? | Governance and Sharīʿah authority |
 | Q19 | Which behavioral specification and verification toolchain should Halaqa adopt after the comparative evaluation? | Owner, after reviewing [ADR 0001](adr/0001-protocol-verification.md) |
-| Q20 | Are the three levels a sound comparison, when may an agent follow without weighing, and does judging that a case falls under a rule need more than checked conditions? | Sharīʿah authority |
+| Q20 | Are the three levels a sound comparison, when may an agent follow without weighing, does judging that a case falls under a rule need more than checked conditions, and may an agent choose where weighing leaves equals? | Sharīʿah authority |
 
 ### Normative topics
 

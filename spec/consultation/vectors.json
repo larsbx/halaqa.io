@@ -21,21 +21,30 @@
         "requires": [
           "on-call"
         ],
-        "strength": 1,
         "offered": false
       },
       "restart": {
         "requires": [
           "on-call"
         ],
-        "strength": 1
+        "proofs": [
+          {
+            "tier": 1,
+            "source": "incident-21"
+          }
+        ]
       },
       "fail-over": {
         "requires": [
           "on-call",
           "replica-current"
         ],
-        "strength": 1
+        "proofs": [
+          {
+            "tier": 1,
+            "source": "incident-22"
+          }
+        ]
       }
     },
     "members": {
@@ -44,7 +53,20 @@
       "agent-c": "model-x",
       "agent-d": "model-z"
     },
-    "needed": 2
+    "needed": 2,
+    "advantages": {
+      "closer-case": [
+        1
+      ],
+      "wider-drill": [
+        2
+      ]
+    },
+    "order": [
+      "reconciled",
+      "later",
+      "weighed"
+    ]
   },
   "cases": [
     {
@@ -117,6 +139,7 @@
           "about": "restart",
           "stance": "prefer",
           "better": "fail-over",
+          "advantage": "closer-case",
           "maxim": 33,
           "grounds": [
             "postmortem-7"
@@ -150,6 +173,7 @@
           "about": "restart",
           "stance": "prefer",
           "better": "fail-over",
+          "advantage": "closer-case",
           "maxim": 33,
           "grounds": [
             "postmortem-7"
@@ -227,6 +251,7 @@
           "about": "restart",
           "stance": "prefer",
           "better": "fail-over",
+          "advantage": "closer-case",
           "maxim": 33,
           "grounds": [
             "postmortem-7"
@@ -237,6 +262,7 @@
           "about": "fail-over",
           "stance": "prefer",
           "better": "restart",
+          "advantage": "closer-case",
           "maxim": 33,
           "grounds": [
             "postmortem-8"
@@ -268,6 +294,7 @@
           "about": "restart",
           "stance": "prefer",
           "better": "fail-over",
+          "advantage": "closer-case",
           "maxim": 33,
           "grounds": [
             "postmortem-7"
@@ -388,6 +415,307 @@
       },
       "accepted": {
         "restart": false
+      }
+    },
+    {
+      "name": "an advantage that cannot weigh this tier settles nothing",
+      "reports": [
+        [
+          "on-call",
+          true
+        ],
+        [
+          "replica-current",
+          true
+        ]
+      ],
+      "responses": [
+        {
+          "member": "agent-b",
+          "about": "restart",
+          "stance": "prefer",
+          "better": "fail-over",
+          "advantage": "wider-drill",
+          "maxim": 33,
+          "grounds": [
+            "drill-9"
+          ]
+        }
+      ],
+      "course": {
+        "choose": [
+          "restart",
+          "fail-over"
+        ]
+      }
+    },
+    {
+      "name": "a higher tier decides, whatever is preferred",
+      "proofs": {
+        "restart": [
+          {
+            "tier": 1,
+            "source": "incident-21"
+          },
+          {
+            "tier": 2,
+            "source": "drill-4"
+          }
+        ]
+      },
+      "reports": [
+        [
+          "on-call",
+          true
+        ],
+        [
+          "replica-current",
+          true
+        ]
+      ],
+      "responses": [
+        {
+          "member": "agent-b",
+          "about": "restart",
+          "stance": "prefer",
+          "better": "fail-over",
+          "advantage": "closer-case",
+          "maxim": 33,
+          "grounds": [
+            "postmortem-7"
+          ]
+        }
+      ],
+      "course": {
+        "choose": [
+          "restart"
+        ]
+      },
+      "sources": {
+        "restart": [
+          "drill-4",
+          "incident-21"
+        ],
+        "fail-over": []
+      }
+    },
+    {
+      "name": "an option that cites no proof is not chosen, even alone",
+      "proofs": {
+        "restart": []
+      },
+      "reports": [
+        [
+          "on-call",
+          true
+        ]
+      ],
+      "responses": [],
+      "course": {
+        "refer": {
+          "restart": {
+            "proof": "none cited"
+          },
+          "fail-over": {
+            "replica-current": "unresolved"
+          }
+        }
+      }
+    },
+    {
+      "name": "a reconciliation on record comes before what is later, and before weighing",
+      "settled": {
+        "reconciled": {
+          "option": "fail-over",
+          "source": "procedure-31"
+        },
+        "later": {
+          "option": "restart",
+          "source": "notice-32"
+        }
+      },
+      "reports": [
+        [
+          "on-call",
+          true
+        ],
+        [
+          "replica-current",
+          true
+        ]
+      ],
+      "responses": [
+        {
+          "member": "agent-b",
+          "about": "fail-over",
+          "stance": "prefer",
+          "better": "restart",
+          "advantage": "closer-case",
+          "maxim": 33,
+          "grounds": [
+            "postmortem-8"
+          ]
+        },
+        {
+          "member": "agent-d",
+          "about": "fail-over",
+          "stance": "concur",
+          "grounds": []
+        }
+      ],
+      "course": {
+        "reconciled": "fail-over"
+      },
+      "accepted": {
+        "fail-over": true,
+        "restart": false
+      },
+      "sources": {
+        "fail-over": [
+          "procedure-31"
+        ]
+      }
+    },
+    {
+      "name": "what is later comes before weighing",
+      "settled": {
+        "later": {
+          "option": "restart",
+          "source": "notice-32"
+        }
+      },
+      "reports": [
+        [
+          "on-call",
+          true
+        ],
+        [
+          "replica-current",
+          true
+        ]
+      ],
+      "responses": [
+        {
+          "member": "agent-b",
+          "about": "restart",
+          "stance": "prefer",
+          "better": "fail-over",
+          "advantage": "closer-case",
+          "maxim": 33,
+          "grounds": [
+            "postmortem-7"
+          ]
+        }
+      ],
+      "course": {
+        "later": "restart"
+      },
+      "sources": {
+        "restart": [
+          "notice-32"
+        ]
+      }
+    },
+    {
+      "name": "a settlement whose act may not be done is referred, and what it set aside does not return",
+      "settled": {
+        "later": {
+          "option": "fail-over",
+          "source": "notice-32"
+        }
+      },
+      "reports": [
+        [
+          "on-call",
+          true
+        ],
+        [
+          "replica-current",
+          true
+        ]
+      ],
+      "responses": [
+        {
+          "member": "agent-d",
+          "about": "fail-over",
+          "stance": "object",
+          "requirement": "replica-current",
+          "maxim": 10,
+          "grounds": [
+            "replica-lag-9"
+          ]
+        }
+      ],
+      "course": {
+        "refer": {
+          "fail-over": {
+            "replica-current": "contested"
+          }
+        }
+      }
+    },
+    {
+      "name": "a circle that keeps another order gets another answer",
+      "order": [
+        "later",
+        "weighed",
+        "reconciled"
+      ],
+      "settled": {
+        "reconciled": {
+          "option": "fail-over",
+          "source": "procedure-31"
+        },
+        "later": {
+          "option": "restart",
+          "source": "notice-32"
+        }
+      },
+      "reports": [
+        [
+          "on-call",
+          true
+        ],
+        [
+          "replica-current",
+          true
+        ]
+      ],
+      "responses": [],
+      "course": {
+        "later": "restart"
+      }
+    },
+    {
+      "name": "in an order that weighs first, equals go on to the next step",
+      "order": [
+        "weighed",
+        "reconciled",
+        "later"
+      ],
+      "settled": {
+        "reconciled": {
+          "option": "fail-over",
+          "source": "procedure-31"
+        },
+        "later": {
+          "option": "restart",
+          "source": "notice-32"
+        }
+      },
+      "reports": [
+        [
+          "on-call",
+          true
+        ],
+        [
+          "replica-current",
+          true
+        ]
+      ],
+      "responses": [],
+      "course": {
+        "reconciled": "fail-over"
       }
     }
   ]
