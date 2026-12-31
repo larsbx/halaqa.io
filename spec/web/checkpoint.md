@@ -154,11 +154,48 @@ prefix as inputs. The model treats a checkpoint tag as a checked body identity.
 | A committed floor retains its history. Independent memory detects lost evidence or same-height substitution. | `floor_preserved`, `lost_history`, `substituted_head`, `no_downgrade`, `hold_preserves_history` |
 | Withdrawal and replacement persist through valid extensions and successors need independent W5 recognition | `withdrawal_persists`, `replacement_persists`, `replacement_needs_own_copy` |
 
+### W6.1–W6.5 · Executable reader
+
+[WebTimeReader.lean](../../formal/WebTimeReader.lean) defines one executable
+`observe` function. Its input is the complete local snapshot for one stream,
+including previously observed bodies and bodies now supported. The caller
+resolves signed copies into typed links, supplies recognition and competence
+for each body, and supplies W5 visibility. A never-supported signature
+alone does not enter this pool. Loss of support for a previously observed
+body holds the view. A retained prior ledger is historical data only.
+
+`ReadyStar` requires an ordering containing exactly the observed bodies that
+can replay from the anchor under current policy. The retained tip must be
+the anchor or occur in that history. The complete replay must satisfy time
+and head constraints, list the target and have W5 support for it. This
+specification never calls the reader, the sorter or the prefix scanner.
+The reader checks the entire snapshot for inconsistent heights and tags,
+deduplicates, sorts and replays only the contiguous prefix due by the
+reader's current second. The stored maximum clock detects rollback. It
+cannot bring forward a future event.
+
+| Obligation | Model result |
+|---|---|
+| W6.1 · Eligibility | `sound` and `complete` give `offers_iff` in both directions. `refines_ready` recovers the W6 safety predicate. |
+| W6.2 · Head binding | `bound_head` and `advertised_member` connect the exact replayed ledger to its tip. An advertisement is an optional tag. It supplies no timestamp. |
+| W6.3 · Time | `scan_iff` characterises full replay. `no_future_commit` bounds the issuance time of every advance, including partial progress before gaps. |
+| W6.4 · Forks | `fork_anywhere` holds the prior ledger even when a predecessor is missing. Clock or head rollback may take diagnostic priority. |
+| W6.5 · Reconstruction | `reconstruction` proves equal readings for equal evidence membership at fixed context, including permutations and retries. `unique_replay` proves uniqueness of successful histories. |
+
+On a fork, two readers with different earlier commitments may retain
+different ledgers for audit. A fixed snapshot includes that prior commitment.
+No theorem assumes that two different sequences of policy updates give
+the same memory. The result also leaves the local freshness limitation
+in `unseen_withdrawal` intact.
+
 The [Python tests](test_checkpoint.py) exercise both W3 pilots, faulty
 records, restoration, partitions and repair. The [comparison](compare_time.py)
-checks ten symbolic Lean observations against signed fixture replay, including
-both report states and both candidate bits. It assumes positive W5 recognition
-for the two symbolic reports. It does not prove correspondence of cryptography,
+checks 22 symbolic Lean observations against signed fixture replay, including
+the head tag and height, both report states and both candidate bits. A
+missing advertised body yields `unknownHead`. At 1219 the withdrawal issued
+at 1220 leaves the committed height at 2. Competing height-2 bodies trigger
+a fork even when height 1 is missing. These are finite comparisons. The
+typed model does not prove correspondence of cryptography,
 parsers, SQLite transactions or arbitrary network runs.
 
 Run from the repository root with the [W5 prerequisites](sync.md).
@@ -166,7 +203,7 @@ Run from the repository root with the [W5 prerequisites](sync.md).
 ```sh
 set -eo pipefail
 export LEAN_PATH="$(mktemp -d)"
-for m in ContextAlgebra Entry WebPublisher WebReportAuth WebSync WebTime; do
+for m in ContextAlgebra Entry WebPublisher WebReportAuth WebSync WebTime WebTimeReader; do
   lean -DwarningAsError=true -o "$LEAN_PATH/$m.olean" "formal/$m.lean"
 done
 python3 spec/web/test_checkpoint.py

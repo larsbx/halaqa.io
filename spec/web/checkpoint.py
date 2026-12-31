@@ -259,7 +259,7 @@ class Journal:
             if b["parent"] != chain[-1] or b["issued"] < issued:
                 conflicts.add(tag)
                 break
-            if b["issued"] > max(now, old.clock):
+            if b["issued"] > now:
                 status = "future"
                 break
             if not _event(self.scope, b["event"], listed, retired):
@@ -286,9 +286,9 @@ class Journal:
         if (now < old.clock or (advertised == self.anchor and height > 0)
                 or (advertised in seen and known[advertised]["height"] < height)):
             status = "rollback"
-        if conflicts or seen - accepted:
+        if conflicts or seen - accepted or len(chain) - 1 < old.height:
             # Preserve the prior ledger as history only. A newly discovered
-            # earlier fork cannot make a retired report appear listed again.
+            # earlier fork or reversed clock cannot revive a retired report.
             listed, retired, history = set(), {}, []
             cursor = old.tag
             for level in range(old.height, 0, -1):
