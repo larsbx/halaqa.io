@@ -190,11 +190,14 @@ in `unseen_withdrawal` intact.
 
 The [Python tests](test_checkpoint.py) exercise both W3 pilots, faulty
 records, restoration, partitions and repair. The [comparison](compare_time.py)
-checks 22 symbolic Lean observations against signed fixture replay, including
+checks 26 symbolic Lean observations against signed fixture replay, including
 the head tag and height, both report states and both candidate bits. A
 missing advertised body yields `unknownHead`. At 1219 the withdrawal issued
 at 1220 leaves the committed height at 2. Competing height-2 bodies trigger
-a fork even when height 1 is missing. These are finite comparisons. The
+a fork even when height 1 is missing. The anchor alone supplies no signed
+head. A structural fork still takes priority over lost support, and a
+reversed clock retains an already committed withdrawal for audit.
+These are finite comparisons. The
 typed model does not prove correspondence of cryptography,
 parsers, SQLite transactions or arbitrary network runs.
 

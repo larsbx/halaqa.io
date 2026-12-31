@@ -18,6 +18,8 @@ private def stop := link 3 3 (.withdraw b)
 private def beat := link 4 4 .pulse
 private def fork := link 2 5 (.withdraw a)
 
+private def wrongParent : Link := {link 2 6 .pulse with parent := 0}
+
 private def life : Life → String
   | .listed => "listed"
   | .unseen => "unseen"
@@ -43,7 +45,7 @@ private def traceRows (rows : List Row) : IO Unit := do
   let mut clock := 0
   for (name, now, incoming, advertised) in rows do
     pool := incoming ++ pool
-    let policy := if name == "lostGrant" then {p with competent := fun _ => false} else p
+    let policy := if name == "lostGrant" || name == "lostFork" then {p with competent := fun _ => false} else p
     let c : Context := ⟨1, 0, committed, clock, ⟨now⟩, ⟨30⟩, advertised, policy,
       fun _ => name != "noW5"⟩
     let out := observe c pool
@@ -59,9 +61,12 @@ def main : IO Unit := do
     ("repair",1230,[change],none), ("retry",1230,[start],none),
     ("rollback",1230,[],some 1), ("clock",1229,[],none),
     ("pulse",1231,[beat],none), ("fork",1232,[fork],none)]
-  traceRows [("early",1219,[start,change,stop],none), ("due",1220,[],some 3)]
+  traceRows [("early",1219,[start,change,stop],none), ("due",1220,[],some 3),
+    ("clockAfterWithdrawal",1219,[],none)]
   traceRows [("forkBeyondGap",1220,[change,fork],none), ("forkFilled",1221,[start],none)]
   traceRows [("unseenHead",1220,[start],some 3), ("matched",1220,[],some 1),
     ("noW5",1220,[],none), ("lostGrant",1220,[],none)]
-  traceRows [("empty",1200,[],none), ("permuted",1220,[stop,start,change,start],some 3)]
+  traceRows [("empty",1200,[],none), ("anchorOnly",1200,[],some 0),
+    ("permuted",1220,[stop,start,change,start],some 3)]
   traceRows [("clockHigh",1230,[start],none), ("clockEarly",1205,[change],none)]
+  traceRows [("invalidParent",1220,[start,wrongParent],none), ("lostFork",1220,[],none)]

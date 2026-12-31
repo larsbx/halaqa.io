@@ -227,7 +227,8 @@ private def finish (c : Context) (xs : List Link) (t : State) : Reading :=
   if t.tip.height < c.prior.tip.height then reject c xs c.prior .rollback
   else if c.now.value < c.clock then reject c xs t .rollback
   else if ¬ claims c t then reject c xs t .unknownHead
-  else if t.tip.height = 0 then reject c xs t .missing
+  else if t.tip.height = 0 then
+    reject c xs t (if c.advertised.isSome then .unknownHead else .missing)
   else if t.tip.untilTime ≤ c.now.value ∨ t.tip.issued + c.budget.value ≤ c.now.value then
     reject c xs t .stale
   else ⟨t, none, c.visible⟩
@@ -238,9 +239,16 @@ private def readScan (c : Context) (xs : List Link) : Scan → Reading
   | .stop .future t => partialRead c xs t .future
   | .done t => finish c xs t
 
+/-- Preserve a structural fork diagnostic when support is later lost.
+Only the reason is used. This replay cannot commit or offer anything. -/
+private def unsupportedReason (c : Context) (history : List Link) : Hold :=
+  match scan ⟨fun _ => true, fun _ => true⟩ c.now.value (root c) history with
+  | .stop .fork _ => .fork
+  | _ => .unrecognised
+
 def observe (c : Context) (xs : List Link) : Reading :=
   if ¬ Coherent c xs then reject c xs c.prior .fork
-  else if ¬ Supported c xs then reject c xs c.prior .unrecognised
+  else if ¬ Supported c xs then reject c xs c.prior (unsupportedReason c (ordered xs))
   else readScan c (ordered xs) (scan c.policy c.now.value (root c) (ordered xs))
 
 /-- Independent of the sorting and scanning algorithms. Some ordering of
@@ -344,7 +352,8 @@ theorem reconstruction (c : Context) (xs ys : List Link)
       · exact sorted ys
     by_cases supported : Supported c xs
     · simp [observe, clean, co.mp clean, supported, su.mp supported, canon]
-    · simpa [observe, clean, co.mp clean, supported, mt su.mpr supported] using rej .unrecognised
+    · simpa [observe, clean, co.mp clean, supported, mt su.mpr supported, canon] using
+        rej (unsupportedReason c (ordered ys))
   · simpa [observe, clean, mt co.mpr clean] using rej .fork
 
 theorem delivery_perm (c : Context) {xs ys : List Link} (p : xs.Perm ys) :
