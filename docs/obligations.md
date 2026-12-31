@@ -32,12 +32,13 @@ binds.
 | C2 No collapse | No gate output is used as a verdict; every Boolean projection names the verdict it views | source fixtures for the collapse boundary | not represented |
 | C3 Gluing | `Conflict` over issuers is returned iff an obstruction exists, and `D` contains it | `agree_iff_no_clash`, for single verdicts; `no_glue_iff_obstruction`, `iglues_iff` | single verdicts proved for the model; `D` not represented |
 | C4 Following | When a rule is followed, no response changes the course | `follow_needs_no_consultation` | proved for the model |
-| C5 Nothing invented | Every act a course allows is an established rule's or an option on record | `never_invents` | proved for the model |
+| C5 Nothing invented | Every act a course allows is an established rule's, a settlement's or an option on record | `never_invents` | proved for the model |
 | C6 Consultation narrows | An act allowed after consultation was permitted before it, and concurrence never permits one that was not | `consultation_never_widens`, `allowed_is_permitted`, `concurrence_is_not_authority` | proved for the model |
 | C7 Consultation converges | The same responses give the same course, in any order and however often repeated | `same_responses_same_course` | proved for the model; delivery is not represented |
 | C8 Dissent and silence | Merging loses no disagreement, silence is not assent, and one origin counts once | `dissent_is_kept`, `silence_is_not_assent`, `same_origin_counts_once`, `backers_are_distinct` | proved for the model; how an origin is established is not represented |
-| C9 Choice | Whatever may be chosen has the strongest proof among the acceptable options | `choice_is_among_strongest` | proved for the model; the order of proofs is an input |
+| C9 Choice | Whatever may be chosen cites a proof, and no acceptable option cites a stronger one. If one option outweighs every other, it alone is left | `choice_is_among_strongest`, `higher_tier_decides`, `unfit_advantage_is_inert`, `what_prevails_is_chosen` | proved for the model; tiers and advantages are inputs |
 | C10 Expectation | A decision fails in at most as many cases as its premises do, added together | `expectation_bound` | proved for the model |
+| C11 Order of steps | A step decides once every step before it has settled nothing. In the default order, reconciliation comes first and weighing last | `first_step_decides`, `reconciliation_is_first`, `weighing_is_last` | proved for the model; the order, and the soundness of a recorded settlement, are inputs |
 | M1 Qualifier integrity | If a report's signature verifies, its content and `qualifiers₀` are exactly what the author signed | `origin_binding` in [W3](../spec/web/report-auth.md) | conditional on signature soundness and faithful encoding, host open |
 | M2 *Isnād* well-formed | In an `Isnad`, each narration after the first has as `from` the previous `by`, and the last `by` is whoever conveyed it | none | not represented |
 | M3 Convergence | Nodes with the same records and the same context resolve every act identically | `same_reports_same_answer` | proved for the model; no report format yet |
