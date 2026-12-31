@@ -83,7 +83,17 @@ const golden = { scope: 'synthetic-offline-only', now: 1250, pin, wire: b64(wire
   transcript: b64(input), report_id: env.report_id, copy_id: digest(wire),
   ownership: 'holds', verdict: 'SIGNATURE_VALID_AUTHORITY_UNVERIFIED' };
 
-if (process.argv[2] === '--cases') {
+if (process.argv[2] === '--sync') {
+  // Same public test keys and W2 content in both pilots. Never reuse a pin.
+  const { signReports } = await import('../publisher.mjs');
+  const { readFileSync } = await import('node:fs');
+  const manifest = readFileSync(new URL('../../../public/halaqa.json', import.meta.url));
+  const { site, reports } = JSON.parse(manifest);
+  const individual = seal({ ...body, site, content: reports[0] });
+  const bundles = [first, second].map(({ key }) => b64(signReports(
+    manifest, createPublicKey(key), 4, bytes => sign(null, bytes, key))));
+  console.log(JSON.stringify({ individual: b64(canonical(individual.env)), bundles }));
+} else if (process.argv[2] === '--cases') {
   const bad = {};
   // Recompute the ID so these mutations exercise actual signature verification.
   for (const [field, value] of Object.entries({ author: 'other', epoch: 5, halaqa_id: 'other',

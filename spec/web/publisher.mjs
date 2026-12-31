@@ -80,7 +80,7 @@ export function signReports(bytes, key, epoch, signBytes) {
 
 // Independent, locally provisioned pins. There is no trust-on-first-use or
 // fallback to metadata supplied by a report, page or signature bundle.
-function recognition(policy, bundle, now) {
+function policyPins(policy, now) {
   fields(policy, ['publisher', 'epoch', 'keys']);
   requireValue(uint(now) && uint(policy.epoch) && typeof policy.publisher === 'string' &&
     Array.isArray(policy.keys), 'Invalid reader policy');
@@ -91,6 +91,18 @@ function recognition(policy, bundle, now) {
       uint(pin.until) && pin.from < pin.until && typeof pin.revoked === 'boolean', 'Invalid or duplicate pin');
     pins.set(pin.keyId, pin);
   }
+  return pins;
+}
+
+// A local reader may receive a withdrawal before the relevant release.
+export function readPolicy(bytes, now) {
+  const policy = decode(bytes);
+  policyPins(policy, now);
+  return policy;
+}
+
+function recognition(policy, bundle, now) {
+  const pins = policyPins(policy, now);
   if (policy.publisher !== site || bundle.epoch !== policy.epoch) return 'out_of_scope';
   const pin = pins.get(bundle.keyId);
   if (!pin) return 'unknown';

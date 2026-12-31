@@ -10,7 +10,7 @@ One card per concept, copied from [the template](../_templates/concept.md). A ca
 | [Checkpoint](checkpoint.md) | What had the site published, and how recent is my copy? |
 | [Sync](sync.md) | How do two hosts end up holding the same records? |
 
-**A proposal, not adopted.** The [unsigned web draft](../../spec/web/profile.md) exercises W1 and selected W2 claims. The [W3 pilot](../../spec/web/publisher.md) checks detached signatures offline. Later stages are planned.
+**A proposal, not adopted.** The [unsigned web draft](../../spec/web/profile.md) exercises W1 and selected W2 claims. The [W3 pilot](../../spec/web/publisher.md) checks detached signatures offline. The [W5 experiment](../../spec/web/sync.md) reconciles permitted copies offline.
 
 ## Milestones
 
@@ -20,7 +20,7 @@ One card per concept, copied from [the template](../_templates/concept.md). A ca
 | W2 Reports | Claims with fixed identities, sources and evidence | [claim](../03_report/claim.md), [report](../03_report/report.md) | Q8, Q14 |
 | W3 Authenticity | Signed reports and recognised keys | [publisher](publisher.md) | Q14, Q17 |
 | W4 Provenance | Routes, and which of them share an origin | [isnād](../03_report/isnad.md), [shared origin](../03_report/shared-origin.md) | Q13, Q15 |
-| W5 Sync | Two hosts exchange records and recover from a break | [sync](sync.md) | Q10, Q14 |
+| W5 Sync | Two hosts exchange records and recover from a break | [sync](sync.md) | Q10, Q14, Q17 |
 | W6 Time | Withdrawal, replacement and freshness | [withdrawal](../03_report/withdrawal.md), [checkpoint](checkpoint.md) | Q1, Q14 |
 | W7 Duties | Reviews assigned and discharged as a charter says | [duty](../05_action/duty.md) | Q6, Q12 |
 | W8 Agents | Finding, checking and citing through MCP | [MCP adapter](../06_exchange/mcp-adapter.md) | Q14 |
