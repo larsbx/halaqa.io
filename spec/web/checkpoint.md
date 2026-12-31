@@ -1,0 +1,180 @@
+# W6 · What can a reader still rely on after a partition?
+
+**Offline proposal.** A reader can have a recent, continuous history while
+another reader has already heard of a withdrawal. The Lean counterexample
+`unseen_withdrawal` exhibits both states. The local result is always relative
+to the evidence, clock and policy used for that observation.
+
+[W5](sync.md) retains immutable reports and signatures. W6 adds a separate
+journal of signed publication events. It never rewrites W5, recalls copies,
+adjudicates content, counts independent sources or authorises an effect.
+[Q14 and Q17](../../docs/decisions.md#open) remain open. This experiment
+selects no public encoding, trust root or authority to revoke. Q1 and Q10
+remain open too. There is no network receiver or production signer.
+
+## An example with two readers
+
+One publisher lists A, replaces it with B, and withdraws B. Both readers
+hold W5 copies of A and B. They use a 30-second maximum age in the fixture.
+
+| Reader observation | Result | What can proceed to review |
+|---|---|---|
+| Last known issuance is at 1200. Reader checks at 1229. Another reader already knows about the withdrawal. | Locally fresh at height 1 | A, under this reader's inputs |
+| Same bytes arrive again at 1230 | Stale at the exclusive limit | Nothing |
+| Withdrawal at height 3 arrives without height 2 | Gap. Retain the new bytes and ask for the missing predecessor. | Nothing |
+| Replacement at height 2 arrives | Continuous through height 3. A points to B and B is withdrawn. | Nothing |
+| A peer advertises height 1 as current | Rollback. Keep height 3. | Nothing |
+| A pulse advances the history to height 4 | Fresh. Both earlier lifecycle changes still stand. | Nothing |
+| An alternate height 2 arrives | Fork. Keep both histories and the last committed ledger for audit. | Nothing |
+
+The [replay](TimeReplay.lean) also distinguishes a harmless retry from
+an older head advertisement and tests a reversed reader clock.
+A competing fork can leave readers with different prior ledgers. With the
+same competing bodies both withhold all candidates. There is no winner
+chosen by sequence, timestamp, arrival order or number of signatures.
+
+## Inputs and identity
+
+The reader provisions a scope, a trusted predecessor tag at height zero,
+a positive age budget, a clock and a local set of grants. A grant names a
+stream, raw Ed25519 public key, inclusive range of heights and permitted
+actions. It represents independently resolved local recognition and
+competence for the experiment. A peer never supplies those decisions.
+A new key needs its own grant. Keep appropriate historical grants if they
+remain supported. Known key denials persist locally. If a previously
+accepted body loses all supported signatures, hold the view until a
+supported copy of that same body is available. The experiment defines no
+general process for reinstatement or disputed key ownership.
+
+| W5 domain | Stream scope | Event target |
+|---|---|---|
+| Individual | Author, site, circle, charter and epoch | W3 author report ID |
+| Release | Publisher and epoch | Manifest digest and W2 report ID |
+
+A report can enter the candidate set only through W5's current local
+`visible` projection in the exact stream. A replacement cannot confer its
+predecessor's recognition. A missing replacement leaves the predecessor
+retired. The [release pilot](publisher.md) keeps its SPKI fingerprints and
+millisecond windows. The [individual pilot](report-auth.md) keeps raw keys
+and second windows. W6 checks that the two local time readings refer to
+the same Unix second. It never converts a pin, signature or validity window.
+
+### Experimental signed bytes
+
+[Fixture generation](checkpoint-fixtures.mjs) and [verification](checkpoint.py)
+use separate implementations. The W3 compact sorted JSON, strict parsing,
+integer bounds and 4096-byte ceiling apply here. The envelope contains
+exactly `body`, `public` and `signature`. Keys and signatures use canonical
+padded base64. The body contains exactly `stream`, `height`, `parent`,
+`issued`, `expires` and `event`. Each signed checkpoint carries one event.
+All times in this journal use integer Unix seconds. Time claims are inputs
+to the policy, without independent evidence of issuance time.
+
+Let C be the compact encoding, L a four-byte unsigned big-endian byte count
+followed by its bytes, and H the W3 prefixed SHA-256 digest. Each domain
+ends with one zero byte. The signature covers the raw key and body.
+
+```text
+stream = H("halaqa.web.checkpoint-stream/offline-1\0" || L(C(scope)))
+tag    = H("halaqa.web.checkpoint-id/offline-1\0" || L(C(body)))
+signed = "halaqa.web.checkpoint/offline-1\0" || L(rawKey) || L(C(body))
+```
+
+The reader retains exact envelopes. Two keys signing an identical body
+produce one checkpoint tag. Distinct bodies under one tag stop projection.
+Neither W3 signature transcript is accepted as a W6 transcript.
+
+## Replay rules
+
+1. Revalidate each packet and compare the exact stream. At most 128 signed
+   envelopes per batch and per journal, with heights 1 through 128. Overflow
+   refuses the batch. There is no eviction or compaction. A new epoch needs
+   its own explicitly provisioned anchor. Cross-epoch handoff remains open.
+2. Keep the union of the reader's previously accepted body tags and those
+   supported now. Unrecognised signatures alone cannot introduce an accepted
+   fork. An advertised but unsupported head stops that observation. The model
+   requires the caller to identify a current-head claim explicitly.
+3. Require one body per height, an unbroken parent link, nondecreasing issuance
+   times and issuance before expiry. A future link waits. A later height never
+   bridges a hole. A conflicting height, wrong parent, reversed issuance or
+   invalid lifecycle transition holds the stream. No automatic recovery from
+   equivocation is defined.
+4. Apply the event table in order. Stale history can establish a past
+   retirement. It cannot supply a fresh candidate. Keep all original bytes.
+5. Reject a clock below the remembered maximum and a claimed current head
+   below the committed height. The freshness test on the continuous tip is
+   `issued ≤ now < min(expires, issued + maxAge)`. Receiving an old envelope
+   again does not change its issuance time. An empty journal is missing.
+6. Intersect the listed IDs with W5's currently visible reports only when
+   fresh. Use `Observation.reassess` to flag past answers with dependencies
+   outside this stream's candidate set. Supply dependencies for this stream
+   only. The caller retains and re-examines the original answers.
+
+| Event | Required state | New state |
+|---|---|---|
+| `pulse` | Continuous prefix | No change to reports |
+| `publish(id)` | Unseen ID | Listed |
+| `withdraw(id)` | Listed ID | Withdrawn, with no successor |
+| `replace(id,next)` | Listed ID and unseen successor | Old ID permanently points to successor. Successor becomes listed. |
+
+These are candidate rules. They disallow resurrection, self-replacement
+and cycles. A retry uses the original event. A duplicate semantic operation
+at another height is a distinct record and must satisfy the table. Retirement
+of a successor never restores its predecessor.
+
+### What survives a restart
+
+SQLite stores exact packets and reader-local memory. The reader's floor
+includes stream and anchor, highest clock, committed height and tag, observed
+tags and denied keys. Ordinary replay uses the retained database. A trusted
+external copy of this reader's floor can also be passed as `witness`.
+Restoring an older database below it fails the check, including when only
+a pending tag or denial has been lost. Reconcile missing evidence and
+restore the trusted local context before using the result. Exchanging a
+peer's floor would import its trust decisions.
+
+Restoring the database and its only witness together can go undetected.
+The external witness needs independent storage and integrity. The proposed
+comparison is between snapshots from this reader. It assumes intact records
+and does not protect against an attacker rewriting the database. W5 and W6
+assessments are separate observations. A host must still bind current policy,
+evidence and time in its own pre-commit check. No P5, P6 or P7 closure follows.
+
+## Proof and test boundary
+
+[WebTime.lean](../../formal/WebTime.lean) imports W5. It takes signature and
+competence decisions, typed identifiers, stream labels, time and an anchored
+prefix as inputs. The model treats a checkpoint tag as a checked body identity.
+
+| Property | Lean declarations |
+|---|---|
+| A checked suffix advances exactly its length without leaving the stream. Split delivery gives the same replay. | `step_iff`, `continuity`, `continued`, `partition_replay` |
+| Missing links and competing branches prevent readiness | `missing_successor`, `fork_after_partition`, `fork_survives_repair`, `partition_safety` |
+| Neither replay nor a reversed clock renews old evidence | `rollback`, `fresh_bounds`, `replay_cannot_refresh` |
+| A committed floor retains its history. Independent memory detects lost evidence or same-height substitution. | `floor_preserved`, `lost_history`, `substituted_head`, `no_downgrade`, `hold_preserves_history` |
+| Withdrawal and replacement persist through valid extensions and successors need independent W5 recognition | `withdrawal_persists`, `replacement_persists`, `replacement_needs_own_copy` |
+
+The [Python tests](test_checkpoint.py) exercise both W3 pilots, faulty
+records, restoration, partitions and repair. The [comparison](compare_time.py)
+checks ten symbolic Lean observations against signed fixture replay, including
+both report states and both candidate bits. It assumes positive W5 recognition
+for the two symbolic reports. It does not prove correspondence of cryptography,
+parsers, SQLite transactions or arbitrary network runs.
+
+Run from the repository root with the [W5 prerequisites](sync.md).
+
+```sh
+set -eo pipefail
+export LEAN_PATH="$(mktemp -d)"
+for m in ContextAlgebra Entry WebPublisher WebReportAuth WebSync WebTime; do
+  lean -DwarningAsError=true -o "$LEAN_PATH/$m.olean" "formal/$m.lean"
+done
+python3 spec/web/test_checkpoint.py
+lean -DwarningAsError=true --run spec/web/TimeReplay.lean | python3 spec/web/compare_time.py
+```
+
+This reader requires a fresh check as a test parameter. It applies no
+presumption from silence. See the [working defaults](../resolution.md#circuit-form)
+for the separate discussion of maxims 11 and 23. W4 corroboration, authorised
+delivery, live clock evidence, witness distribution and governance for
+fork recovery remain [open](../../docs/obligations.md).
