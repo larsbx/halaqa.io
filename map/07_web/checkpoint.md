@@ -1,7 +1,7 @@
 ---
 type: concept
 description: What had the site published, and how recent is my copy?
-maturity: stub
+maturity: tested
 ---
 # Checkpoint
 
@@ -9,15 +9,16 @@ What had the site published, and how recent is my copy?
 
 | Part | Where it goes | Today |
 |---|---|---|
-| Design | `spec/web/checkpoint.md` | planned |
-| Proof | `formal/Freshness.lean` | planned |
-| Reference code | `spec/web/checkpoint.py` | planned |
-| Vectors | `spec/web/checkpoint-vectors.json` | planned |
+| Design | [`spec/web/checkpoint.md`](../../spec/web/checkpoint.md) | exists |
+| Proof | [`formal/WebTime.lean`](../../formal/WebTime.lean): `continuity`, `partition_safety`, `fresh_bounds`, `rollback`, `unseen_withdrawal`, `lost_history` | exists |
+| Reference code | [`spec/web/checkpoint.py`](../../spec/web/checkpoint.py) | exists |
+| Vectors | [Synthetic signed checkpoints](../../spec/web/checkpoint-fixtures.mjs) | exists |
+| Controls | [Reference tests](../../spec/web/test_checkpoint.py) and [Lean replay](../../spec/web/TimeReplay.lean) | exists |
 
 ## Open
 
 - Obligations: P5, P6 in [obligations](../../docs/obligations.md)
-- To decide: Q1, Q14 in [decisions](../../docs/decisions.md#open)
+- To decide: Q1, Q14, Q17 in [decisions](../../docs/decisions.md#open)
 
 ## Related
 

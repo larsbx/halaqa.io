@@ -137,8 +137,8 @@ lean -DwarningAsError=true --run spec/web/SyncReplay.lean | python3 spec/web/com
 
 [Obligations](../../docs/obligations.md) remain open for running software.
 W4 must examine shared origins and independent corroboration. Counting
-signatures or distinct report IDs cannot do that. W6 must establish checkpoint
-continuity, freshness, withdrawal and replacement. A repaired inventory
+signatures or distinct report IDs cannot do that. The [W6 experiment](checkpoint.md) models checkpoint
+continuity, freshness, withdrawal and replacement separately. A repaired inventory
 cannot prove completeness or detect an unseen revocation. Q14 still covers
 wire, extension and identity choices. Q17 still covers voucher competence,
 rotation, revocation and recovery. Q10 and Q19 remain open.
