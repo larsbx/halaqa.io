@@ -45,16 +45,23 @@ export const paintSky = canvas => paint(canvas, 3, (x, y, t, w, h) => {
   return [...rgb, fade > t ? 255 : 0];
 });
 
-// Shaded spheres: [cx, cy, r] with cx, cy as fractions of the canvas, r of its height.
-export const paintSpheres = (canvas, spheres) => paint(canvas, 2, (x, y, t, w, h) => {
-  const ink = spheres.some(([cx, cy, r]) => {
-    const [dx, dy] = [(x - cx * w) / (r * h), (y - cy * h) / (r * h)];
+// Shaded spheres: [cx, cy, r] with cx, cy as fractions of the canvas. r is a fraction of its
+// height, or of 0.6 of its width if that is less, so a tall canvas still shows whole spheres.
+// `lit` fills the lit side: it hides any pattern behind and stands out in the dark theme.
+const INK = [22, 32, 31, 255];
+export const paintSpheres = (canvas, lit, spheres) => paint(canvas, 2, (x, y, t, w, h) => {
+  const unit = Math.min(h, w * 0.6);
+  let cell = [0, 0, 0, 0];
+  for (const [cx, cy, r] of spheres) {
+    const [dx, dy] = [(x - cx * w) / (r * unit), (y - cy * h) / (r * unit)];
     const d2 = dx * dx + dy * dy;
-    if (d2 > 1) return d2 < 1.7 && hash(x, y) > 0.965 + (d2 - 1) * 0.05;
-    const light = -0.5 * dx - 0.6 * dy + 0.62 * Math.sqrt(1 - d2);
-    return 0.78 - light * 0.75 > t;
-  });
-  return [22, 32, 31, ink ? 255 : 0];
+    if (d2 <= 1) {
+      const light = -0.5 * dx - 0.6 * dy + 0.62 * Math.sqrt(1 - d2);
+      return 0.78 - light * 0.75 > t ? INK : [...lit, 255];
+    }
+    if (d2 < 1.7 && hash(x, y) > 0.965 + (d2 - 1) * 0.05) cell = INK;
+  }
+  return cell;
 });
 
 // Paint each [canvas, painter] now, and again whenever its size changes.

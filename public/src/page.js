@@ -144,5 +144,5 @@ $('signup').addEventListener('submit', async event => {
 // Backdrops ------------------------------------------------------------------
 keepPainted([
   [$('sky'), paintSky],
-  [$('spheres'), canvas => paintSpheres(canvas, [[0.97, 0.38, 0.3], [0.02, 0.98, 0.34], [0.6, 1.08, 0.26]])],
+  [$('spheres'), canvas => paintSpheres(canvas, [61, 191, 174], [[0.97, 0.38, 0.3], [0.02, 0.98, 0.34], [0.6, 1.08, 0.26]])],
 ]);
