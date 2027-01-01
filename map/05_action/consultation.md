@@ -16,7 +16,7 @@ Who was asked, and what did they answer?
 
 ## Open
 
-- Obligations: C6, C7, C8 in [obligations](../../docs/obligations.md)
+- Obligations: C6, C7, C8, C12, C13 in [obligations](../../docs/obligations.md)
 - To decide: Q20 in [decisions](../../docs/decisions.md#open)
 
 ## Related

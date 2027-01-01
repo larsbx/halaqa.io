@@ -43,6 +43,9 @@ binds.
 | C9 Choice | Whatever may be chosen cites a proof, and no acceptable option cites a stronger one. If one option outweighs every other, it alone is left | `choice_is_among_strongest`, `higher_tier_decides`, `unfit_advantage_is_inert`, `what_prevails_is_chosen` | proved for the model; tiers and advantages are inputs |
 | C10 Expectation | A decision fails in at most as many cases as its premises do, added together | `expectation_bound` | proved for the model |
 | C11 Order of steps | A step decides once every step before it has settled nothing. In the default order, reconciliation comes first and weighing last | `first_step_decides`, `reconciliation_is_first`, `weighing_is_last` | proved for the model; the order, and the soundness of a recorded settlement, are inputs |
+| C12 Agreement with the *uṣūl* model | On a shared finite fragment, under a stated translation, `course` and the *uṣūl* resolver give the same answer whenever one option prevails. Where none does, they differ only as [consultation](../spec/consultation.md#where-judgement-and-variation-belong) says | none; compared by reading only | open |
+| C13 Conflict to course | A clash between issuers opens an inquiry whose options are exactly the clashing positions, and its course allows only those or refers | `agree_iff_no_clash` finds the clash and `never_invents` bounds the course; nothing joins them | open |
+| C14 General rule, specific exception | A rule carried from a general context to a narrower one applies there unless a cited exception covers the case, and outside the exception it still stands | `HanbaliCwF` has substitution between contexts, with no exception | open |
 | M1 Qualifier integrity | If a report's signature verifies, its content and `qualifiers₀` are exactly what the author signed | `origin_binding` in [W3](../spec/web/report-auth.md) | conditional on signature soundness and faithful encoding, host open |
 | M2 *Isnād* well-formed | In an `Isnad`, each narration after the first has as `from` the previous `by`, and the last `by` is whoever conveyed it | none | not represented |
 | M3 Convergence | Nodes with the same records and the same context resolve every act identically | `same_reports_same_answer`, [W5](../spec/web/sync.md) `slice_repair`, `visible_converges` | W5 proves inventory and fixed-reader projection laws for the model. Host correspondence remains open |
@@ -90,6 +93,9 @@ an obligation.
 6. Choose the account of context from [research](research.md). Define `κ` and prove P5 and P8. Then settle P6 and P7 at the durable commit
    boundary.
 7. Add `Q_norm`, C2, C3, M4, P9 and P10 only after the open [decisions](decisions.md).
+8. Prove C12 against vectors shared with the *uṣūl* repository (its milestone M17), then C14.
+   C13 follows C3. None of them adopts a rule: which exceptions and
+   settlements are sound stays an input.
 
 **Claim rule.** Until P1 to P6, D1 to D3, E1 to E12 and M1 to M5 hold for the implementation in use,
 describe the concepts as a *design* and the theories as *candidates under

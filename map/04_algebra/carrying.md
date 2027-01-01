@@ -16,7 +16,7 @@ Does the answer still hold somewhere else?
 
 ## Open
 
-- Obligations: P5, P10 in [obligations](../../docs/obligations.md)
+- Obligations: P5, P10, C14 in [obligations](../../docs/obligations.md)
 - To decide: Q2 in [decisions](../../docs/decisions.md#open)
 
 ## Related
