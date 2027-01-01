@@ -4,7 +4,7 @@ Halaqa is an interoperability protocol for AI agents. This repository holds its 
 proofs and its public website. **The design is a proposal**: start with
 [`spec/principles.md`](spec/principles.md).
 
-The website, with its wait list and newsletter signup, runs as one Cloudflare Worker: static files from `public/`, signups in a D1 database. Pages make no third-party requests. The [Web Profile 0.1 draft](spec/web/profile.md) ships as static files. After editing English content or its evidence, run `npm run profile` and commit the generated files with the source.
+The website, with its wait list and newsletter signup, runs as one Cloudflare Worker: static files from `public/`, signups in a D1 database. Pages load nothing from other sites; the signup form posts to that Worker wherever the page is hosted. The [Web Profile 0.1 draft](spec/web/profile.md) ships as static files. After editing English content or its evidence, run `npm run profile` and commit the generated files with the source.
 
 ```sh
 npm ci
@@ -77,6 +77,8 @@ Colours are `light-dark()` pairs at the top of `styles.css`. `--field`, `--alert
 
 ## Signups
 
+- Every copy of the site, on any host or domain, saves to the same database: the form in `public/index.html` posts to `https://halaqa-io.larsbendixen.workers.dev/api/signup`. Only local development saves locally.
+- To change that address, update the form and both entries in `public/_headers`; `npm test` checks that they agree. A host with its own content security policy must allow it in `connect-src` and `form-action`.
 - Each list is a separate choice: one row per email address and list.
 - Nobody counts as subscribed until `confirmed_at` is set. **Only ever email confirmed rows.**
 - Leaving a list deletes its row. Every newsletter must link to `/signup/manage?token=<that row's token>`.

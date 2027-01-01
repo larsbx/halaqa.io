@@ -3,6 +3,9 @@
   "name": "halaqa-io",
   "main": "worker/index.js",
   "compatibility_date": "2026-12-17",
+  // Every copy of the site posts signups to the workers.dev address, so it must stay on
+  // when a custom domain is added. Renaming the Worker would change it.
+  "workers_dev": true,
   "assets": { "directory": "public" },
   "d1_databases": [
     { "binding": "DB", "database_name": "halaqa-io", "database_id": "f2498cb9-ff99-4bfa-8273-20f626279b5f" }

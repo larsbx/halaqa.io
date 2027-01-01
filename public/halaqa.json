@@ -9,7 +9,7 @@
       "title": "Halaqa",
       "description": "Halaqa is an interoperability protocol for AI agents: authenticated knowledge, chains of narration, fixed shared standards, delegation and permission. In development.",
       "url": "https://halaqa.io/",
-      "sha256": "27e94ef63034b0fdb08ca476622c452f8c0161be1c5e29f648b48e67b979bc82",
+      "sha256": "c015e1a1c18ec74ca2d2aab7af0654cafd598a3c10f7d34890c9749eba5b56c5",
       "markdown": "https://halaqa.io/index.md",
       "markdownSha256": "ce9f47383a4699a4604da041b54f2f8bcf6e5158b337d3a95eda74e86d1561a8"
     },
@@ -40,7 +40,7 @@
   ],
   "reports": [
     {
-      "id": "sha256:a53b1da17b51798b4712bf83c85176c42421ee99c54c0ca963bcb53d0db652e8",
+      "id": "sha256:ec4f8f855dc4946cd4d272cfd35c5947864bce22237669a812d898a0bb3cfe0f",
       "claimId": "sha256:9986f344a5c1eba4ed86008937a1cd8a9e8346fdb161984a7485b913b0362dae",
       "claim": {
         "scope": "Context algebra model with fixed requirements, scope and admitted reports.",
@@ -50,7 +50,7 @@
       },
       "source": {
         "url": "https://halaqa.io/#claim-context",
-        "sha256": "27e94ef63034b0fdb08ca476622c452f8c0161be1c5e29f648b48e67b979bc82",
+        "sha256": "c015e1a1c18ec74ca2d2aab7af0654cafd598a3c10f7d34890c9749eba5b56c5",
         "language": "en"
       },
       "evidence": [
@@ -63,7 +63,7 @@
       ]
     },
     {
-      "id": "sha256:7507f54c21cb455c8a272045d01a78a0d245b434e7ef320ccc72a3e51d215994",
+      "id": "sha256:4b6c9d4c4ae57bfccb7ddaf06dde34224d0e4f579e29ae53487eec5896295bf1",
       "claimId": "sha256:b2e3c2f7e592358b0e4a036d344b77e77d7beec92dfaefb65a651079a302f41d",
       "claim": {
         "scope": "Context algebra model with fixed requirements, scope and admitted reports.",
@@ -73,7 +73,7 @@
       },
       "source": {
         "url": "https://halaqa.io/#claim-evidence",
-        "sha256": "27e94ef63034b0fdb08ca476622c452f8c0161be1c5e29f648b48e67b979bc82",
+        "sha256": "c015e1a1c18ec74ca2d2aab7af0654cafd598a3c10f7d34890c9749eba5b56c5",
         "language": "en"
       },
       "evidence": [
@@ -92,7 +92,7 @@
       ]
     },
     {
-      "id": "sha256:d034cc2318ee23238105deb3a5b8940e5973a040adfbbb70b6c6fb8a76da912b",
+      "id": "sha256:01e9eda0caa5dca1245c321ffb5976c8cb238518ffd524883636cb53f2f25138",
       "claimId": "sha256:d3a1aa868dca20898298a8c4b5fe00eb8729cc1dee1b2d2be1d8f94291384208",
       "claim": {
         "scope": "Context algebra model with fixed requirements, scope and admitted reports.",
@@ -102,7 +102,7 @@
       },
       "source": {
         "url": "https://halaqa.io/#claim-authority",
-        "sha256": "27e94ef63034b0fdb08ca476622c452f8c0161be1c5e29f648b48e67b979bc82",
+        "sha256": "c015e1a1c18ec74ca2d2aab7af0654cafd598a3c10f7d34890c9749eba5b56c5",
         "language": "en"
       },
       "evidence": [
@@ -115,7 +115,7 @@
       ]
     },
     {
-      "id": "sha256:a4f63225a85cf632b334663424ddb77c525c9de89c157bcb458daa8521d78aba",
+      "id": "sha256:1ba605a064f55e5a83a02ab5eabc15bd54c85936f50630b78d33d28435b0450a",
       "claimId": "sha256:657f3501998155da298075e34fd9fa9efd9d76e0c093b7613d99b9043eeab7ab",
       "claim": {
         "scope": "Context algebra model with fixed requirements, scope and admitted reports.",
@@ -125,7 +125,7 @@
       },
       "source": {
         "url": "https://halaqa.io/#claim-gate",
-        "sha256": "27e94ef63034b0fdb08ca476622c452f8c0161be1c5e29f648b48e67b979bc82",
+        "sha256": "c015e1a1c18ec74ca2d2aab7af0654cafd598a3c10f7d34890c9749eba5b56c5",
         "language": "en"
       },
       "evidence": [
@@ -138,7 +138,7 @@
       ]
     },
     {
-      "id": "sha256:c5031b0429f6a13343161fdc3d60129298e7eef7df1177bde3e4cddc1af0df31",
+      "id": "sha256:2aab1286891877de936a7c340935c30dce841102b9e0457020f5d6d2ba86276e",
       "claimId": "sha256:f17a626a9c460b547cc79530269f823b3bec9c25e88727ace866b07847f312bf",
       "claim": {
         "scope": "Context algebra model with fixed requirements, scope and admitted reports.",
@@ -148,7 +148,7 @@
       },
       "source": {
         "url": "https://halaqa.io/#claim-verdict",
-        "sha256": "27e94ef63034b0fdb08ca476622c452f8c0161be1c5e29f648b48e67b979bc82",
+        "sha256": "c015e1a1c18ec74ca2d2aab7af0654cafd598a3c10f7d34890c9749eba5b56c5",
         "language": "en"
       },
       "evidence": [
@@ -167,7 +167,7 @@
       ]
     },
     {
-      "id": "sha256:13fbfd9e08e0143a67bb33d3b92f14bb9e2db0e6de129cbc18f1d5eb7f72bf7c",
+      "id": "sha256:1d7a96a711e25badce05d41e36d29300f4d9be302caeea7bd24d423fb3dd14a6",
       "claimId": "sha256:a19b1b2c141c624e5ebb181c7829d19c97eb5d2013390541ddf97c1667a9370d",
       "claim": {
         "scope": "Context algebra model with fixed requirements, scope and admitted reports.",
@@ -177,7 +177,7 @@
       },
       "source": {
         "url": "https://halaqa.io/#claim-carrying",
-        "sha256": "27e94ef63034b0fdb08ca476622c452f8c0161be1c5e29f648b48e67b979bc82",
+        "sha256": "c015e1a1c18ec74ca2d2aab7af0654cafd598a3c10f7d34890c9749eba5b56c5",
         "language": "en"
       },
       "evidence": [
@@ -190,7 +190,7 @@
       ]
     },
     {
-      "id": "sha256:d8124f628db4c8962bf35350b15c233ac3a7218bd2d9b7f9c1193fb9499d3779",
+      "id": "sha256:7236a48a3c79613b693a855e586c62430d0fa357d7b9d038ae3e8b11d1e62433",
       "claimId": "sha256:048f0f29a6c676925a8ccd665ce3e2b4ad2159ab48b3e804531540c3f9517a01",
       "claim": {
         "scope": "Context algebra model with fixed requirements, scope and admitted reports.",
@@ -200,7 +200,7 @@
       },
       "source": {
         "url": "https://halaqa.io/#claim-agreement",
-        "sha256": "27e94ef63034b0fdb08ca476622c452f8c0161be1c5e29f648b48e67b979bc82",
+        "sha256": "c015e1a1c18ec74ca2d2aab7af0654cafd598a3c10f7d34890c9749eba5b56c5",
         "language": "en"
       },
       "evidence": [
@@ -213,7 +213,7 @@
       ]
     },
     {
-      "id": "sha256:b7631e0625e032dd2bc7b2278657934269bddd29907291db90b464f27bad5994",
+      "id": "sha256:50f3dc7b2275cec24f6ad6951b042ad516d6a3cc55595194bccfd267fc8bb850",
       "claimId": "sha256:717a69af5f6c7b10efa4eb2cfbf69c2d7df952b52669574eaed69669b6aff49b",
       "claim": {
         "scope": "Context algebra model with fixed requirements, scope and admitted reports.",
@@ -223,7 +223,7 @@
       },
       "source": {
         "url": "https://halaqa.io/#claim-summary",
-        "sha256": "27e94ef63034b0fdb08ca476622c452f8c0161be1c5e29f648b48e67b979bc82",
+        "sha256": "c015e1a1c18ec74ca2d2aab7af0654cafd598a3c10f7d34890c9749eba5b56c5",
         "language": "en"
       },
       "evidence": [
@@ -236,7 +236,7 @@
       ]
     },
     {
-      "id": "sha256:e5185ecf62a8645551c2845aba7bb09ec3f5a8a7bf12b3e7c03d07878bb486c1",
+      "id": "sha256:4e1bd81780285cdeb9460543f803f2eb25243ab2deb08b3c9f4606f9336b096b",
       "claimId": "sha256:fcaaded3967a8fac27eb271a4e239be377c4b40940d25f4cf94ca80d4f4ad16e",
       "claim": {
         "scope": "Synthetic cross-circle schedule with fair service. Referral counts as disposition.",
@@ -244,7 +244,7 @@
       },
       "source": {
         "url": "https://halaqa.io/#claim-progress",
-        "sha256": "27e94ef63034b0fdb08ca476622c452f8c0161be1c5e29f648b48e67b979bc82",
+        "sha256": "c015e1a1c18ec74ca2d2aab7af0654cafd598a3c10f7d34890c9749eba5b56c5",
         "language": "en"
       },
       "evidence": [

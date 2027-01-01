@@ -118,6 +118,9 @@ if (globalThis.crypto?.subtle) {
 }
 
 // Signup ---------------------------------------------------------------------
+// The form names one address, so a copy of the site on any host saves to the same list.
+// Local development is the exception: it keeps test signups in the local database.
+if (['localhost', '127.0.0.1', '[::1]'].includes(location.hostname)) $('signup').action = '/api/signup';
 $('signup').addEventListener('submit', async event => {
   event.preventDefault();
   const form = event.currentTarget;

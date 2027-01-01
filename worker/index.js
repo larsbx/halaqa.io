@@ -25,8 +25,9 @@ const page = ({ lang, t, query }, title, body, status = 200) => new Response(`<!
 { status, headers: { ...HEADERS, 'content-type': 'text/html; charset=utf-8' } });
 
 // The form works with and without JavaScript, so it answers in either format.
+// Any site may read the JSON: copies of the page on other hosts sign up here too.
 const answer = (request, to, status, message) => request.headers.get('accept')?.includes('application/json')
-  ? Response.json({ message }, { status, headers: HEADERS })
+  ? Response.json({ message }, { status, headers: { ...HEADERS, 'access-control-allow-origin': '*' } })
   : page(to, status < 400 ? to.t('Thank you') : to.t('Not saved'), `<p>${escape(message)}</p>`, status);
 
 const confirmationEmail = (env, t, to, lists, url) => ({

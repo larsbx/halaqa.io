@@ -130,3 +130,24 @@ test('an unknown language is English, and is never echoed', async () => {
   assert.match(html, /<html lang="en" dir="ltr">/);
   assert.doesNotMatch(html, /<script/);
 });
+
+test('a copy of the site on any host signs up through the one Worker', async () => {
+  const read = path => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8');
+  const action = new URL(read('public/index.html').match(/id="signup"[^>]*action="([^"]+)"/)[1]);
+  assert.equal(action.protocol, 'https:');
+  assert.equal(action.pathname, '/api/signup');
+  for (const directive of ['connect-src', 'form-action']) {
+    const sources = read('public/_headers').match(new RegExp(`${directive} ([^;\\n]+)`))[1].split(' ');
+    assert.ok(sources.includes(action.origin), directive);
+  }
+  assert.match(read('wrangler.jsonc'), /"workers_dev": true/);
+
+  const { env, post } = setup({ email: false });
+  const headers = { accept: 'application/json', origin: 'https://elsewhere.example' };
+  const lists = [['list', 'waitlist'], ['list', 'newsletter']];
+  const saved = await post('/api/signup', [['email', 'a@b.co'], ...lists], headers);
+  const refused = await post('/api/signup', [['email', 'nope'], ...lists], headers);
+  assert.deepEqual([saved.status, refused.status], [200, 400]);
+  for (const reply of [saved, refused]) assert.equal(reply.headers.get('access-control-allow-origin'), '*');
+  assert.deepEqual(env.DB.rows().map(r => r.list), ['newsletter', 'waitlist']);
+});
