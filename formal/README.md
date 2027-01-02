@@ -6,7 +6,7 @@
 mkdir -p build   # no output means every proof holds
 lean -DwarningAsError=true -o build/ContextAlgebra.olean formal/ContextAlgebra.lean
 LEAN_PATH=build lean -DwarningAsError=true -o build/Entry.olean formal/Entry.lean
-LEAN_PATH=build lean -DwarningAsError=true formal/Standing.lean
+LEAN_PATH=build lean -DwarningAsError=true -o build/Standing.olean formal/Standing.lean
 ```
 
 | Concept on the page | Theorems |
@@ -91,5 +91,39 @@ coalition, an indispensable bearer with multiple feasible teams, and the
 difference between arranging sufficient performance and personally performing.
 The CwF history retains a verified release at its original observation time
 as later readiness and authority change.
+
+## Standing review
+
+[Charter-scoped review](../spec/entry.md#charter-scoped-review) gives the
+assumptions and theorem map. After the first three builds above, use Lean
+4.34.1, Quint 0.35.1 and Python 3.10 or newer from the repository root.
+
+```sh
+export LEAN_PATH=build
+lean -DwarningAsError=true -o build/StandingGovernance.olean formal/StandingGovernance.lean
+python3 formal/interop/replay_standing.py
+```
+
+The [runner](interop/replay_standing.py) pins expected outcomes and runs
+[Lean cases](StandingGovernanceCases.lean) and the [Quint projection](interop/standing.qnt)
+on the same synthetic events. It compares every attempted step's result,
+standing, admission history, epoch, ending bits, acceptance withdrawal,
+partition and quarantine flags. A successful evidence or transport step
+reports receipt of that event. Only the standing column answers the membership
+question. The finite comparison omits raw signatures and internal peer state.
+It provides test evidence for these fixtures only.
+
+To audit every theorem in the extension after building it, run
+
+```sh
+{
+  echo 'import StandingGovernance'
+  echo 'open Halaqa.Standing.Governance'
+  awk '/^theorem / {print "#print axioms " $2}' formal/StandingGovernance.lean
+} > build/StandingAudit.lean
+lean -DwarningAsError=true build/StandingAudit.lean
+```
+
+The extension uses only `propext` and `Quot.sound` across its 27 theorems.
 
 Licensed under [Apache 2.0](../LICENSE).

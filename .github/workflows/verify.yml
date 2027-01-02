@@ -58,12 +58,13 @@ jobs:
             python3 spec/consultation/test_consultation.py --lean-table
       - name: Check that the site draws the proved circuits
         run: LEAN="$RUNNER_TEMP/$LEAN/bin/lean" formal/circuits.sh --check
-      - name: Replay cross-circle and duty fixtures in Lean and Quint
+      - name: Replay cross-circle, duty and standing fixtures in Lean and Quint
         run: |
           export LEAN_PATH="$RUNNER_TEMP/olean"
           export LEAN="$RUNNER_TEMP/$LEAN/bin/lean"
           python3 formal/interop/replay.py
           python3 formal/interop/replay_duties.py
+          python3 formal/interop/replay_standing.py
   temporal:
     runs-on: ubuntu-latest
     steps:
