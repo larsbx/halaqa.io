@@ -26,6 +26,7 @@ shown. It is cited rather than linked, as on the page.
 | [Context algebra](../formal/ContextAlgebra.lean) (this repository) | Lean 4.34.1 | The formal core of [principles](../spec/principles.md) and [resolution](../spec/resolution.md) |
 | [Entry](../formal/Entry.lean) (this repository) | Lean 4.34.1 | The entry step in [entry](../spec/entry.md) |
 | [Standing](../formal/Standing.lean) (this repository) | Lean 4.34.1 | Acceptance and standing in [entry](../spec/entry.md#standing) |
+| [Standing governance](../formal/StandingGovernance.lean) and [replay](../formal/interop/replay_standing.py) | Lean 4.34.1 and Quint 0.35.1 | [Charter-scoped review](../spec/entry.md#charter-scoped-review) |
 | Maxims bank (`corpus/proposals/sadi_qawaid.json`), schemata (`docs/architecture/schemata.md`) and distinctions (`corpus/furuq`) | `6df5be0b` | Resource for the deontic parts of [resolution](../spec/resolution.md) |
 | Published theories of context | [below](#theories-of-context-to-compare) | Candidates for comparison |
 

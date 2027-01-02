@@ -79,6 +79,56 @@ holds. `standing` gives one of the five outcomes (E9).
 - **Who may accept or end, and on what grounds, is not decided here:** see
   [decisions](../docs/decisions.md) Q6. The model takes both as evidence.
 
+## Charter-scoped review
+
+[StandingGovernance.lean](../formal/StandingGovernance.lean) tests one proposed
+contract on top of E9–E12. **Q6 (governance) and Q7 (record shape) remain
+[open](../docs/decisions.md#open).** The examples assign no real role. The
+circle supplies a policy pinned to a place, an actor and power table, a
+predicate on proposed returns and an optional cited default. The model assumes
+the charter digest commits to those choices.
+
+For each power the policy must allow the actor, the grant at that exact
+circle, charter and epoch must have support for it alone, and the reader must
+have no admitted withdrawal of that key (`power_iff`). A withdrawal dominates
+later reports for the same key. A contested grant without withdrawal stays
+contested. The five outcomes follow [resolution](resolution.md#result-types).
+
+| Operation | What the proposed check requires | Lean |
+|---|---|---|
+| Accept | Current policy, exact declaration, E9–E12 and the signer's acceptance power. Only an empty admission history takes the initial path. | `review_iff`, `stale_review`, `silence_still_blocks` |
+| End | A signed order against the current acceptance, affirmative grounds and power for that reason. Voluntary departure also requires the author to sign. An authorized removal can use a different signer. | `termination_iff`, `stale_termination`, `finish_exact` |
+| Readmit | Name the last acceptance of the same author and circle. Show an uncontested ending and a declaration absent from the entire log, in the current place without decreasing the epoch. Repeat acceptance and require return permission, readmission power and a signed link between the two records. | `review_iff`, `readmit_iff`, `unique_admissions`, `admission_live` |
+
+The reader rechecks current power. Losing acceptance or readmission power
+can suspend a positive answer without creating an ending. Losing termination
+power blocks a new order and leaves admitted endings intact
+(`withdrawn_acceptance`, `withdrawn_return`, `withdrawn_order`,
+`finished_stays_ended`). A change of epoch alone supplies no ending. A member
+whose previous acceptance lacks an ending cannot use this return path merely
+because the epoch changed. Grace, probation and migration of active members
+remain for Q6. The fixtures test both same-epoch returns with changed terms
+and later-epoch returns. They use maxim 11 only as the cited candidate in E12.
+
+### Partition boundary
+
+The model assumes a complete, durable admission history for one author in
+one circle and a trusted current charter. Given identical histories, readers
+pool admitted grant evidence, withdrawals and evidence about each ending.
+Order and duplicates do not matter (`pool_comm`, `pool_assoc`, `pool_idem`).
+An opposing report preserves the ending and records disagreement. A matching
+log with different evidence can recover. Different logs, even if one is
+only behind, yield no usable view (`recovery_agrees`, `fork_blocks`). The
+replay quarantines this case pending external reconciliation.
+
+A disconnected reader can still see local permission before learning of
+a remote withdrawal. Recovery assumes the peer's facts were admitted at
+source and delivered. The model does not authenticate a log, discover a
+missing update, prove global freshness, or order concurrent admissions.
+Signature checks, evidence admission, anti-rollback storage and binding
+the proposed record fields to bytes remain outside the proof. See the
+[replay guide](../formal/README.md#standing-review).
+
 ## Comparisons
 
 Offer and acceptance may be compared with *ījāb* and *qabūl*, and a circle's

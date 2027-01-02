@@ -30,6 +30,9 @@ binds.
 | E10 Acceptance is exact | An acceptance of another declaration is `OutOfScope` | `other_acceptance_out_of_scope` | proved for the model |
 | E11 Endings last | Once an ending is admitted, no later report or default restores standing under that acceptance | `ended_stays_ended` | proved for the model; who may end standing is an input |
 | E12 No silent standing | With no report about an ending, standing needs a cited default | `unreported_ending_needs_default` | proved for the model |
+| E13 Scoped power | [Charter review](../spec/entry.md#charter-scoped-review) requires current grants for each power and rechecks withdrawals | `power_iff`, `review_iff`, `termination_iff`, `withdrawal_dominates`, `conflict_blocks` | proved for the model given admitted facts |
+| E14 Fresh return | Each return adds a previously unused declaration after an unopposed ending, with a separate endorsement | `readmit_iff`, `unique_admissions`, `admission_live` | proved for the model given a complete history |
+| E15 Recovery | Pooling admitted evidence preserves an ending and cannot select between divergent logs | `finish_exact`, `finished_stays_ended`, `recovery_agrees`, `fork_blocks` | proved for the model, global freshness open |
 | P9 Question separation | No `NormResult` alone yields `permit`; no `AuthResult` alone yields a ruling | question-indexed `Answer` type | not represented |
 | P10 Context transport | A result reused in a new context has re-admitted premises there | ACT-05 admission, bounded fragment | not represented |
 | C1 Circuit agreement | The circuit in [resolution](../spec/resolution.md#circuit-form) equals `resolve` for every nonempty finite `Req` | `circuit_correct` | proved for the model |
