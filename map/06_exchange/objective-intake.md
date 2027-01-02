@@ -16,7 +16,7 @@ How do written objectives become reviewable clauses?
 
 ## Open
 
-- Obligations: P10 in [obligations](../../docs/obligations.md)
+- Obligations: P10, C15, C17 in [obligations](../../docs/obligations.md)
 - To decide: Q7, Q18 in [decisions](../../docs/decisions.md#open)
 
 ## Related
