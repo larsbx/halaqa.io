@@ -49,6 +49,9 @@ binds.
 | C12 Agreement with the *uṣūl* model | On a shared finite fragment, under a stated translation, `course` and the *uṣūl* resolver give the same answer whenever one option prevails. Where none does, they differ only as [consultation](../spec/consultation.md#where-judgement-and-variation-belong) says | none; compared by reading only | open |
 | C13 Conflict to course | A clash between issuers opens an inquiry whose options are exactly the clashing positions, and its course allows only those or refers | `agree_iff_no_clash` finds the clash and `never_invents` bounds the course; nothing joins them | open |
 | C14 General rule, specific exception | A rule carried from a general context to a narrower one applies there unless a cited exception covers the case, and outside the exception it still stands | `HanbaliCwF` has substitution between contexts, with no exception | open |
+| C15 Intake as a CwF | Under a stated translation from [objective intake](../public/standards/objective-intake-0.1.md) to `HanbaliCwF`, renaming a guard is substitution, a bound and admitted view gives the same outcome in both models, and a stale view supplies no evidence | `resolve_rename` and `stale_view_refused` in the intake model, and the CwF's substitution laws; nothing joins them | open |
+| C16 Gluing evidence | For a stated class of covers, and under stated conditions on the evidence family, evidence on each part that agrees on every overlap comes from exactly one piece of evidence over the whole. A mismatch on an overlap is returned as an obstruction | `point_claims_glue_iff` and `point_glue_unique_on_coverage`, for single verdicts; `HanbaliCwF` has no covers | open |
+| C17 Satisfaction across vocabularies | For each supported map of vocabularies, a translated rule holds in a case iff the original holds in that case read back along the map, including rules whose judgments depend on evidence | `satisfaction_rename`, for guards of conditions and impediments only | open beyond those guards |
 | M1 Qualifier integrity | If a report's signature verifies, its content and `qualifiers₀` are exactly what the author signed | `origin_binding` in [W3](../spec/web/report-auth.md) | conditional on signature soundness and faithful encoding, host open |
 | M2 *Isnād* well-formed | In an `Isnad`, each narration after the first has as `from` the previous `by`, and the last `by` is whoever conveyed it | none | not represented |
 | M3 Convergence | Nodes with the same records and the same context resolve every act identically | `same_reports_same_answer`, [W5](../spec/web/sync.md) `slice_repair`, `visible_converges` | W5 proves inventory and fixed-reader projection laws for the model. Host correspondence remains open |
@@ -96,9 +99,12 @@ an obligation.
 6. Choose the account of context from [research](research.md). Define `κ` and prove P5 and P8. Then settle P6 and P7 at the durable commit
    boundary.
 7. Add `Q_norm`, C2, C3, M4, P9 and P10 only after the open [decisions](decisions.md).
-8. Prove C12 against vectors shared with the *uṣūl* repository (its milestone M17), then C14.
+8. Prove C12 against vectors shared with the *uṣūl* repository (its milestone M17).
    C13 follows C3. None of them adopts a rule: which exceptions and
    settlements are sound stays an input.
+9. For the [categories with families model](../formal/HanbaliCwF.lean), C14 to C17 are what is left.
+   C14 needs nothing from C12 and can go first. C15 comes before C17, which extends its
+   translation to dependent judgments. C16 needs a choice of covers, kept as a parameter.
 
 **Claim rule.** Until P1 to P6, D1 to D3, E1 to E12 and M1 to M5 hold for the implementation in use,
 describe the concepts as a *design* and the theories as *candidates under

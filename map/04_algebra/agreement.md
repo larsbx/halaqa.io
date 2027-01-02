@@ -16,7 +16,7 @@ Can these verdicts stand together?
 
 ## Open
 
-- Obligations: C3 in [obligations](../../docs/obligations.md)
+- Obligations: C3, C16 in [obligations](../../docs/obligations.md)
 - To decide: Q3 in [decisions](../../docs/decisions.md#open)
 
 ## Related
